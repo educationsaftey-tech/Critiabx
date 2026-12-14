@@ -297,13 +297,36 @@
   .std-special p:last-child{margin-bottom:0}
   .std-special .if-label{font-weight:800;color:var(--t-deep)}
   .std-note{margin:11px 0 0;font-size:.94rem;line-height:1.55;color:var(--muted)}
-  /* ---------- MDRO wide box + numbered Sources on home ---------- */
+  /* ---------- Home rows under the three category boxes ----------
+     Row 2: MDRO and Disease-Specific side by side, each half width.
+     Row 3: Scores full width. Row 4: References full width in a calm
+     slate, opening its own page with the numbered Sources list. */
   .theme-mdro{--t-solid:#1e3a5f;--t-soft:#e3ebf8;--t-deep:#16283f}
-  .mdro-wide{width:100%;margin-top:10px;min-height:4.8rem;padding:13px 8px}
-  @media (min-width:700px){.mdro-wide{margin-top:14px}}
-  .sources{margin-top:20px}
-  .sources h2{font-size:.82rem;margin:0 0 5px;color:var(--muted)}
-  .sources ol{margin:0;padding-left:20px;color:var(--muted);line-height:1.5;font-size:.76rem}
+  .theme-scores{--t-solid:#155e75;--t-soft:#e0eef3;--t-deep:#0f4657}
+  .theme-references{--t-solid:#52637a;--t-soft:#e8ecf2;--t-deep:#3d4a5c}
+  @media (prefers-color-scheme: dark){
+    .theme-scores{--t-soft:#16323d;--t-deep:#9fd0e0}
+    .theme-references{--t-soft:#26303e;--t-deep:#b8c4d4}
+  }
+  .home-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .home-pair .cat-box{min-height:5.2rem;height:100%;padding:11px 8px;border-radius:14px}
+  .home-pair .cat-name{font-size:clamp(.92rem,3.9vw,1.35rem);line-height:1.22}
+  .home-wide{width:100%;margin-top:8px;min-height:4.8rem;padding:13px 8px;border-radius:14px}
+  .home-wide .cat-name{font-size:clamp(1rem,4.2vw,1.45rem)}
+  .home-wide.references-box{min-height:4.3rem}
+  @media (min-width:700px){
+    .home-pair{gap:11px;margin-top:11px}
+    .home-wide{margin-top:11px}
+  }
+  /* References page: the numbered Sources list, names only */
+  #referencesView{display:none}
+  .references-head{background:var(--t-solid);color:#fff;border-radius:var(--radius);
+    padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+  .references-head h2{margin:0;font-size:1.45rem;line-height:1.2}
+  #referencesView .panel{background:var(--t-soft);border-color:var(--t-solid)}
+  .references-list{margin:0;padding-left:24px;line-height:1.65;font-size:.98rem}
+  .references-list li{margin-bottom:5px}
+  .references-list li:last-child{margin-bottom:0}
   /* ---------- MDRO page: exactly 8 boxes, each its own colour ---------- */
   #mdroView,#mdroDetailView{display:none}
   .mdro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;grid-auto-rows:1fr}
@@ -399,6 +422,68 @@
     margin:2px 1px;cursor:pointer;min-height:2.25rem}
   .emp-drug:active{filter:brightness(.92)}
   .emp-drug:focus-visible{outline:3px solid var(--t-deep);outline-offset:2px}
+  /* ---------- Scores: seven calculators, each its own colour and page.
+     Title-only boxes in a grid; each page is inputs + result + brief
+     interpretation only. Yes/no criteria are toggle rows, not checkboxes. */
+  .theme-score-sofa{--t-solid:#a63d40;--t-soft:#f7e4e4;--t-deep:#7e2d30}
+  .theme-score-apache{--t-solid:#1e3a5f;--t-soft:#e3ebf8;--t-deep:#16283f}
+  .theme-score-curb{--t-solid:#1f6a6a;--t-soft:#e0efef;--t-deep:#175050}
+  .theme-score-psi{--t-solid:#2456a6;--t-soft:#e3ebf8;--t-deep:#1b417c}
+  .theme-score-lrinec{--t-solid:#8a4d0c;--t-soft:#f6e8d8;--t-deep:#6b3a08}
+  .theme-score-candida{--t-solid:#74365e;--t-soft:#f3e6ef;--t-deep:#562747}
+  .theme-score-duke{--t-solid:#6a4a9e;--t-soft:#ece5f7;--t-deep:#503878}
+  @media (prefers-color-scheme: dark){
+    .theme-score-sofa{--t-soft:#3d2022;--t-deep:#f0b3b5}
+    .theme-score-apache{--t-soft:#1d2f4d;--t-deep:#a9c6f2}
+    .theme-score-curb{--t-soft:#173636;--t-deep:#9fd4d4}
+    .theme-score-psi{--t-soft:#1d2f4d;--t-deep:#a9c6f2}
+    .theme-score-lrinec{--t-soft:#38260f;--t-deep:#eec27f}
+    .theme-score-candida{--t-soft:#37202f;--t-deep:#e3b3d1}
+    .theme-score-duke{--t-soft:#2c2145;--t-deep:#c8b3ec}
+  }
+  #scoresView,#scoreDetailView{display:none}
+  .scores-head{background:var(--t-solid);color:#fff;border-radius:var(--radius);
+    padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+  .scores-head h2{margin:0;font-size:1.45rem;line-height:1.2}
+  .scores-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;grid-auto-rows:1fr}
+  .score-box{min-height:6.2rem;padding:14px 10px;height:100%;min-width:0}
+  .score-box .choice-title{font-size:clamp(1.02rem,4.2vw,1.3rem)}
+  .scores-grid .score-box:last-child{grid-column:1/-1}
+  @media (min-width:760px){
+    .scores-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .scores-grid .score-box:last-child{grid-column:auto}
+  }
+  .score-form{background:var(--t-soft);border:1px solid var(--t-solid);
+    border-radius:var(--radius);padding:16px}
+  .score-group-title{font-size:.82rem;font-weight:800;text-transform:uppercase;
+    letter-spacing:.05em;color:var(--t-deep);margin:18px 0 9px}
+  .score-group-title:first-child{margin-top:0}
+  .score-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (min-width:760px){.score-fields{grid-template-columns:repeat(3,1fr)}}
+  .score-form label{text-transform:none;letter-spacing:0;font-size:.88rem;
+    color:var(--ink);font-weight:600}
+  .score-form input:focus,.score-form select:focus{
+    outline-color:var(--t-solid);border-color:var(--t-solid)}
+  .score-form .seg button[aria-pressed="true"]{background:var(--t-solid)}
+  .toggle-list{display:flex;flex-direction:column;gap:8px}
+  .toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    width:100%;text-align:left;font:inherit;font-size:.97rem;line-height:1.4;
+    background:var(--surface);color:var(--ink);border:1.5px solid var(--line);
+    border-radius:11px;padding:11px 13px;cursor:pointer;min-height:3rem}
+  .toggle-row .pts{flex:none;font-weight:800;font-size:.85rem;color:var(--t-deep);
+    background:var(--t-soft);border:1px solid var(--t-solid);border-radius:999px;
+    padding:2px 10px}
+  .toggle-row[aria-pressed="true"]{background:var(--t-solid);border-color:var(--t-solid);
+    color:#fff;font-weight:600}
+  .toggle-row[aria-pressed="true"] .pts{background:rgba(255,255,255,.22);
+    border-color:transparent;color:#fff}
+  .toggle-row:focus-visible{outline:3px solid var(--t-deep);outline-offset:2px}
+  .score-form .check-btn{background:var(--t-solid)}
+  .score-form .check-btn:active{background:var(--t-solid);filter:brightness(.9)}
+  .score-result{background:var(--t-solid)}
+  .score-result .compare{line-height:1.6;opacity:.94}
+  .score-warn{margin-top:12px;background:var(--amber-soft);color:var(--amber);
+    border-radius:9px;padding:11px 13px;line-height:1.55;font-weight:600}
 </style>
 <link rel="manifest" href="manifest.json" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -430,50 +515,20 @@
         <span class="cat-name">Antiviral</span>
       </button>
     </div>
-    <button class="cat-box mdro-wide theme-mdro" type="button" id="mdroOpenBtn">
-      <span class="cat-name">MDRO — Preferred regimen</span>
+    <div class="home-pair">
+      <button class="cat-box theme-mdro" type="button" id="mdroOpenBtn">
+        <span class="cat-name">MDRO — Preferred regimen</span>
+      </button>
+      <button class="cat-box theme-ds" type="button" id="dsOpenBtn">
+        <span class="cat-name">Disease-Specific Empiric Therapy</span>
+      </button>
+    </div>
+    <button class="cat-box home-wide theme-scores" type="button" id="scoresOpenBtn">
+      <span class="cat-name">Scores</span>
     </button>
-    <button class="cat-box mdro-wide theme-ds" type="button" id="dsOpenBtn">
-      <span class="cat-name">Disease-Specific Empiric Therapy</span>
+    <button class="cat-box home-wide references-box theme-references" type="button" id="referencesOpenBtn">
+      <span class="cat-name">References</span>
     </button>
-    <section class="sources" aria-labelledby="sourcesH">
-      <h2 id="sourcesH">Sources</h2>
-      <ol>
-        <li>Stanford Health Care Antimicrobial Dosing Reference Guide</li>
-        <li>Aminoglycosides 2026</li>
-        <li>Stanford SHC Vancomycin Dosing Guide</li>
-        <li>IDSA 2026 AMR Guidance</li>
-        <li>FDA labels</li>
-        <li>International Consensus Guidelines for the Optimal Use of the Polymyxins</li>
-        <li>ASHP/IDSA vancomycin guideline</li>
-        <li>IDSA aspergillosis guideline</li>
-        <li>IDSA bacterial meningitis guideline</li>
-        <li>IDSA healthcare-associated ventriculitis and meningitis guideline</li>
-        <li>IDSA encephalitis guideline</li>
-        <li>ESCMID brain abscess guideline</li>
-        <li>AHA infective endocarditis scientific statement</li>
-        <li>AHA cardiovascular implantable electronic device infection statement</li>
-        <li>ATS/IDSA community-acquired pneumonia guideline</li>
-        <li>IDSA/ATS hospital-acquired and ventilator-associated pneumonia guideline</li>
-        <li>AATS empyema guideline</li>
-        <li>IDSA complicated intra-abdominal infection guideline</li>
-        <li>Tokyo Guidelines — acute cholangitis and cholecystitis</li>
-        <li>ACG acute pancreatitis guideline</li>
-        <li>IDSA/SHEA Clostridioides difficile guideline</li>
-        <li>AASLD ascites and spontaneous bacterial peritonitis guidance</li>
-        <li>IDSA uncomplicated cystitis and pyelonephritis guideline</li>
-        <li>IDSA complicated urinary tract infection guideline</li>
-        <li>IDSA skin and soft tissue infections guideline</li>
-        <li>IWGDF/IDSA diabetic foot infection guideline</li>
-        <li>Surviving Sepsis Campaign guidelines</li>
-        <li>IDSA intravascular catheter-related infection guideline</li>
-        <li>IDSA candidiasis guideline</li>
-        <li>IDSA MRSA guideline</li>
-        <li>IDSA native vertebral osteomyelitis guideline</li>
-        <li>IDSA prosthetic joint infection guideline</li>
-        <li>IDSA febrile neutropenia guideline</li>
-      </ol>
-    </section>
   </div>
 
   <!-- ============ CATEGORY VIEW ============ -->
@@ -531,6 +586,85 @@
       <h2 id="dsDiseaseTitle"></h2>
     </div>
     <div class="panel" id="dsDiseasePanel"></div>
+  </div>
+
+  <!-- ============ SCORES: 7 CALCULATOR BOXES ============ -->
+  <div id="scoresView">
+    <div class="scores-head theme-scores">
+      <h2>Scores</h2>
+    </div>
+    <div class="scores-grid" id="scoresGrid"></div>
+  </div>
+
+  <!-- ============ SCORES: ONE CALCULATOR PAGE ============ -->
+  <div id="scoreDetailView">
+    <div class="scores-head">
+      <h2 id="scoreTitle"></h2>
+    </div>
+    <section class="score-form" id="scoreFormSection">
+      <div id="scoreForm"></div>
+      <button class="check-btn" id="scoreCalcBtn" type="button">Calculate</button>
+      <div class="calc-error" id="scoreError" role="alert"></div>
+      <div class="result score-result" id="scoreResult" aria-live="polite">
+        <div class="r-top">
+          <div class="crcl"><span id="scoreBig">–</span> <small id="scoreUnit"></small></div>
+          <div class="band" id="scoreHeadline"></div>
+        </div>
+        <div class="compare" id="scoreLines"></div>
+      </div>
+      <div class="score-warn" id="scoreWarn" style="display:none"></div>
+    </section>
+  </div>
+
+  <!-- ============ REFERENCES: NUMBERED SOURCES, NAMES ONLY ============ -->
+  <div id="referencesView" class="theme-references">
+    <div class="references-head">
+      <h2>References</h2>
+    </div>
+    <div class="panel">
+      <ol class="references-list">
+        <li>Stanford Health Care Antimicrobial Dosing Reference Guide</li>
+        <li>Aminoglycosides 2026</li>
+        <li>Stanford SHC Vancomycin Dosing Guide</li>
+        <li>IDSA 2026 AMR Guidance</li>
+        <li>FDA labels</li>
+        <li>International Consensus Guidelines for the Optimal Use of the Polymyxins</li>
+        <li>ASHP/IDSA vancomycin guideline</li>
+        <li>IDSA aspergillosis guideline</li>
+        <li>IDSA bacterial meningitis guideline</li>
+        <li>IDSA healthcare-associated ventriculitis and meningitis guideline</li>
+        <li>IDSA encephalitis guideline</li>
+        <li>ESCMID brain abscess guideline</li>
+        <li>AHA infective endocarditis scientific statement</li>
+        <li>AHA cardiovascular implantable electronic device infection statement</li>
+        <li>ATS/IDSA community-acquired pneumonia guideline</li>
+        <li>IDSA/ATS hospital-acquired and ventilator-associated pneumonia guideline</li>
+        <li>AATS empyema guideline</li>
+        <li>IDSA complicated intra-abdominal infection guideline</li>
+        <li>Tokyo Guidelines — acute cholangitis and cholecystitis</li>
+        <li>ACG acute pancreatitis guideline</li>
+        <li>IDSA/SHEA Clostridioides difficile guideline</li>
+        <li>AASLD ascites and spontaneous bacterial peritonitis guidance</li>
+        <li>IDSA uncomplicated cystitis and pyelonephritis guideline</li>
+        <li>IDSA complicated urinary tract infection guideline</li>
+        <li>IDSA skin and soft tissue infections guideline</li>
+        <li>IWGDF/IDSA diabetic foot infection guideline</li>
+        <li>Surviving Sepsis Campaign guidelines</li>
+        <li>IDSA intravascular catheter-related infection guideline</li>
+        <li>IDSA candidiasis guideline</li>
+        <li>IDSA MRSA guideline</li>
+        <li>IDSA native vertebral osteomyelitis guideline</li>
+        <li>IDSA prosthetic joint infection guideline</li>
+        <li>IDSA febrile neutropenia guideline</li>
+        <li>Vincent et al. — SOFA score</li>
+        <li>Knaus et al. — APACHE II</li>
+        <li>Lim et al. — CURB-65</li>
+        <li>Fine et al. — PSI</li>
+        <li>Wong et al. — LRINEC</li>
+        <li>León et al. — Candida Score</li>
+        <li>Fowler et al. 2023 — Duke-ISCVID criteria</li>
+      </ol>
+    </div>
   </div>
 
   <!-- ============ DETAIL VIEW ============ -->
@@ -1681,7 +1815,7 @@ var currentDrug=null,currentSection="standard",currentRenalMode=null;
 var currentView="homeView";
 function showOnly(viewId){
   currentView=viewId;
-  var ids=["homeView","categoryView","mdroView","mdroDetailView","dsView","dsSystemView","dsDiseaseView","detailView","renalMenuView","sectionView"];
+  var ids=["homeView","categoryView","mdroView","mdroDetailView","dsView","dsSystemView","dsDiseaseView","scoresView","scoreDetailView","referencesView","detailView","renalMenuView","sectionView"];
   for(var i=0;i<ids.length;i++){$(ids[i]).style.display=(ids[i]===viewId)?"block":"none";}
   /* Back + Home bar on every page except the home page itself. */
   $("navBar").style.display=(viewId==="homeView")?"none":"flex";
@@ -2083,7 +2217,7 @@ $("mdroOpenBtn").addEventListener("click",openMdro);
    If resistance, MRSA, Pseudomonas risk, beta-lactam allergy — with NO
    doses repeated (doses live on each drug page). Every drug name is
    tappable and opens that drug's existing page. Regimens checked
-   against the disease guidelines named in Sources on the home page:
+   against the disease guidelines named on the References page:
    IDSA meningitis / healthcare-associated ventriculitis-meningitis /
    encephalitis, ESCMID brain abscess, AHA endocarditis and CIED,
    ATS/IDSA CAP, IDSA/ATS HAP-VAP, AATS empyema, IDSA intra-abdominal,
@@ -2350,11 +2484,466 @@ function openDisease(systemId,diseaseId){
 }
 $("dsOpenBtn").addEventListener("click",openDs);
 
+/* ================= SCORES =================
+   Seven calculators, each its own page: inputs + result + brief
+   interpretation only. Sources on the References page: Vincent (SOFA),
+   Knaus (APACHE II), Lim (CURB-65), Fine (PSI), Wong (LRINEC),
+   León (Candida Score), Fowler 2023 (Duke-ISCVID). */
+/* SCORES-BEGIN */
+function scReq(o,list){
+  for(var i=0;i<list.length;i++){
+    var x=o.v(list[i][0]);
+    if(isNaN(x)||x<list[i][2]||x>list[i][3]){
+      return "Enter "+list[i][1]+" ("+list[i][2]+"–"+list[i][3]+").";
+    }
+  }
+  return null;
+}
+function sofaCompute(o){
+  var err=scReq(o,[["pf","PaO2/FiO2",20,800],["plt","platelets",0,2000],
+    ["bili","bilirubin",0,80],["map","MAP",20,250],["gcs","GCS",3,15],
+    ["creat","creatinine",0,25]]);
+  if(err)return{error:err};
+  var pf=o.v("pf"),plt=o.v("plt"),bili=o.v("bili"),map=o.v("map"),gcs=o.v("gcs"),
+      creat=o.v("creat"),uop=o.v("uop");
+  var dopa=o.v("dopa")||0,epi=o.v("epi")||0,norepi=o.v("norepi")||0;
+  var resp=(pf<100&&o.t("support"))?4:(pf<200&&o.t("support"))?3:pf<300?2:pf<400?1:0;
+  var coag=plt<20?4:plt<50?3:plt<100?2:plt<150?1:0;
+  var liver=bili>=12?4:bili>=6?3:bili>=2?2:bili>=1.2?1:0;
+  var cardio=(dopa>15||epi>0.1||norepi>0.1)?4:
+    (dopa>5||epi>0||norepi>0)?3:
+    (dopa>0||o.t("dobu"))?2:map<70?1:0;
+  var cns=gcs<6?4:gcs<=9?3:gcs<=12?2:gcs<=14?1:0;
+  var renalC=creat>=5?4:creat>=3.5?3:creat>=2?2:creat>=1.2?1:0;
+  var renalU=isNaN(uop)?0:uop<200?4:uop<500?3:0;
+  var renal=Math.max(renalC,renalU);
+  var total=resp+coag+liver+cardio+cns+renal;
+  return{big:total,unit:"/ 24 points",
+    headline:"SOFA "+total+" of 24",
+    lines:["Respiration "+resp+" · Coagulation "+coag+" · Liver "+liver+
+      " · Cardiovascular "+cardio+" · CNS "+cns+" · Renal "+renal,
+      "An acute increase of ≥2 points with suspected infection meets the Sepsis-3 criterion for sepsis. Higher score = more organ dysfunction."]};
+}
+function apacheCompute(o){
+  var err=scReq(o,[["temp","temperature",20,45],["map","MAP",20,250],
+    ["hr","heart rate",0,250],["rr","respiratory rate",0,80],
+    ["fio2","FiO2",21,100],["ph","arterial pH",6.5,8],
+    ["na","sodium",80,220],["k","potassium",1,10],
+    ["creat","creatinine",0,25],["hct","hematocrit",5,75],
+    ["wbc","WBC",0,200],["gcs","GCS",3,15],["age","age",0,120]]);
+  if(err)return{error:err};
+  var fio2=o.v("fio2"),oxy;
+  if(fio2>=50){
+    var aa=o.v("aa");
+    if(isNaN(aa)||aa<0||aa>900)return{error:"FiO2 ≥50%: enter the A–a gradient (0–900 mmHg)."};
+    oxy=aa>=500?4:aa>=350?3:aa>=200?2:0;
+  }else{
+    var pao2=o.v("pao2");
+    if(isNaN(pao2)||pao2<10||pao2>700)return{error:"FiO2 <50%: enter PaO2 (10–700 mmHg)."};
+    oxy=pao2<55?4:pao2<=60?3:pao2<=70?1:0;
+  }
+  var t=o.v("temp"),map=o.v("map"),hr=o.v("hr"),rr=o.v("rr"),ph=o.v("ph"),
+      na=o.v("na"),k=o.v("k"),creat=o.v("creat"),hct=o.v("hct"),wbc=o.v("wbc");
+  var pTemp=t>=41||t<=29.9?4:t>=39||t<32?3:t<34?2:t>=38.5||t<36?1:0;
+  var pMap=map>=160||map<=49?4:map>=130?3:map>=110||map<70?2:0;
+  var pHr=hr>=180||hr<=39?4:hr>=140||hr<55?3:hr>=110||hr<70?2:0;
+  var pRr=rr>=50||rr<=5?4:rr>=35?3:rr<10?2:rr>=25||rr<12?1:0;
+  var pPh=ph>=7.7||ph<7.15?4:ph>=7.6||ph<7.25?3:ph<7.33?2:ph>=7.5?1:0;
+  var pNa=na>=180||na<=110?4:na>=160||na<120?3:na>=155||na<130?2:na>=150?1:0;
+  var pK=k>=7||k<2.5?4:k>=6?3:k<3?2:k>=5.5||k<3.5?1:0;
+  var pCreat=creat>=3.5?4:creat>=2?3:creat>=1.5||creat<0.6?2:0;
+  if(o.t("arf"))pCreat*=2;
+  var pHct=hct>=60||hct<20?4:hct>=50||hct<30?2:hct>=46?1:0;
+  var pWbc=wbc>=40||wbc<1?4:wbc>=20||wbc<3?2:wbc>=15?1:0;
+  var pGcs=15-o.v("gcs");
+  var aps=pTemp+pMap+pHr+pRr+oxy+pPh+pNa+pK+pCreat+pHct+pWbc+pGcs;
+  var age=o.v("age");
+  var pAge=age>=75?6:age>=65?5:age>=55?3:age>=45?2:0;
+  var pChronic=parseInt(o.s("chronic"),10)||0;
+  var total=aps+pAge+pChronic;
+  var bands=[[4,"≈4%","≈1%"],[9,"≈8%","≈3%"],[14,"≈15%","≈7%"],
+    [19,"≈24%","≈12%"],[24,"≈40%","≈30%"],[29,"≈55%","≈35%"],
+    [34,"≈73%","≈73%"],[999,"≈85%","≈88%"]];
+  var mort=bands[bands.length-1];
+  for(var i=0;i<bands.length;i++){if(total<=bands[i][0]){mort=bands[i];break;}}
+  return{big:total,unit:"points",
+    headline:"APACHE II "+total+" (0–71)",
+    lines:["Acute physiology "+aps+" · Age "+pAge+" · Chronic health "+pChronic,
+      "Approximate hospital mortality in the original cohort: "+mort[1]+
+      " nonoperative, "+mort[2]+" postoperative. Score-only bands — the diagnostic-category coefficient is not included."]};
+}
+function curbCompute(o){
+  var err=scReq(o,[["rr","respiratory rate",0,80],["sbp","systolic BP",30,300],
+    ["dbp","diastolic BP",10,200],["age","age",0,120]]);
+  if(err)return{error:err};
+  var urea=o.v("urea"),bun=o.v("bun"),ureaPts;
+  if(!isNaN(urea))ureaPts=urea>7?1:0;
+  else if(!isNaN(bun))ureaPts=bun>19?1:0;
+  else return{error:"Enter urea (mmol/L) or BUN (mg/dL)."};
+  var c=o.t("confusion")?1:0,r=o.v("rr")>=30?1:0,
+      b=(o.v("sbp")<90||o.v("dbp")<=60)?1:0,a=o.v("age")>=65?1:0;
+  var total=c+ureaPts+r+b+a;
+  var mort=["≈0.6%","≈2.7%","≈6.8%","≈14%","≈27.8%","≈27.8%"][total];
+  var guide=total<=1?"Low severity — consider outpatient treatment.":
+    total===2?"Consider hospital admission, or supervised outpatient care.":
+    "Severe pneumonia — hospital admission; assess for ICU care.";
+  return{big:total,unit:"/ 5 points",
+    headline:"CURB-65 "+total+" of 5 · 30-day mortality "+mort,
+    lines:["Confusion "+c+" · Urea "+ureaPts+" · Respiratory rate "+r+
+      " · Blood pressure "+b+" · Age ≥65 "+a,guide]};
+}
+var PSI_ITEMS=[
+  ["nursing","Nursing home resident",10],
+  ["neo","Neoplastic disease",30],
+  ["liver","Liver disease",20],
+  ["chf","Congestive heart failure",10],
+  ["cerebro","Cerebrovascular disease",10],
+  ["renal","Renal disease",10],
+  ["altered","Altered mental status",20],
+  ["rr30","Respiratory rate ≥30 /min",20],
+  ["sbp90","Systolic BP <90 mmHg",20],
+  ["temp","Temperature <35 °C or ≥40 °C",15],
+  ["pulse","Pulse ≥125 /min",10],
+  ["ph","Arterial pH <7.35",30],
+  ["bun","BUN ≥30 mg/dL",20],
+  ["na","Sodium <130 mmol/L",20],
+  ["glu","Glucose ≥250 mg/dL",10],
+  ["hct","Hematocrit <30%",10],
+  ["hypox","PaO<sub>2</sub> <60 mmHg or SpO<sub>2</sub> <90%",10],
+  ["effusion","Pleural effusion",10]
+];
+function psiCompute(o){
+  var err=scReq(o,[["age","age",0,120]]);
+  if(err)return{error:err};
+  var age=o.v("age");
+  var agePts=o.sex==="F"?age-10:age;
+  var pts=agePts;
+  for(var i=0;i<PSI_ITEMS.length;i++){
+    if(o.t(PSI_ITEMS[i][0]))pts+=PSI_ITEMS[i][2];
+  }
+  var step1=["neo","liver","chf","cerebro","renal","altered","rr30","sbp90","temp","pulse"];
+  var classI=age<=50;
+  for(var j=0;j<step1.length;j++){if(o.t(step1[j]))classI=false;}
+  var cls,mort,guide;
+  if(classI){cls="I";mort="≈0.1%";guide="Low risk — outpatient treatment.";}
+  else if(pts<=70){cls="II";mort="≈0.6%";guide="Low risk — outpatient treatment.";}
+  else if(pts<=90){cls="III";mort="≈0.9–2.8%";guide="Low risk — outpatient care or brief observation admission.";}
+  else if(pts<=130){cls="IV";mort="≈8–9%";guide="Moderate risk — hospital admission.";}
+  else{cls="V";mort="≈27–31%";guide="High risk — hospital admission; consider ICU care.";}
+  return{big:"Class "+cls,unit:"",
+    headline:(classI?"Step 1 (no points needed)":pts+" points")+
+      " · 30-day mortality "+mort,
+    lines:["Age points "+agePts+(classI?"":" · Total "+pts+" points"),guide]};
+}
+function lrinecCompute(o){
+  var err=scReq(o,[["crp","CRP",0,1000],["wbc","WBC",0,200],
+    ["hb","hemoglobin",2,25],["na","sodium",80,220],
+    ["creat","creatinine",0,25],["glu","glucose",10,1500]]);
+  if(err)return{error:err};
+  var pCrp=o.v("crp")>=150?4:0;
+  var wbc=o.v("wbc"),pWbc=wbc>25?2:wbc>=15?1:0;
+  var hb=o.v("hb"),pHb=hb<11?2:hb<=13.5?1:0;
+  var pNa=o.v("na")<135?2:0;
+  var pCreat=o.v("creat")>1.6?2:0;
+  var pGlu=o.v("glu")>180?1:0;
+  var total=pCrp+pWbc+pHb+pNa+pCreat+pGlu;
+  var band=total<=5?"Low risk (≤5)":total<=7?"Intermediate risk (6–7)":"High risk (≥8)";
+  return{big:total,unit:"/ 13 points",
+    headline:"LRINEC "+total+" of 13 · "+band,
+    lines:["CRP "+pCrp+" · WBC "+pWbc+" · Hemoglobin "+pHb+" · Sodium "+pNa+
+      " · Creatinine "+pCreat+" · Glucose "+pGlu,
+      total>=8?"Strongly predictive of necrotizing fasciitis — urgent surgical evaluation.":
+      total>=6?"Raises suspicion of necrotizing fasciitis — urgent surgical evaluation.":
+      "Necrotizing fasciitis is less likely, but not excluded."],
+    warn:"A low LRINEC score does NOT exclude necrotizing fasciitis. If clinical suspicion is high, explore surgically regardless of the score."};
+}
+var CANDIDA_ITEMS=[
+  ["tpn","Total parenteral nutrition",1],
+  ["surgery","Surgery",1],
+  ["colon","Multifocal Candida colonization",1],
+  ["severe","Severe sepsis (sepsis with organ dysfunction)",2]
+];
+function candidaCompute(o){
+  var total=0;
+  for(var i=0;i<CANDIDA_ITEMS.length;i++){
+    if(o.t(CANDIDA_ITEMS[i][0]))total+=CANDIDA_ITEMS[i][2];
+  }
+  var high=total>2.5;
+  return{big:total,unit:"/ 5 points",
+    headline:"Candida Score "+total+" of 5 · "+(high?"High risk (>2.5)":"Low risk (≤2.5)"),
+    lines:[high?"High risk of invasive candidiasis — consider empiric antifungal therapy.":
+      "Low risk of invasive candidiasis."]};
+}
+function dukeCompute(o){
+  var major=(o.t("majorMicro")?1:0)+(o.t("majorImaging")?1:0)+(o.t("majorSurgical")?1:0);
+  var minorIds=["minorPredisp","minorFever","minorVascular","minorImmuno",
+    "minorMicro","minorImaging","minorMurmur"];
+  var minor=0;
+  for(var i=0;i<minorIds.length;i++){if(o.t(minorIds[i]))minor++;}
+  var rejected=o.t("rejAlt")||o.t("rejAbx")||o.t("rejPath");
+  var cls,why;
+  if(o.t("pathologic")){cls="Definite IE";why="Pathologic criterion met.";}
+  else if(rejected){cls="Rejected";why="A rejection criterion is met.";}
+  else if(major>=2||(major===1&&minor>=3)||minor>=5){
+    cls="Definite IE";
+    why=major>=2?"2 major criteria.":major===1?"1 major + "+minor+" minor criteria.":minor+" minor criteria.";
+  }
+  else if((major===1&&minor>=1)||minor>=3){
+    cls="Possible IE";
+    why=major===1?"1 major + "+minor+" minor criteria.":minor+" minor criteria.";
+  }
+  else{cls="Rejected";why="Does not meet criteria for possible IE.";}
+  return{big:cls,unit:"",
+    headline:major+" major · "+minor+" minor criteria",
+    lines:[why]};
+}
+function scNum(id,label,ph){return{type:"num",id:id,label:label,ph:ph};}
+function scTog(id,label,pts){return{type:"toggle",id:id,label:label,pts:pts};}
+function psiToggles(from,to){
+  var out=[];
+  for(var i=from;i<to;i++){
+    out.push(scTog(PSI_ITEMS[i][0],PSI_ITEMS[i][1],"+"+PSI_ITEMS[i][2]));
+  }
+  return out;
+}
+var SCORES=[
+{id:"sofa",title:"SOFA",compute:sofaCompute,groups:[
+  {title:"Respiration",fields:[
+    scNum("pf","PaO<sub>2</sub>/FiO<sub>2</sub> (mmHg)","e.g. 180"),
+    scTog("support","Respiratory support (ventilation / CPAP)","Support")]},
+  {title:"Coagulation and liver",fields:[
+    scNum("plt","Platelets (×10<sup>9</sup>/L)","e.g. 90"),
+    scNum("bili","Bilirubin (mg/dL)","e.g. 2.4")]},
+  {title:"Cardiovascular — vasopressor doses in mcg/kg/min, leave blank if none",fields:[
+    scNum("map","MAP (mmHg)","e.g. 65"),
+    scNum("dopa","Dopamine","e.g. 5"),
+    scNum("epi","Epinephrine","e.g. 0.05"),
+    scNum("norepi","Norepinephrine","e.g. 0.1"),
+    scTog("dobu","Dobutamine, any dose","Any dose")]},
+  {title:"CNS and renal",fields:[
+    scNum("gcs","GCS (3–15)","e.g. 12"),
+    scNum("creat","Creatinine (mg/dL)","e.g. 1.8"),
+    scNum("uop","Urine output (mL/day, optional)","e.g. 400")]}
+]},
+{id:"apache",title:"APACHE II",compute:apacheCompute,groups:[
+  {title:"Worst values in the first 24 hours",fields:[
+    scNum("temp","Temperature (°C)","e.g. 38.9"),
+    scNum("map","MAP (mmHg)","e.g. 70"),
+    scNum("hr","Heart rate (/min)","e.g. 115"),
+    scNum("rr","Respiratory rate (/min)","e.g. 28"),
+    scNum("fio2","FiO<sub>2</sub> (%)","e.g. 40"),
+    scNum("pao2","PaO<sub>2</sub> (mmHg) — if FiO<sub>2</sub> <50%","e.g. 65"),
+    scNum("aa","A–a gradient (mmHg) — if FiO<sub>2</sub> ≥50%","e.g. 300"),
+    scNum("ph","Arterial pH","e.g. 7.30"),
+    scNum("na","Sodium (mmol/L)","e.g. 138"),
+    scNum("k","Potassium (mmol/L)","e.g. 4.2"),
+    scNum("creat","Creatinine (mg/dL)","e.g. 1.6"),
+    scNum("hct","Hematocrit (%)","e.g. 32"),
+    scNum("wbc","WBC (×10<sup>9</sup>/L)","e.g. 16"),
+    scNum("gcs","GCS (3–15)","e.g. 11"),
+    scTog("arf","Acute renal failure (creatinine points doubled)","×2")]},
+  {title:"Age and chronic health",fields:[
+    scNum("age","Age (years)","e.g. 68"),
+    {type:"select",id:"chronic",label:"Chronic health points",options:[
+      ["0","None — 0 points"],
+      ["2","Elective postoperative, severe organ insufficiency / immunocompromised — 2 points"],
+      ["5","Nonoperative or emergency postoperative, severe organ insufficiency / immunocompromised — 5 points"]]}]}
+]},
+{id:"curb",title:"CURB-65",compute:curbCompute,groups:[
+  {title:"Criteria",fields:[
+    scTog("confusion","Confusion (new disorientation)"," +1"),
+    scNum("urea","Urea (mmol/L)","e.g. 8.5"),
+    scNum("bun","or BUN (mg/dL)","e.g. 24"),
+    scNum("rr","Respiratory rate (/min)","e.g. 32"),
+    scNum("sbp","Systolic BP (mmHg)","e.g. 95"),
+    scNum("dbp","Diastolic BP (mmHg)","e.g. 60"),
+    scNum("age","Age (years)","e.g. 70")]}
+]},
+{id:"psi",title:"PSI",compute:psiCompute,groups:[
+  {title:"Demographics",fields:[
+    scNum("age","Age (years)","e.g. 72"),
+    {type:"sex"},
+    scTog("nursing","Nursing home resident","+10")]},
+  {title:"Comorbid illness",fields:psiToggles(1,6)},
+  {title:"Examination",fields:psiToggles(6,11)},
+  {title:"Laboratory and imaging",fields:psiToggles(11,18)}
+]},
+{id:"lrinec",title:"LRINEC",compute:lrinecCompute,groups:[
+  {title:"Laboratory values",fields:[
+    scNum("crp","CRP (mg/L)","e.g. 180"),
+    scNum("wbc","WBC (×10<sup>9</sup>/L)","e.g. 18"),
+    scNum("hb","Hemoglobin (g/dL)","e.g. 11.5"),
+    scNum("na","Sodium (mmol/L)","e.g. 133"),
+    scNum("creat","Creatinine (mg/dL)","e.g. 1.8"),
+    scNum("glu","Glucose (mg/dL)","e.g. 210")]}
+]},
+{id:"candida",title:"Candida Score",compute:candidaCompute,groups:[
+  {title:"Criteria",fields:[
+    scTog("tpn","Total parenteral nutrition","+1"),
+    scTog("surgery","Surgery","+1"),
+    scTog("colon","Multifocal Candida colonization","+1"),
+    scTog("severe","Severe sepsis (sepsis with organ dysfunction)","+2")]}
+]},
+{id:"duke",title:"Duke criteria",compute:dukeCompute,groups:[
+  {title:"Pathologic criterion",fields:[
+    scTog("pathologic","Microorganisms or active endocarditis in a vegetation, cardiac tissue, explanted prosthesis / CIED, or arterial embolus","Definite")]},
+  {title:"Major criteria",fields:[
+    scTog("majorMicro","Microbiologic: typical organism (S. aureus, S. lugdunensis, E. faecalis, streptococci except S. pneumoniae / S. pyogenes, HACEK, Granulicatella, Abiotrophia, Gemella) in ≥2 separate blood culture sets; non-typical organism in ≥3 sets; or Coxiella phase I IgG >1:800, Bartonella IgG ≥1:800, or blood PCR for Coxiella / Bartonella / T. whipplei","Major"),
+    scTog("majorImaging","Imaging: vegetation, valvular perforation / aneurysm, abscess, pseudoaneurysm, intracardiac fistula, new significant valvular regurgitation, or new prosthetic valve dehiscence on echo / cardiac CT; or abnormal FDG PET/CT activity at a valve, graft, CIED lead or prosthetic material","Major"),
+    scTog("majorSurgical","Surgical: endocarditis on direct inspection during heart surgery, without a major imaging criterion or later histologic / microbiologic confirmation","Major")]},
+  {title:"Minor criteria",fields:[
+    scTog("minorPredisp","Predisposition: previous IE, prosthetic valve, previous valve repair, congenital heart disease, more than mild regurgitation or stenosis, endovascular CIED, hypertrophic obstructive cardiomyopathy, or injection drug use","Minor"),
+    scTog("minorFever","Fever: temperature >38.0 °C","Minor"),
+    scTog("minorVascular","Vascular phenomena: arterial emboli, septic pulmonary infarcts, cerebral or splenic abscess, mycotic aneurysm, intracranial hemorrhage, conjunctival hemorrhages, Janeway lesions, or purulent purpura","Minor"),
+    scTog("minorImmuno","Immunologic phenomena: rheumatoid factor, Osler nodes, Roth spots, or immune complex–mediated glomerulonephritis","Minor"),
+    scTog("minorMicro","Microbiologic evidence falling short of a major criterion","Minor"),
+    scTog("minorImaging","Imaging: abnormal FDG PET/CT activity within 3 months of prosthetic material implantation","Minor"),
+    scTog("minorMurmur","New valvular regurgitation on auscultation, when echocardiography is not available","Minor")]},
+  {title:"Rejection criteria",fields:[
+    scTog("rejAlt","Firm alternative diagnosis explaining the presentation","Rejected"),
+    scTog("rejAbx","No recurrence despite antibiotic therapy for <4 days","Rejected"),
+    scTog("rejPath","No pathologic or macroscopic evidence of IE at surgery or autopsy, with antibiotic therapy for <4 days","Rejected")]}
+]}
+];
+/* SCORES-END */
+var currentScore=null,scoreToggles={},scoreSex="M";
+function openScores(){
+  var grid=$("scoresGrid");grid.innerHTML="";
+  for(var i=0;i<SCORES.length;i++){
+    var btn=document.createElement("button");
+    btn.className="choice-box score-box theme-score-"+SCORES[i].id;btn.type="button";
+    btn.setAttribute("data-score",SCORES[i].id);
+    btn.innerHTML='<span class="choice-title"></span>';
+    btn.querySelector(".choice-title").textContent=SCORES[i].title;
+    btn.addEventListener("click",function(){openScore(this.getAttribute("data-score"));});
+    grid.appendChild(btn);
+  }
+  showOnly("scoresView");
+}
+function openScore(id){
+  var def=null;
+  for(var i=0;i<SCORES.length;i++){if(SCORES[i].id===id)def=SCORES[i];}
+  if(!def)return;
+  currentScore=def;scoreToggles={};scoreSex="M";
+  $("scoreDetailView").className="theme-score-"+def.id;
+  $("scoreTitle").textContent=def.title;
+  $("scoreResult").style.display="none";
+  $("scoreError").style.display="none";
+  $("scoreWarn").style.display="none";
+  var form=$("scoreForm");form.innerHTML="";
+  for(var g=0;g<def.groups.length;g++){
+    var group=def.groups[g];
+    var h=document.createElement("div");
+    h.className="score-group-title";h.textContent=group.title;
+    form.appendChild(h);
+    var fieldsDiv=null,toggleDiv=null;
+    for(var f=0;f<group.fields.length;f++){
+      var field=group.fields[f];
+      if(field.type==="toggle"){
+        fieldsDiv=null;
+        if(!toggleDiv){
+          toggleDiv=document.createElement("div");
+          toggleDiv.className="toggle-list";
+          form.appendChild(toggleDiv);
+        }
+        var tb=document.createElement("button");
+        tb.className="toggle-row";tb.type="button";
+        tb.setAttribute("aria-pressed","false");
+        tb.setAttribute("data-toggle",field.id);
+        tb.innerHTML='<span></span><span class="pts"></span>';
+        tb.firstChild.innerHTML=field.label;
+        tb.lastChild.textContent=field.pts;
+        tb.addEventListener("click",function(){
+          var tid=this.getAttribute("data-toggle");
+          scoreToggles[tid]=!scoreToggles[tid];
+          this.setAttribute("aria-pressed",scoreToggles[tid]?"true":"false");
+        });
+        toggleDiv.appendChild(tb);
+      }else{
+        toggleDiv=null;
+        if(!fieldsDiv){
+          fieldsDiv=document.createElement("div");
+          fieldsDiv.className="score-fields";
+          form.appendChild(fieldsDiv);
+        }
+        var wrap=document.createElement("div");
+        wrap.className="field";
+        if(field.type==="sex"){
+          wrap.innerHTML='<label>Sex</label><div class="seg" role="group" aria-label="Sex">'+
+            '<button type="button" data-sex="M" aria-pressed="true">Male</button>'+
+            '<button type="button" data-sex="F" aria-pressed="false">Female</button></div>';
+          var sexBtns=wrap.querySelectorAll("[data-sex]");
+          for(var s=0;s<sexBtns.length;s++){
+            sexBtns[s].addEventListener("click",function(){
+              scoreSex=this.getAttribute("data-sex");
+              var all=this.parentNode.querySelectorAll("[data-sex]");
+              for(var q=0;q<all.length;q++){
+                all[q].setAttribute("aria-pressed",
+                  all[q].getAttribute("data-sex")===scoreSex?"true":"false");
+              }
+            });
+          }
+        }else if(field.type==="select"){
+          var lab=document.createElement("label");
+          lab.setAttribute("for","sc-"+field.id);lab.innerHTML=field.label;
+          var sel=document.createElement("select");
+          sel.id="sc-"+field.id;
+          for(var op=0;op<field.options.length;op++){
+            var opt=document.createElement("option");
+            opt.value=field.options[op][0];
+            opt.textContent=field.options[op][1];
+            sel.appendChild(opt);
+          }
+          wrap.appendChild(lab);wrap.appendChild(sel);
+        }else{
+          var lab2=document.createElement("label");
+          lab2.setAttribute("for","sc-"+field.id);lab2.innerHTML=field.label;
+          var inp=document.createElement("input");
+          inp.id="sc-"+field.id;inp.type="number";
+          inp.setAttribute("inputmode","decimal");
+          inp.placeholder=field.ph||"";
+          wrap.appendChild(lab2);wrap.appendChild(inp);
+        }
+        fieldsDiv.appendChild(wrap);
+      }
+    }
+  }
+  showOnly("scoreDetailView");
+}
+$("scoreCalcBtn").addEventListener("click",function(){
+  if(!currentScore)return;
+  var api={
+    v:function(id){var el=$("sc-"+id);return el?parseFloat(el.value):NaN;},
+    t:function(id){return !!scoreToggles[id];},
+    s:function(id){var el=$("sc-"+id);return el?el.value:"";},
+    sex:scoreSex
+  };
+  var res=currentScore.compute(api);
+  var err=$("scoreError"),box=$("scoreResult"),warn=$("scoreWarn");
+  if(res.error){
+    err.textContent=res.error;err.style.display="block";
+    box.style.display="none";warn.style.display="none";
+    return;
+  }
+  err.style.display="none";
+  $("scoreBig").textContent=res.big;
+  $("scoreUnit").textContent=res.unit||"";
+  $("scoreHeadline").textContent=res.headline||"";
+  $("scoreLines").innerHTML=(res.lines||[]).join("<br>");
+  box.style.display="block";
+  if(res.warn){warn.textContent=res.warn;warn.style.display="block";}
+  else{warn.style.display="none";}
+});
+$("scoresOpenBtn").addEventListener("click",openScores);
+$("referencesOpenBtn").addEventListener("click",function(){showOnly("referencesView");});
+
 /* Back returns to the previous page; Home jumps straight to the main
    page from anywhere, so there is no need to press Back repeatedly. */
 $("navBackBtn").addEventListener("click",function(){
   if(currentView==="mdroDetailView"){
     openMdro();
+  }else if(currentView==="scoreDetailView"){
+    openScores();
   }else if(currentView==="dsDiseaseView"){
     var sys=dsSystemById(currentSystem);
     if(sys&&sys.diseases.length===1){openDs();}
