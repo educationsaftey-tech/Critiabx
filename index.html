@@ -329,13 +329,18 @@
   .references-list li:last-child{margin-bottom:0}
   /* ---------- MDRO page: exactly 8 boxes, each its own colour ---------- */
   #mdroView,#mdroDetailView{display:none}
-  .mdro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;grid-auto-rows:1fr}
+  .mdro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;grid-auto-rows:1fr}
   @media (min-width:760px){.mdro-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
-  /* MDRO boxes: abbreviation large on top, full spelled-out name small under it */
-  .mdro-box{flex-direction:column;gap:7px;min-height:10.75rem;padding:14px 10px;height:100%;min-width:0}
-  @media (min-width:760px){.mdro-box{min-height:9rem}}
-  .mdro-abbr{font-size:clamp(1.02rem,4.6vw,1.3rem);font-weight:700;line-height:1.22;overflow-wrap:break-word}
-  .mdro-full{font-size:.78rem;font-weight:600;line-height:1.3;letter-spacing:.01em;opacity:.88;overflow-wrap:break-word}
+  /* MDRO landing head, slightly tighter so all 8 boxes fit one phone screen */
+  #mdroView .mdro-head{padding:12px 16px;margin-bottom:10px}
+  #mdroView .mdro-head h2{font-size:1.3rem}
+  /* MDRO boxes: abbreviation large on top, full spelled-out name small under it.
+     ~25% shorter than before (10.75rem -> 8.05rem) so all 8 fit one phone
+     screen with none cut off below the fold. */
+  .mdro-box{flex-direction:column;gap:5px;min-height:8.05rem;padding:10px 8px;height:100%;min-width:0}
+  @media (min-width:760px){.mdro-box{min-height:6.75rem}}
+  .mdro-abbr{font-size:clamp(.92rem,4.2vw,1.15rem);font-weight:700;line-height:1.2;overflow-wrap:break-word}
+  .mdro-full{font-size:.72rem;font-weight:600;line-height:1.28;letter-spacing:.01em;opacity:.88;overflow-wrap:break-word}
   .mdro-head{background:var(--t-solid);color:#fff;border-radius:var(--radius);
     padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
   .mdro-head h2{margin:0;font-size:1.45rem;line-height:1.2}
