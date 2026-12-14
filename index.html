@@ -301,9 +301,9 @@
   .theme-mdro{--t-solid:#1e3a5f;--t-soft:#e3ebf8;--t-deep:#16283f}
   .mdro-wide{width:100%;margin-top:10px;min-height:4.8rem;padding:13px 8px}
   @media (min-width:700px){.mdro-wide{margin-top:14px}}
-  .sources{margin-top:26px}
-  .sources h2{font-size:1.05rem;margin:0 0 8px}
-  .sources ol{margin:0;padding-left:22px;color:var(--muted);line-height:1.65;font-size:.92rem}
+  .sources{margin-top:20px}
+  .sources h2{font-size:.82rem;margin:0 0 5px;color:var(--muted)}
+  .sources ol{margin:0;padding-left:20px;color:var(--muted);line-height:1.5;font-size:.76rem}
   /* ---------- MDRO page: exactly 8 boxes, each its own colour ---------- */
   #mdroView,#mdroDetailView{display:none}
   .mdro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;grid-auto-rows:1fr}
@@ -341,8 +341,69 @@
   #mdroDetailView .panel ul{margin:0 0 4px;padding-left:20px;line-height:1.6}
   #mdroDetailView .panel li{margin-bottom:7px}
   .mdro-note{font-size:.9rem;color:var(--muted);margin:0 0 14px}
+  /* ---------- Disease-Specific Empiric Therapy ----------
+     Wide home box directly under MDRO, exactly the same size, different
+     colour. Nine system boxes, each its own colour; each system opens its
+     disease boxes; each disease page is an enumeration only (Preferred /
+     Alternative / If ...), no doses — every drug name is a tappable pill
+     that opens that drug's existing page. */
+  .theme-ds{--t-solid:#8a4d0c;--t-soft:#f6e8d8;--t-deep:#6b3a08}
+  .theme-ds-cns{--t-solid:#4a4e8f;--t-soft:#e6e7f4;--t-deep:#363a6e}
+  .theme-ds-cardio{--t-solid:#a63d40;--t-soft:#f7e4e4;--t-deep:#7e2d30}
+  .theme-ds-chest{--t-solid:#1f6a6a;--t-soft:#e0efef;--t-deep:#175050}
+  .theme-ds-abdomen{--t-solid:#8a5f10;--t-soft:#f7ecd4;--t-deep:#68470c}
+  .theme-ds-renal{--t-solid:#2456a6;--t-soft:#e3ebf8;--t-deep:#1b417c}
+  .theme-ds-skin{--t-solid:#14735c;--t-soft:#e0f1ea;--t-deep:#0f5745}
+  .theme-ds-blood{--t-solid:#7a2e4d;--t-soft:#f4e3ec;--t-deep:#5c2239}
+  .theme-ds-bone{--t-solid:#715c3a;--t-soft:#efe9dd;--t-deep:#55452b}
+  .theme-ds-febrile{--t-solid:#74365e;--t-soft:#f3e6ef;--t-deep:#562747}
+  @media (prefers-color-scheme: dark){
+    .theme-ds{--t-soft:#38260f;--t-deep:#eec27f}
+    .theme-ds-cns{--t-soft:#23264a;--t-deep:#b9bdf0}
+    .theme-ds-cardio{--t-soft:#3d2022;--t-deep:#f0b3b5}
+    .theme-ds-chest{--t-soft:#173636;--t-deep:#9fd4d4}
+    .theme-ds-abdomen{--t-soft:#362a12;--t-deep:#e8c88a}
+    .theme-ds-renal{--t-soft:#1d2f4d;--t-deep:#a9c6f2}
+    .theme-ds-skin{--t-soft:#14362c;--t-deep:#8fd8bf}
+    .theme-ds-blood{--t-soft:#381d29;--t-deep:#e8aec6}
+    .theme-ds-bone{--t-soft:#322a1c;--t-deep:#d8c49c}
+    .theme-ds-febrile{--t-soft:#37202f;--t-deep:#e3b3d1}
+  }
+  #dsView,#dsSystemView,#dsDiseaseView{display:none}
+  .ds-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;grid-auto-rows:1fr}
+  @media (min-width:760px){.ds-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+  .ds-box{min-height:7rem;padding:14px 10px;height:100%;min-width:0}
+  .ds-box .choice-title{font-size:clamp(.98rem,4vw,1.25rem)}
+  /* System boxes only: plain small coloured boxes, all nine in a 3x3
+     grid so the whole set fits one phone screen without scrolling.
+     Disease boxes keep their size. */
+  #dsGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  #dsGrid .ds-box{min-height:4.6rem;padding:10px 4px;border-radius:14px}
+  #dsGrid .choice-title{font-size:clamp(.78rem,3.6vw,.98rem);line-height:1.18;
+    overflow-wrap:break-word}
+  @media (min-width:760px){
+    #dsGrid{gap:12px}
+    #dsGrid .ds-box{min-height:5.6rem;padding:14px 10px}
+    #dsGrid .choice-title{font-size:1.08rem}
+  }
+  .ds-head{background:var(--t-solid);color:#fff;border-radius:var(--radius);
+    padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+  .ds-head h2{margin:0;font-size:1.45rem;line-height:1.2}
+  #dsDiseaseView .panel{background:var(--t-soft);border-color:var(--t-solid)}
+  .empiric-list{margin:0;padding-left:26px}
+  .empiric-list li{margin:0 0 14px;font-size:1.06rem;line-height:1.6}
+  .empiric-list li:last-child{margin-bottom:2px}
+  .emp-label{font-weight:800;color:var(--t-deep)}
+  .emp-drug{font:inherit;font-weight:700;color:var(--t-deep);background:var(--surface);
+    border:1.5px solid var(--t-solid);border-radius:999px;padding:2px 11px;
+    margin:2px 1px;cursor:pointer;min-height:2.25rem}
+  .emp-drug:active{filter:brightness(.92)}
+  .emp-drug:focus-visible{outline:3px solid var(--t-deep);outline-offset:2px}
 </style>
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="CritiABX"><meta name="application-name" content="CritiABX"><meta name="theme-color" content="#0b2a4a"><script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))}</script></head>
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta name="theme-color" content="#0b2a4a" />
+</head>
 <body>
 <main>
   <!-- ============ BACK / HOME (every page except home) ============ -->
@@ -372,6 +433,9 @@
     <button class="cat-box mdro-wide theme-mdro" type="button" id="mdroOpenBtn">
       <span class="cat-name">MDRO — Preferred regimen</span>
     </button>
+    <button class="cat-box mdro-wide theme-ds" type="button" id="dsOpenBtn">
+      <span class="cat-name">Disease-Specific Empiric Therapy</span>
+    </button>
     <section class="sources" aria-labelledby="sourcesH">
       <h2 id="sourcesH">Sources</h2>
       <ol>
@@ -383,6 +447,31 @@
         <li>International Consensus Guidelines for the Optimal Use of the Polymyxins</li>
         <li>ASHP/IDSA vancomycin guideline</li>
         <li>IDSA aspergillosis guideline</li>
+        <li>IDSA bacterial meningitis guideline</li>
+        <li>IDSA healthcare-associated ventriculitis and meningitis guideline</li>
+        <li>IDSA encephalitis guideline</li>
+        <li>ESCMID brain abscess guideline</li>
+        <li>AHA infective endocarditis scientific statement</li>
+        <li>AHA cardiovascular implantable electronic device infection statement</li>
+        <li>ATS/IDSA community-acquired pneumonia guideline</li>
+        <li>IDSA/ATS hospital-acquired and ventilator-associated pneumonia guideline</li>
+        <li>AATS empyema guideline</li>
+        <li>IDSA complicated intra-abdominal infection guideline</li>
+        <li>Tokyo Guidelines — acute cholangitis and cholecystitis</li>
+        <li>ACG acute pancreatitis guideline</li>
+        <li>IDSA/SHEA Clostridioides difficile guideline</li>
+        <li>AASLD ascites and spontaneous bacterial peritonitis guidance</li>
+        <li>IDSA uncomplicated cystitis and pyelonephritis guideline</li>
+        <li>IDSA complicated urinary tract infection guideline</li>
+        <li>IDSA skin and soft tissue infections guideline</li>
+        <li>IWGDF/IDSA diabetic foot infection guideline</li>
+        <li>Surviving Sepsis Campaign guidelines</li>
+        <li>IDSA intravascular catheter-related infection guideline</li>
+        <li>IDSA candidiasis guideline</li>
+        <li>IDSA MRSA guideline</li>
+        <li>IDSA native vertebral osteomyelitis guideline</li>
+        <li>IDSA prosthetic joint infection guideline</li>
+        <li>IDSA febrile neutropenia guideline</li>
       </ol>
     </section>
   </div>
@@ -418,6 +507,30 @@
       <h2 id="mdroTitle"></h2>
     </div>
     <div class="panel" id="mdroPanel"></div>
+  </div>
+
+  <!-- ============ DISEASE-SPECIFIC: 9 SYSTEM BOXES ============ -->
+  <div id="dsView">
+    <div class="ds-head theme-ds">
+      <h2>Disease-Specific Empiric Therapy</h2>
+    </div>
+    <div class="ds-grid" id="dsGrid"></div>
+  </div>
+
+  <!-- ============ DISEASE-SPECIFIC: DISEASE BOXES OF ONE SYSTEM ============ -->
+  <div id="dsSystemView">
+    <div class="ds-head">
+      <h2 id="dsSystemTitle"></h2>
+    </div>
+    <div class="ds-grid" id="dsDiseaseGrid"></div>
+  </div>
+
+  <!-- ============ DISEASE-SPECIFIC: ONE DISEASE PAGE (enumeration only) ============ -->
+  <div id="dsDiseaseView">
+    <div class="ds-head">
+      <h2 id="dsDiseaseTitle"></h2>
+    </div>
+    <div class="panel" id="dsDiseasePanel"></div>
   </div>
 
   <!-- ============ DETAIL VIEW ============ -->
@@ -565,13 +678,13 @@
 var DRUGS = [
 /* ---------------- ANTIBIOTICS ---------------- */
 {id:"meropenem",n:"Meropenem",c:"antibiotic",r:"IV",
- std:"Usual dose (febrile neutropenia, pneumonia, Pseudomonas): 1 g IV q8h. CF / CNS infections: 2 g IV q8h. Given as a 3-hour extended infusion. A 2 g q8h extended infusion may be considered in life-threatening infection with resistant organisms (MIC 2 mg/L), CrCl ≥130.",
+ std:"Usual dose (febrile neutropenia, pneumonia, Pseudomonas): 1 g IV q8h. CF / CNS infections: 2 g IV q8h. Given as a 3-hour extended infusion. 2 g IV q8h is preferred in obesity, CNS infection, ECMO, or CrCl ≥130 mL/min, and may be considered in life-threatening infection with resistant organisms (MIC 2 mg/L).",
  bands:[[51,9999,"1 g IV q8h"],[26,50,"1 g IV q12h"],[10,25,"0.5 g IV q12h"],[0,9,"0.5 g IV q24h"]],
  bandNote:"CF / CNS infections: CrCl >50 → 2 g q8h · 26–50 → 2 g q12h · 10–25 → 1 g q12h · <10 → 1 g q24h.",
  ihd:"500 mg IV q24h — CF/CNS: 1 g IV q24h", crrt:"1 g IV q8h — CF/CNS: 2 g IV q12h", timing:"IHD: dose daily, but give after haemodialysis on HD days.",
  hep:null, other:"Extended infusion (3 hours) for all doses."},
 {id:"cefepime",n:"Cefepime",c:"antibiotic",r:"IV — 4-hour extended infusion",
- std:"General: 1 g IV q8h or 2 g IV q12h. Pulmonary / neutropenic fever / CNS / confirmed pseudomonal or severe infection: 2 g IV q8h. All doses as 4-hour extended infusions.",
+ std:"General: 1 g IV q8h or 2 g IV q12h. Pulmonary / neutropenic fever / CNS / confirmed pseudomonal or severe infection: 2 g IV q8h, as 4-hour extended infusions. Cystitis / uUTI: 1 g IV q8h infused over 30 minutes.",
  bands:[[61,9999,"1 g IV q8h or 2 g IV q12h"],[30,60,"1 g IV q12h or 2 g IV q24h"],[11,29,"1 g IV q24h"],[0,10,"500 mg IV q24h"]],
  bandNote:"Pulmonary / neutropenic / CNS / severe: CrCl >60 → 2 g q8h · 30–60 → 2 g q12h · 11–29 → 1 g q12h · <10 → 1 g q24h.",
  ihd:"500 mg IV q24h", crrt:"2 g IV load x 1, then 1 g IV q8h (4-hour infusion)", timing:"IHD: dose daily, but give after haemodialysis on HD days. Alternative: 2 g IV post-HD only.",
@@ -593,7 +706,7 @@ var DRUGS = [
  ihd:"No change", crrt:"No change", hep:null, other:"No adjustment for renal impairment at any CrCl, including dialysis."},
 {id:"levofloxacin",n:"Levofloxacin",c:"antibiotic",r:"IV / PO",
  std:"Cystitis: 250 mg q24h. Mild–moderate diabetic foot infection (non-pseudomonal), prostatitis: 500 mg q24h. Severe infection / pneumonia / complicated UTI / osteomyelitis / PJI / intra-abdominal / Pseudomonas / Stenotrophomonas: 750 mg q24h.",
- bands:[[50,9999,"750 mg IV/PO q24h (severe infection dosing)"],[20,49,"750 mg IV/PO x 1, then 500 mg q48h"],[0,19,"750 mg IV/PO x 1, then 500 mg q48h"]],
+ bands:[[50,9999,"750 mg IV/PO q24h (severe infection dosing)"],[20,49,"750 mg IV/PO q48h (severe infection dosing)"],[0,19,"750 mg IV/PO x 1, then 500 mg q48h"]],
  bandNote:"500 mg regimen — CrCl 20–49: First / loading dose: 500 mg x 1 · Then — modified renal (maintenance) dose: 250 mg q24h. CrCl <20: First / loading dose: 500 mg x 1 · Then — modified renal (maintenance) dose: 250 mg q48h. 250 mg cystitis regimen: no change at any CrCl.",
  ihd:"First / loading dose: 750 mg x 1 · Then — modified renal (maintenance) dose: 500 mg q48h (as CrCl <20 dosing)", crrt:"First / loading dose: 750 mg x 1 · Then — modified renal (maintenance) dose: 500 mg q48h — or First / loading dose: 500 mg x 1 · Then — modified renal (maintenance) dose: 250 mg q24h", timing:"IHD: dose q48h, but give after haemodialysis on HD days.",
  hep:null, other:"IV and PO doses are equivalent."},
@@ -708,7 +821,7 @@ var DRUGS = [
  ihd:"0.94 g IV q24–48h", crrt:"1.25 g IV q8h — 2.5 g IV q8h if MIC >4 mcg/mL or deep-seated infection", timing:"IHD: dose daily, but give after haemodialysis on HD days.",
  hep:null, other:"Restricted."},
 {id:"ceftolozane",n:"Ceftolozane / Tazobactam",c:"antibiotic",r:"IV — Restricted",
- std:"Cystitis: 1.5 g IV q8h. HAP / VAP / systemic pseudomonal infection / CF exacerbation: 3 g IV q8h.",
+ std:"Cystitis / uUTI: 1.5 g IV q8h (ceftolozane 1 g, tazobactam 0.5 g), infused over 1 hour. HAP / VAP / systemic pseudomonal infection / CF exacerbation: 3 g IV q8h.",
  bands:[[51,9999,"3 g IV q8h (HAP/VAP, systemic Pseudomonas, CF) — cystitis: 1.5 g IV q8h"],[30,50,"1.5 g IV q8h — cystitis: 750 mg IV q8h"],[15,29,"750 mg IV q8h — cystitis: 375 mg IV q8h"],[0,14,"First / loading dose: 2.25 g IV x 1 · Then — modified renal (maintenance) dose: 450 mg IV q8h. Cystitis: First / loading dose: 750 mg IV x 1 · Then — modified renal (maintenance) dose: 150 mg IV q8h"]],
  ihd:"First / loading dose: 2.25 g IV x 1 · Then — modified renal (maintenance) dose: 450 mg IV q8h. Cystitis: First / loading dose: 750 mg IV x 1 · Then — modified renal (maintenance) dose: 150 mg IV q8h", crrt:"1.5 g IV q8h — alternative regimen: First / loading dose: 3 g IV x 1 · Then — modified renal (maintenance) dose: 750 mg IV q8h",
  hep:null, other:"Restricted."},
@@ -935,19 +1048,19 @@ var DRUGS = [
  bandNote:"Prophylaxis at CrCl 25–50 → BMT 400 mg twice daily, haematology/oncology 400 mg twice daily · CrCl <25 → BMT 200 mg twice daily, haematology/oncology 200 mg twice daily · CrCl <10 → 200 mg once daily (both groups).",
  ihd:"200 mg PO once daily (prophylaxis dosing; treatment dosing as CrCl <10)", crrt:null, hep:null, other:"Consider valacyclovir for VZV — less frequent dosing."},
 {id:"foscarnet",n:"Foscarnet",c:"antiviral",r:"IV. Use adjusted body weight",special:"foscarnet",
- std:"Dosed by adjusted CrCl in mL/min/kg (the calculator divides your CrCl by weight automatically). CMV induction regimens, HSV regimens and maintenance regimens each have their own column — the calculator returns the HSV regimen; the full table is in Modified renal dose.",
+ std:"Dosed by adjusted CrCl in mL/min/kg (the calculator divides your CrCl by weight automatically). CMV induction regimens, HSV regimens and maintenance regimens each have their own column — the calculator returns the HSV regimens; the full table is in Modified renal dose.",
  bands:[],
- bandNote:"Adjusted CrCl (mL/min/kg) — CMV induction (two regimens) / CMV maintenance (two regimens) / HSV: >1.4 → 60 mg/kg q8h / 90 mg/kg q12h / 90 mg/kg q24h / 120 mg/kg q24h / 40 mg/kg q8h · >1.0–1.4 → 45 q8h / 70 q12h / 70 q24h / 90 q24h / 30 q8h · >0.8–1.0 → 50 q12h / 50 q12h / 50 q24h / 65 q24h / 35 q12h · >0.6–0.8 → 40 q12h / 80 q24h / 80 q48h / 105 q48h / 25 q12h · >0.5–0.6 → 60 q24h / 60 q24h / 60 q48h / 80 q48h / 40 q24h · 0.4–0.5 → 50 q24h / 50 q24h / 50 q48h / 65 q48h / 35 q24h · <0.4 → not recommended.",
+ bandNote:"Adjusted CrCl (mL/min/kg) — CMV induction (two regimens) / CMV maintenance (two regimens) / HSV (two regimens): >1.4 → 60 mg/kg q8h / 90 mg/kg q12h / 90 mg/kg q24h / 120 mg/kg q24h / HSV 40 mg/kg q12h or 40 mg/kg q8h · >1.0–1.4 → 45 q8h / 70 q12h / 70 q24h / 90 q24h / HSV 30 mg/kg q12h or 30 mg/kg q8h · >0.8–1.0 → 50 q12h / 50 q12h / 50 q24h / 65 q24h / HSV 20 mg/kg q12h or 35 mg/kg q12h · >0.6–0.8 → 40 q12h / 80 q24h / 80 q48h / 105 q48h / HSV 35 mg/kg q24h or 25 mg/kg q12h · >0.5–0.6 → 60 q24h / 60 q24h / 60 q48h / 80 q48h / HSV 25 mg/kg q24h or 40 mg/kg q24h · 0.4–0.5 → 50 q24h / 50 q24h / 50 q48h / 65 q48h / HSV 20 mg/kg q24h or 35 mg/kg q24h · <0.4 → not recommended.",
  ihd:"45–60 mg/kg per dose IV, post-HD only (CMV induction column; no data for CMV maintenance or HSV)", crrt:null, timing:"IHD: give post-HD only.",
  hep:null, other:"Foscarnet dosing uses CrCl normalised to body weight (mL/min/kg), not the absolute CrCl. Not recommended if adjusted CrCl <0.4 mL/min/kg."},
 {id:"ganciclovir",n:"Ganciclovir",c:"antiviral",r:"IV. Use adjusted body weight",
  std:"CMV induction: 5 mg/kg IV q12h. CMV maintenance: 5 mg/kg IV q24h. (Manufacturer CrCl cut-offs; refer to BMT protocols if applicable.)",
- bands:[[70,9999,"Induction: 5 mg/kg IV q12h — maintenance: 5 mg/kg IV q24h"],[50,69,"Induction: 2.5 mg/kg IV q12h — maintenance: 2.5 mg/kg IV q24h"],[25,49,"Induction: 1.25 mg/kg IV q24h — maintenance: 0.625 mg/kg IV q24h"],[10,24,"Induction: 1.25 mg/kg IV q24h — maintenance: 0.625 mg/kg IV q24h"],[0,9,"Induction: 1.25 mg/kg IV three times weekly — maintenance: 0.625 mg/kg IV three times weekly"]],
+ bands:[[71,9999,"Induction: 5 mg/kg IV q12h — maintenance: 5 mg/kg IV q24h"],[50,70,"Induction: 2.5 mg/kg IV q12h — maintenance: 2.5 mg/kg IV q24h"],[25,49,"Induction: 2.5 mg/kg IV q24h — maintenance: 1.25 mg/kg IV q24h"],[10,24,"Induction: 1.25 mg/kg IV q24h — maintenance: 0.625 mg/kg IV q24h"],[0,9,"Induction: 1.25 mg/kg IV three times weekly — maintenance: 0.625 mg/kg IV three times weekly"]],
  ihd:"Induction: 1.25 mg/kg IV three times weekly — maintenance: 0.625 mg/kg IV three times weekly", crrt:"Induction: 2.5 mg/kg IV q12h — maintenance: 2.5 mg/kg IV q24h", timing:"IHD: give the dose after HD if it falls on an HD day.",
  hep:null, other:"Refer to BMT protocols if applicable — they may use different cut-offs."},
 {id:"oseltamivir",n:"Oseltamivir",c:"antiviral",r:"PO",
  std:"Prophylaxis: 75 mg PO q24h. Treatment: 75 mg PO q12h.",
- bands:[[61,9999,"Treatment: 75 mg PO q12h — prophylaxis: 75 mg PO q24h"],[30,60,"Treatment: 30 mg PO q12h — prophylaxis: 30 mg PO q24h"],[10,29,"Treatment: 30 mg PO q24h — prophylaxis: 30 mg PO q48h"],[0,9,"Treatment: 30 mg PO every other day — prophylaxis: 30 mg PO once weekly"]],
+ bands:[[61,9999,"Treatment: 75 mg PO q12h — prophylaxis: 75 mg PO q24h"],[30,60,"Treatment: First dose: 75 mg PO x 1 · Then — modified renal (maintenance) dose: 30 mg PO q12h — prophylaxis: 30 mg PO q24h"],[10,29,"Treatment: 30 mg PO q24h — prophylaxis: 30 mg PO q48h"],[0,9,"Treatment: 30 mg PO every other day — prophylaxis: 30 mg PO once weekly"]],
  ihd:"Prophylaxis: First dose: 30 mg PO x 1 · Then — modified renal (maintenance) dose: 30 mg PO after every other HD session. Treatment: First dose: 30 mg PO x 1 · Then — modified renal (maintenance) dose: 30 mg PO post-HD only", crrt:"Prophylaxis: 75 mg PO q24h. Treatment: 75 mg PO q12h", timing:"IHD: give post-HD only.",
  hep:null, other:"Treatment and prophylaxis doses differ — check which one you need."},
 {id:"valacyclovir",n:"Valacyclovir",c:"antiviral",r:"PO. Refer to transplant protocols if applicable",
@@ -956,7 +1069,7 @@ var DRUGS = [
  ihd:"500 mg PO q24h", crrt:null, timing:"IHD: dose daily, but give after haemodialysis on HD days.", hep:null, other:"Refer to transplant protocols if applicable."},
 {id:"valganciclovir",n:"Valganciclovir",c:"antiviral",r:"PO. Refer to transplant protocols if applicable",
  std:"Induction (14–21 days): 900 mg PO q12h. Maintenance / prophylaxis: 900 mg PO q24h.",
- bands:[[60,9999,"Induction: 900 mg PO q12h — maintenance: 900 mg PO q24h"],[40,59,"Induction: 450 mg PO q12h — maintenance: 450 mg PO q24h"],[25,39,"Induction: 450 mg PO q24h — maintenance: 450 mg PO q48h"],[10,24,"Induction: 450 mg PO q48h — maintenance: 450 mg twice weekly"],[0,9,"See IHD dosing"]],
+ bands:[[61,9999,"Induction: 900 mg PO q12h — maintenance: 900 mg PO q24h"],[40,60,"Induction: 450 mg PO q12h — maintenance: 450 mg PO q24h"],[25,39,"Induction: 450 mg PO q24h — maintenance: 450 mg PO q48h"],[10,24,"Induction: 450 mg PO q48h — maintenance: 450 mg twice weekly"],[0,9,"See IHD dosing"]],
  ihd:"Induction: 200 mg PO three times weekly, after HD only. Maintenance/prophylaxis: 100 mg PO three times weekly, after HD only", crrt:null, timing:"IHD: give after HD only, three times weekly.",
  hep:null, other:"Refer to transplant protocols if applicable."}
 ];
@@ -1113,7 +1226,7 @@ var STD_CONDITION_OVERRIDE={
   "cephalexin":{useStd:true},
   "tmpsmx":{useStd:true},
   "rifampin":{useStd:true},
-  "foscarnet":{cond:"Adjusted CrCl > 1.4 mL/min/kg:",dose:"HSV: 40 mg/kg IV q8h. CMV induction: 60 mg/kg IV q8h or 90 mg/kg IV q12h. CMV maintenance: 90 mg/kg IV q24h or 120 mg/kg IV q24h"},
+  "foscarnet":{cond:"Adjusted CrCl > 1.4 mL/min/kg:",dose:"HSV: 40 mg/kg IV q12h or 40 mg/kg IV q8h. CMV induction: 60 mg/kg IV q8h or 90 mg/kg IV q12h. CMV maintenance: 90 mg/kg IV q24h or 120 mg/kg IV q24h"},
   "cefepime-enmetazobactam":{cond:"eGFR 60–129:"},
   "sulbactam-durlobactam":{cond:"CrCl 45–129:"},
   "plazomicin":{useStd:true}
@@ -1127,12 +1240,14 @@ var STD_CONDITION_OVERRIDE={
    note) instead of repeating the full standard paragraph underneath. */
 var SPECIAL_SITUATIONS={
   "meropenem":{dose:"1 g IV q8h",
-    ifs:[["CF / CNS infection","2 g IV q8h"],
-         ["life-threatening infection with resistant organisms (MIC 2 mg/L), CrCl ≥130","consider 2 g IV q8h"]],
+    ifs:[["CF infection","2 g IV q8h"],
+         ["obesity, CNS infection, ECMO, or CrCl ≥130 mL/min","2 g IV q8h preferred"],
+         ["life-threatening infection with resistant organisms (MIC 2 mg/L)","consider 2 g IV q8h"]],
     note:"3-hour extended infusion. Usual dose covers febrile neutropenia, pneumonia and Pseudomonas."},
   "cefepime":{dose:"1 g IV q8h or 2 g IV q12h",
-    ifs:[["pulmonary infection / neutropenic fever / CNS infection / confirmed pseudomonal or severe infection","2 g IV q8h"]],
-    note:"All doses as 4-hour extended infusions."},
+    ifs:[["pulmonary infection / neutropenic fever / CNS infection / confirmed pseudomonal or severe infection","2 g IV q8h"],
+         ["cystitis / uUTI","1 g IV q8h infused over 30 minutes"]],
+    note:"Doses above as 4-hour extended infusions, except cystitis / uUTI (30 minutes)."},
   "piptazo":{dose:"3.375 g IV q6h (30-min) — or 3.375–4.5 g IV q8h over 4 hours (extended infusion)",
     ifs:[["severe infection / sepsis / CF / nosocomial pneumonia","4.5 g IV q6h (30-min)"]],
     note:"Extended infusion (4-hour) also covers CF, Pseudomonas and nosocomial pneumonia at 3.375–4.5 g IV q8h."},
@@ -1176,7 +1291,7 @@ var SPECIAL_SITUATIONS={
   "ceftazidime":{dose:"1–2 g IV q8h",
     ifs:[["severe infection","2 g IV q8h"]]},
   "ceftolozane":{dose:"3 g IV q8h (HAP / VAP / systemic pseudomonal infection / CF exacerbation)",
-    ifs:[["cystitis","1.5 g IV q8h"]]},
+    ifs:[["cystitis / uUTI","1.5 g IV q8h (ceftolozane 1 g, tazobactam 0.5 g), infused over 1 hour"]]},
   "cefpodoxime":{dose:"200 mg PO q12h (CAP / bronchitis)",
     ifs:[["uncomplicated cystitis","100 mg PO q12h"],
          ["skin / soft tissue infection","400 mg PO q12h"]]},
@@ -1215,7 +1330,7 @@ var SPECIAL_SITUATIONS={
          ["prophylaxis — BMT","800 mg PO twice daily"],
          ["prophylaxis — haematology/oncology","400 mg PO twice daily"]],
     note:"Consider valacyclovir for VZV — less frequent dosing."},
-  "foscarnet":{dose:"40 mg/kg IV q8h (HSV)",
+  "foscarnet":{dose:"40 mg/kg IV q12h or 40 mg/kg IV q8h (HSV)",
     ifs:[["CMV induction","60 mg/kg IV q8h or 90 mg/kg IV q12h"],
          ["CMV maintenance","90 mg/kg IV q24h or 120 mg/kg IV q24h"]]},
   "oseltamivir":{dose:"75 mg PO q12h (treatment)",
@@ -1391,10 +1506,18 @@ $("checkBtn").addEventListener("click",function(){
   }else if(d.special==="foscarnet"){
     var adj=Math.round((crcl/w)*100)/100;
     bandTxt="Adjusted CrCl "+adj+" mL/min/kg (CrCl ÷ weight) — foscarnet is dosed per kg";
-    var rows=[[1.4,"40 mg/kg IV q8h"],[1.0,"30 mg/kg IV q8h"],[0.8,"35 mg/kg IV q12h"],[0.6,"25 mg/kg IV q12h"],[0.5,"40 mg/kg IV q24h"],[0.4,"35 mg/kg IV q24h"]];
+    var rows=[[1.4,"40 mg/kg IV q12h or 40 mg/kg IV q8h"],[1.0,"30 mg/kg IV q12h or 30 mg/kg IV q8h"],[0.8,"20 mg/kg IV q12h or 35 mg/kg IV q12h"],[0.6,"35 mg/kg IV q24h or 25 mg/kg IV q12h"],[0.5,"25 mg/kg IV q24h or 40 mg/kg IV q24h"],[0.4,"20 mg/kg IV q24h or 35 mg/kg IV q24h"]];
     if(adj<0.4){dose="Not recommended — adjusted CrCl <0.4 mL/min/kg";}
-    else{for(var r2=0;r2<rows.length;r2++){if(adj>rows[r2][0]){dose=rows[r2][1]+" (HSV regimen)";break;}}}
-    kg=perKgTotal(dose,w);
+    else{for(var r2=0;r2<rows.length;r2++){
+      if(r2===rows.length-1?adj>=rows[r2][0]:adj>rows[r2][0]){dose=rows[r2][1]+" (HSV regimens)";break;}}}
+    /* Both HSV regimens: show the per-dose total for each mg/kg value. */
+    var mgkg=dose.match(/(\d+(?:\.\d+)?)\s*mg\/kg/g)||[];
+    var totals=[];
+    for(var m2=0;m2<mgkg.length;m2++){
+      var tot=fmtDose(parseFloat(mgkg[m2])*w)+" mg";
+      if(totals.indexOf(tot)===-1)totals.push(tot);
+    }
+    kg=totals.length?("At "+w+" kg: "+totals.join(" or ")+" per dose"):"";
     warn="CMV induction and maintenance regimens differ — see the full reference table on this page.";
   }else{
     var b2=bandFor(d,crcl);
@@ -1442,7 +1565,7 @@ function renderGrid(){
     btn.innerHTML='<span><span class="nm"></span><div class="rt"></div></span><span class="chev">›</span>';
     btn.querySelector(".nm").textContent=d.n;
     btn.querySelector(".rt").textContent=d.r+(isNoRenal(d)?" · No renal adjustment":"");
-    btn.addEventListener("click",function(){openDrug(this.getAttribute("data-id"));});
+    btn.addEventListener("click",function(){openDrug(this.getAttribute("data-id"),null);});
     grid.appendChild(btn);
   }
   $("emptyMsg").style.display=shown?"none":"block";
@@ -1557,13 +1680,15 @@ var currentDrug=null,currentSection="standard",currentRenalMode=null;
 var currentView="homeView";
 function showOnly(viewId){
   currentView=viewId;
-  var ids=["homeView","categoryView","mdroView","mdroDetailView","detailView","renalMenuView","sectionView"];
+  var ids=["homeView","categoryView","mdroView","mdroDetailView","dsView","dsSystemView","dsDiseaseView","detailView","renalMenuView","sectionView"];
   for(var i=0;i<ids.length;i++){$(ids[i]).style.display=(ids[i]===viewId)?"block":"none";}
   /* Back + Home bar on every page except the home page itself. */
   $("navBar").style.display=(viewId==="homeView")?"none":"flex";
   window.scrollTo(0,0);
 }
-function openDrug(id){
+var drugReturnView=null;
+function openDrug(id,returnView){
+  if(returnView!==undefined)drugReturnView=returnView;
   currentDrug=drugById(id);
   currentRenalMode=null;
   var d=currentDrug;
@@ -1838,40 +1963,54 @@ var MDRO=[
  alternative:[
   "Outside urinary tract: Cefepime-enmetazobactam 2.5 g IV q8h over 2 hours. After clinical response, oral step-down if susceptible: Ciprofloxacin 750 mg PO q12h, Levofloxacin 750 mg PO q24h, or TMP-SMX 8–15 mg/kg/day (TMP component) divided q8–12h.",
   "cUTI: Fosfomycin 6 g IV q8h over 1 hour — or aminoglycoside (Amikacin 15 mg/kg IV once, Gentamicin 7 mg/kg IV once, Tobramycin 7 mg/kg IV once, or Plazomicin 15 mg/kg IV once; subsequent doses by pharmacokinetic evaluation) — or Piperacillin-tazobactam, only if not critically ill and no concomitant bacteremia.",
-  "uUTI (E. coli only): Fosfomycin 3 g PO as a single dose."]},
+  "uUTI (E. coli only): Fosfomycin 3 g PO as a single dose."],
+ avoid:[
+  "Cefepime for cUTI and infections outside the urinary tract, even if the MIC is susceptible.",
+  "Piperacillin-tazobactam for invasive infection, even if susceptible — cUTI alternative only.",
+  "uUTI: doxycycline and amoxicillin-clavulanate.",
+  "Bacteremia oral step-down: nitrofurantoin, fosfomycin, amoxicillin-clavulanate, doxycycline and omadacycline."]},
 {id:"ampc",title:"AmpC",full:"AmpC Beta-Lactamase",abbr:"AmpC",
  preferred:[
-  "Invasive infection, cefepime MIC ≤8 mcg/mL and no ESBL identified: Cefepime — First / loading dose: 2 g IV x 1 over 30 minutes · Then — maintenance dose: 2 g IV q8h over 3 hours.",
+  "Invasive infection — moderate-risk AmpC species (E. cloacae complex, K. aerogenes, C. freundii, H. alvei), cefepime MIC susceptible or SDD ≤8 mcg/mL and no ESBL identified: Cefepime — First / loading dose: 2 g IV x 1 over 30 minutes · Then — maintenance dose: 2 g IV q8h over 3 hours.",
   "cUTI, if susceptible: Ciprofloxacin 400 mg IV q8h or 750 mg PO q12h — or Levofloxacin 750 mg IV/PO q24h — or TMP-SMX 8–15 mg/kg/day (TMP component) IV/PO divided q8–12h.",
-  "uUTI: Nitrofurantoin 100 mg PO q12h — or TMP-SMX 160 mg (TMP component) PO q12h."],
+  "uUTI: Nitrofurantoin 100 mg PO q12h — or TMP-SMX 160 mg (TMP component) PO q12h.",
+  "Lower-risk AmpC species (M. morganii, Providencia spp., S. marcescens): treat by AST."],
  alternative:[
   "Invasive infection if cefepime cannot be used: Meropenem 1–2 g IV q8h over 3 hours — or Imipenem-cilastatin 500 mg IV q6h over 3 hours (or 1 g IV q8h over 1 hour; CrCl ≥90: 1 g IV q6h). Non-β-lactam agents if susceptible and appropriate for the site: Ciprofloxacin, Levofloxacin, or TMP-SMX at the cUTI doses above.",
   "uUTI: aminoglycoside single dose (Amikacin 15 mg/kg IV x 1, Gentamicin 5 mg/kg IV x 1, Tobramycin 5 mg/kg IV x 1, or Plazomicin 15 mg/kg IV x 1) — or Ciprofloxacin 400 mg IV q12h or 500 mg PO q12h — or Levofloxacin 750 mg IV/PO q24h — or Pivmecillinam 370 mg PO q8h — or Sulopenem etzadroxil-probenecid 500 mg/500 mg PO q12h.",
-  "cUTI: aminoglycoside (Amikacin 15 mg/kg IV once, Gentamicin 7 mg/kg IV once, Tobramycin 7 mg/kg IV once, or Plazomicin 15 mg/kg IV once; subsequent doses by pharmacokinetic evaluation) — or Sulopenem etzadroxil-probenecid 500 mg/500 mg PO q12h."]},
+  "cUTI: aminoglycoside (Amikacin 15 mg/kg IV once, Gentamicin 7 mg/kg IV once, Tobramycin 7 mg/kg IV once, or Plazomicin 15 mg/kg IV once; subsequent doses by pharmacokinetic evaluation) — or Sulopenem etzadroxil-probenecid 500 mg/500 mg PO q12h, oral step-down only after clinical improvement on IV therapy."],
+ avoid:[
+  "Ceftriaxone, cefotaxime and ceftazidime for invasive moderate-risk AmpC infection, even if susceptible (~20% resistance emergence). Non-severe infection, improving with adequate source control: may complete the course."]},
 {id:"kpc",title:"CRE — KPC",full:"Carbapenem-Resistant Enterobacterales — Klebsiella pneumoniae Carbapenemase",abbr:"CRE — KPC",
  preferred:[
-  "Invasive infection: Meropenem-vaborbactam 4 g IV q8h over 3 hours — or Ceftazidime-avibactam 2.5 g IV q8h over 3 hours — or Imipenem-cilastatin-relebactam 1.25 g IV q6h over 30 minutes.",
-  "cUTI, if susceptible: Ciprofloxacin 400 mg IV q8h or 750 mg PO q12h, Levofloxacin 750 mg IV/PO q24h, or TMP-SMX 8–15 mg/kg/day (TMP component) divided q8–12h; the IV agents above are also preferred, particularly if clinically unstable."],
+  "Invasive infection: Meropenem-vaborbactam 4 g IV q8h over 3 hours — or Ceftazidime-avibactam 2.5 g IV q8h over 3 hours — or Imipenem-cilastatin-relebactam 1.25 g IV q6h over 30 minutes. On-treatment resistance: ceftazidime-avibactam ~10%, vs <3% for meropenem-vaborbactam and imipenem-relebactam.",
+  "cUTI, if susceptible: Ciprofloxacin 400 mg IV q8h or 750 mg PO q12h, Levofloxacin 750 mg IV/PO q24h, or TMP-SMX 8–15 mg/kg/day (TMP component) divided q8–12h; the IV agents above are also preferred, particularly if clinically unstable.",
+  "uUTI, if susceptible: aminoglycoside single dose (Amikacin 15 mg/kg IV x 1, Gentamicin 5 mg/kg IV x 1, Tobramycin 5 mg/kg IV x 1, or Plazomicin 15 mg/kg IV x 1) — or Ciprofloxacin 400 mg IV q12h or 500 mg PO q12h — or Levofloxacin 750 mg IV/PO q24h — or Nitrofurantoin 100 mg PO q12h — or TMP-SMX 160 mg (TMP component) PO q12h."],
  alternative:[
   "Invasive infection: Aztreonam-avibactam — First / loading dose: 2.67 g IV x 1 over 3 hours · Then — maintenance dose: 2 g IV q6h over 3 hours — or Cefiderocol 2 g IV q8h over 3 hours (CrCl ≥120: 2 g IV q6h).",
   "Not bloodstream or urinary tract: Eravacycline 1 mg/kg IV q12h — or Tigecycline — First / loading dose: 200 mg IV x 1 · Then — maintenance dose: 100 mg IV q12h.",
-  "cUTI: Fosfomycin 6 g IV q8h over 1 hour (preferentially E. coli) — or once-daily aminoglycoside (Amikacin 15 mg/kg IV once, Gentamicin 7 mg/kg IV once, Tobramycin 7 mg/kg IV once, or Plazomicin 15 mg/kg IV once; subsequent doses by pharmacokinetic evaluation)."]},
+  "cUTI: Fosfomycin 6 g IV q8h over 1 hour (preferentially E. coli) — or once-daily aminoglycoside (Amikacin 15 mg/kg IV once, Gentamicin 7 mg/kg IV once, Tobramycin 7 mg/kg IV once, or Plazomicin 15 mg/kg IV once; subsequent doses by pharmacokinetic evaluation).",
+  "uUTI alternative: Colistin — or oral Fosfomycin 3 g PO as a single dose (E. coli only) — or Gepotidacin 1.5 g PO q12h — or Pivmecillinam 370 mg PO q8h. Preserve new IV agents (aztreonam-avibactam, cefiderocol, ceftazidime-avibactam, IV fosfomycin, imipenem-relebactam, meropenem-vaborbactam) for when other options are precluded."]},
 {id:"oxa48",title:"CRE — OXA-48",full:"Carbapenem-Resistant Enterobacterales — Oxacillinase-48",abbr:"CRE — OXA-48",
  preferred:[
   "Invasive infection: Ceftazidime-avibactam 2.5 g IV q8h over 3 hours.",
-  "cUTI, if susceptible: Ciprofloxacin 400 mg IV q8h or 750 mg PO q12h, Levofloxacin 750 mg IV/PO q24h, or TMP-SMX 8–15 mg/kg/day (TMP component) divided q8–12h; Ceftazidime-avibactam 2.5 g IV q8h over 3 hours is also preferred, particularly if clinically unstable."],
+  "cUTI, if susceptible: Ciprofloxacin 400 mg IV q8h or 750 mg PO q12h, Levofloxacin 750 mg IV/PO q24h, or TMP-SMX 8–15 mg/kg/day (TMP component) divided q8–12h; Ceftazidime-avibactam 2.5 g IV q8h over 3 hours is also preferred, particularly if clinically unstable.",
+  "uUTI, if susceptible: aminoglycoside single dose (Amikacin 15 mg/kg IV x 1, Gentamicin 5 mg/kg IV x 1, Tobramycin 5 mg/kg IV x 1, or Plazomicin 15 mg/kg IV x 1) — or Ciprofloxacin 400 mg IV q12h or 500 mg PO q12h — or Levofloxacin 750 mg IV/PO q24h — or Nitrofurantoin 100 mg PO q12h — or TMP-SMX 160 mg (TMP component) PO q12h."],
  alternative:[
   "Invasive infection: Aztreonam-avibactam — First / loading dose: 2.67 g IV x 1 over 3 hours · Then — maintenance dose: 2 g IV q6h over 3 hours — or Cefiderocol 2 g IV q8h over 3 hours (CrCl ≥120: 2 g IV q6h).",
   "Not bloodstream or urinary tract: Eravacycline 1 mg/kg IV q12h — or Tigecycline — First / loading dose: 200 mg IV x 1 · Then — maintenance dose: 100 mg IV q12h.",
-  "cUTI: Fosfomycin 6 g IV q8h over 1 hour (preferentially E. coli) — or once-daily aminoglycoside (Amikacin 15 mg/kg IV once, Gentamicin 7 mg/kg IV once, Tobramycin 7 mg/kg IV once, or Plazomicin 15 mg/kg IV once; subsequent doses by pharmacokinetic evaluation)."]},
+  "cUTI: Fosfomycin 6 g IV q8h over 1 hour (preferentially E. coli) — or once-daily aminoglycoside (Amikacin 15 mg/kg IV once, Gentamicin 7 mg/kg IV once, Tobramycin 7 mg/kg IV once, or Plazomicin 15 mg/kg IV once; subsequent doses by pharmacokinetic evaluation).",
+  "uUTI alternative: Colistin — or oral Fosfomycin 3 g PO as a single dose (E. coli only) — or Gepotidacin 1.5 g PO q12h — or Pivmecillinam 370 mg PO q8h. Preserve new IV agents (aztreonam-avibactam, cefiderocol, ceftazidime-avibactam, IV fosfomycin, imipenem-relebactam, meropenem-vaborbactam) for when other options are precluded."]},
 {id:"mbl",title:"CRE — MBL / NDM",full:"Carbapenem-Resistant Enterobacterales — Metallo-Beta-Lactamase",abbr:"CRE — MBL / NDM",
  preferred:[
   "Invasive infection: Aztreonam-avibactam — First / loading dose: 2.67 g IV x 1 (aztreonam 2 g, avibactam 0.67 g) over 3 hours · Then — maintenance dose: 2 g IV q6h (aztreonam 1.5 g, avibactam 0.5 g) over 3 hours — or Cefiderocol 2 g IV q8h over 3 hours (CrCl ≥120: 2 g IV q6h).",
-  "cUTI, if susceptible: Ciprofloxacin 400 mg IV q8h or 750 mg PO q12h, Levofloxacin 750 mg IV/PO q24h, or TMP-SMX 8–15 mg/kg/day (TMP component) divided q8–12h; the IV agents above are also preferred, particularly if clinically unstable."],
+  "cUTI, if susceptible: Ciprofloxacin 400 mg IV q8h or 750 mg PO q12h, Levofloxacin 750 mg IV/PO q24h, or TMP-SMX 8–15 mg/kg/day (TMP component) divided q8–12h; the IV agents above are also preferred, particularly if clinically unstable.",
+  "uUTI, if susceptible: aminoglycoside single dose (Amikacin 15 mg/kg IV x 1, Gentamicin 5 mg/kg IV x 1, Tobramycin 5 mg/kg IV x 1, or Plazomicin 15 mg/kg IV x 1) — or Ciprofloxacin 400 mg IV q12h or 500 mg PO q12h — or Levofloxacin 750 mg IV/PO q24h — or Nitrofurantoin 100 mg PO q12h — or TMP-SMX 160 mg (TMP component) PO q12h."],
  alternative:[
   "If aztreonam-avibactam is not available: Ceftazidime-avibactam 2.5 g IV q8h over 3 hours PLUS Aztreonam 2 g IV q8h over 3 hours, administered simultaneously via Y-site.",
   "Not bloodstream or urinary tract: Eravacycline 1 mg/kg IV q12h — or Tigecycline — First / loading dose: 200 mg IV x 1 · Then — maintenance dose: 100 mg IV q12h.",
-  "cUTI: Fosfomycin 6 g IV q8h over 1 hour (preferentially E. coli) — or once-daily aminoglycoside (Amikacin 15 mg/kg IV once, Gentamicin 7 mg/kg IV once, Tobramycin 7 mg/kg IV once, or Plazomicin 15 mg/kg IV once; subsequent doses by pharmacokinetic evaluation)."]},
+  "cUTI: Fosfomycin 6 g IV q8h over 1 hour (preferentially E. coli) — or once-daily aminoglycoside (Amikacin 15 mg/kg IV once, Gentamicin 7 mg/kg IV once, Tobramycin 7 mg/kg IV once, or Plazomicin 15 mg/kg IV once; subsequent doses by pharmacokinetic evaluation).",
+  "uUTI alternative: Colistin — or oral Fosfomycin 3 g PO as a single dose (E. coli only) — or Gepotidacin 1.5 g PO q12h — or Pivmecillinam 370 mg PO q8h. Preserve new IV agents (aztreonam-avibactam, cefiderocol, ceftazidime-avibactam, IV fosfomycin, imipenem-relebactam, meropenem-vaborbactam) for when other options are precluded."]},
 {id:"dtr",title:"DTR Pseudomonas",full:"Difficult-to-Treat Resistance Pseudomonas aeruginosa",abbr:"DTR Pseudomonas",
  preferred:[
   "Outside urinary tract: Ceftolozane-tazobactam 3 g IV q8h over 3 hours (preferred for pneumonia) — or Ceftazidime-avibactam 2.5 g IV q8h over 3 hours — or Imipenem-cilastatin-relebactam 1.25 g IV q6h over 30 minutes.",
@@ -1918,16 +2057,304 @@ function openMdroDetail(id){
   html+="</ul><h3>Alternative:</h3><ul>";
   for(var k=0;k<m.alternative.length;k++){html+="<li>"+doseHTML(m.alternative[k],"maintenance dose")+"</li>";}
   html+="</ul>";
+  if(m.avoid&&m.avoid.length){
+    html+="<h3>Avoid:</h3><ul>";
+    for(var a=0;a<m.avoid.length;a++){html+="<li>"+doseHTML(m.avoid[a],"maintenance dose")+"</li>";}
+    html+="</ul>";
+  }
   $("mdroPanel").innerHTML=html;
   showOnly("mdroDetailView");
 }
 $("mdroOpenBtn").addEventListener("click",openMdro);
+
+/* ================= DISEASE-SPECIFIC EMPIRIC THERAPY =================
+   Nine systems, each its own colour, each opening its disease boxes;
+   each disease page is an enumeration ONLY — Preferred / Alternative /
+   If resistance, MRSA, Pseudomonas risk, beta-lactam allergy — with NO
+   doses repeated (doses live on each drug page). Every drug name is
+   tappable and opens that drug's existing page. Regimens checked
+   against the disease guidelines named in Sources on the home page:
+   IDSA meningitis / healthcare-associated ventriculitis-meningitis /
+   encephalitis, ESCMID brain abscess, AHA endocarditis and CIED,
+   ATS/IDSA CAP, IDSA/ATS HAP-VAP, AATS empyema, IDSA intra-abdominal,
+   Tokyo biliary, ACG pancreatitis, IDSA/SHEA C. difficile, AASLD SBP,
+   IDSA cystitis-pyelonephritis and complicated UTI, IDSA skin and soft
+   tissue, IWGDF/IDSA diabetic foot, Surviving Sepsis Campaign, IDSA
+   catheter-related infection, candidiasis, MRSA, vertebral
+   osteomyelitis, prosthetic joint infection and febrile neutropenia. */
+function g(id,t){return [id,t];}
+var DS_SYSTEMS=[
+{id:"cns",title:"CNS",diseases:[
+ {id:"meningitis",title:"Meningitis",lines:[
+  ["Empiric (age 18–50):",g("vancomycin-iv","Vancomycin")," + ",g("ceftriaxone","Ceftriaxone")],
+  ["If age >50: add",g("ampicillin","Ampicillin")," (Listeria cover)"],
+  ["Adjunct:","Dexamethasone before or with the first antibiotic dose — do not start after antibiotics have been given; continue only if Gram stain shows gram-positive diplococci or culture grows S. pneumoniae"]]},
+ {id:"ha-meningitis",title:"Hospital-acquired meningitis",lines:[
+  ["Preferred:",g("vancomycin-iv","Vancomycin")," + (",g("cefepime","Cefepime")," or ",g("ceftazidime","Ceftazidime")," or ",g("meropenem","Meropenem"),") — choose the beta-lactam by local susceptibility"],
+  ["If beta-lactam anaphylaxis and meropenem contraindicated (gram-negative cover):",g("aztreonam","Aztreonam")," or ",g("ciprofloxacin","Ciprofloxacin")]]},
+ {id:"encephalitis",title:"Encephalitis",lines:[
+  ["Preferred (all suspected encephalitis):",g("acyclovir-iv","Acyclovir")],
+  ["If bacterial meningitis not excluded: add empiric meningitis cover —",g("vancomycin-iv","Vancomycin")," + ",g("ceftriaxone","Ceftriaxone")," (add ",g("ampicillin","Ampicillin")," if age >50)"],
+  ["If clinical clues suggest rickettsial / ehrlichial infection in season: add",g("doxycycline","Doxycycline")]]},
+ {id:"brain-abscess",title:"Brain abscess",lines:[
+  ["Preferred (community-acquired):",g("ceftriaxone","Ceftriaxone")," + ",g("metronidazole","Metronidazole")],
+  ["If severe immunocompromise: add",g("tmpsmx","Trimethoprim / Sulfamethoxazole")," + ",g("voriconazole","Voriconazole")],
+  ["If post-neurosurgical:",g("meropenem","Meropenem")," + (",g("vancomycin-iv","Vancomycin")," or ",g("linezolid","Linezolid"),")"],
+  ["Alternative (post-neurosurgical): (",g("ceftazidime","Ceftazidime")," or ",g("cefepime","Cefepime"),") + ",g("linezolid","Linezolid")]]}
+]},
+{id:"cardio",title:"Cardiovascular",diseases:[
+ {id:"native-valve",title:"Native valve endocarditis",lines:[
+  ["Empiric, community-acquired (ESC 2023): (",g("ampicillin","Ampicillin")," + ",g("ceftriaxone","Ceftriaxone"),") or (",g("ampicillin","Ampicillin")," + (flu)cloxacillin + ",g("gentamicin","Gentamicin"),")"],
+  ["If acute, culture-negative:",g("vancomycin-iv","Vancomycin")," + ",g("cefepime","Cefepime")],
+  ["If subacute, culture-negative:",g("vancomycin-iv","Vancomycin")," + ",g("ampsulb","Ampicillin / Sulbactam")]]},
+ {id:"prosthetic-valve",title:"Prosthetic valve endocarditis",lines:[
+  ["Empiric, early (<12 months) / healthcare-associated: (",g("vancomycin-iv","Vancomycin")," or ",g("daptomycin","Daptomycin"),") + ",g("gentamicin","Gentamicin")," + ",g("rifampin","Rifampin")],
+  ["Empiric, late (≥12 months):","as community-acquired native valve — (",g("ampicillin","Ampicillin")," + ",g("ceftriaxone","Ceftriaxone"),") or (",g("ampicillin","Ampicillin")," + (flu)cloxacillin + ",g("gentamicin","Gentamicin"),")"],
+  ["Rifampin:","start only after 3–5 days of effective therapy, once bacteraemia has cleared"]]},
+ {id:"cied",title:"Pacemaker / ICD infection",lines:[
+  ["Superficial incisional (EHRA consensus):","oral anti-staphylococcal cover — (flu)cloxacillin or ",g("amoxclav","Amoxicillin / Clavulanate"),"; if high MRSA prevalence: ",g("tmpsmx","Trimethoprim / Sulfamethoxazole")," or ",g("clindamycin","Clindamycin")," or ",g("doxycycline","Doxycycline")," or ",g("linezolid","Linezolid")],
+  ["Isolated pocket infection:",g("vancomycin-iv","Vancomycin")," (alternative: ",g("daptomycin","Daptomycin"),")"],
+  ["If systemic infection: (",g("vancomycin-iv","Vancomycin")," or ",g("daptomycin","Daptomycin"),") + (",g("ceftriaxone","Ceftriaxone")," or a broader beta-lactam or ",g("gentamicin","Gentamicin"),")"]]}
+]},
+{id:"chest",title:"Chest",diseases:[
+ {id:"cap",title:"CAP",lines:[
+  ["Non-severe, inpatient (no order of preference): (",g("ampsulb","Ampicillin / Sulbactam")," or cefotaxime or ",g("ceftriaxone","Ceftriaxone")," or ",g("ceftaroline","Ceftaroline"),") + (",g("azithromycin","Azithromycin")," or clarithromycin)"],
+  ["Non-severe, inpatient (no order of preference):",g("levofloxacin","Levofloxacin")," or ",g("moxifloxacin","Moxifloxacin")," alone"],
+  ["Non-severe, inpatient (conditional alternative — e.g. if macrolide and fluoroquinolone contraindicated): (beta-lactam as above) + ",g("doxycycline","Doxycycline")],
+  ["Severe: (beta-lactam as above) + (",g("azithromycin","Azithromycin")," or clarithromycin)"],
+  ["Severe: (beta-lactam as above) + (",g("levofloxacin","Levofloxacin")," or ",g("moxifloxacin","Moxifloxacin"),") — never a fluoroquinolone alone in severe CAP"],
+  ["If prior respiratory MRSA isolation, or severe CAP with recent hospitalisation + parenteral antibiotics / locally validated MRSA risk: add",g("vancomycin-iv","Vancomycin")," or ",g("linezolid","Linezolid")],
+  ["If non-severe with MRSA risk factors only:","cultures + MRSA nasal PCR — withhold empiric MRSA cover unless positive"],
+  ["If prior respiratory Pseudomonas isolation, or severe CAP with recent hospitalisation + parenteral antibiotics / locally validated Pseudomonas risk: use an anti-pseudomonal beta-lactam —",g("piptazo","Piperacillin / Tazobactam")," or ",g("cefepime","Cefepime")," or ",g("ceftazidime","Ceftazidime")," or ",g("aztreonam","Aztreonam")," or ",g("meropenem","Meropenem")," or ",g("imipenem","Imipenem / Cilastatin")," (these do not cover ESBL)"]]},
+ {id:"hap",title:"HAP",lines:[
+  ["Empiric base (cover S. aureus, Pseudomonas, other gram-negatives):",g("piptazo","Piperacillin / Tazobactam")," or ",g("cefepime","Cefepime")," or ",g("levofloxacin","Levofloxacin")," or ",g("imipenem","Imipenem / Cilastatin")," or ",g("meropenem","Meropenem")],
+  ["Add MRSA cover only if:","IV antibiotics within 90 days, unit MRSA prevalence >20% or unknown, or high mortality risk (ventilatory support for HAP / septic shock) — add ",g("vancomycin-iv","Vancomycin")," or ",g("linezolid","Linezolid")],
+  ["Use two anti-pseudomonal agents from different classes only if:","IV antibiotics within 90 days, structural lung disease (bronchiectasis / cystic fibrosis), or high mortality risk — second agent from a different class than the base, e.g. ",g("ciprofloxacin","Ciprofloxacin")," / ",g("levofloxacin","Levofloxacin")," (if base is not a fluoroquinolone) or ",g("gentamicin","Gentamicin")," or ",g("amikacin","Amikacin"),"; never an aminoglycoside as the sole anti-pseudomonal agent"]]},
+ {id:"vap",title:"VAP",lines:[
+  ["Empiric base (cover S. aureus, Pseudomonas, other gram-negatives):",g("piptazo","Piperacillin / Tazobactam")," or ",g("cefepime","Cefepime")," or ",g("levofloxacin","Levofloxacin")," or ",g("imipenem","Imipenem / Cilastatin")," or ",g("meropenem","Meropenem")],
+  ["Add MRSA cover only if:","IV antibiotics within 90 days, or unit MRSA prevalence >10–20% or unknown — add ",g("vancomycin-iv","Vancomycin")," or ",g("linezolid","Linezolid")],
+  ["Use two anti-pseudomonal agents from different classes only if:","MDR risk factor (IV antibiotics within 90 days, septic shock at VAP onset, ARDS before VAP, ≥5 days hospitalisation before VAP, acute renal replacement therapy before VAP) or ≥10% of gram-negative isolates resistant to the base agent, or unit where local susceptibility data are unavailable — second agent from a different class than the base, e.g. ",g("ciprofloxacin","Ciprofloxacin")," / ",g("levofloxacin","Levofloxacin")," (if base is not a fluoroquinolone) or ",g("gentamicin","Gentamicin")," or ",g("amikacin","Amikacin"),"; never an aminoglycoside as the sole anti-pseudomonal agent"]]},
+ {id:"aspiration",title:"Aspiration pneumonia",lines:[
+  ["Preferred:","standard CAP therapy by severity (see CAP) — no routine added anaerobic coverage"],
+  ["Beta-lactam component examples: (",g("ampsulb","Ampicillin / Sulbactam")," or ",g("ceftriaxone","Ceftriaxone"),") + (",g("azithromycin","Azithromycin")," or ",g("levofloxacin","Levofloxacin")," or ",g("moxifloxacin","Moxifloxacin"),") — ",g("ampsulb","Ampicillin / Sulbactam")," alone is not a complete regimen"],
+  ["If lung abscess / empyema:","add anaerobic coverage (see Lung abscess / Empyema)"]]},
+ {id:"lung-abscess",title:"Lung abscess / Empyema",lines:[
+  ["Empyema, community-acquired (AATS): (",g("ceftriaxone","Ceftriaxone")," + ",g("metronidazole","Metronidazole"),") or ",g("ampsulb","Ampicillin / Sulbactam")],
+  ["Empyema, hospital-acquired / post-procedural (AATS): (",g("vancomycin-iv","Vancomycin")," + ",g("cefepime","Cefepime")," + ",g("metronidazole","Metronidazole"),") or (",g("vancomycin-iv","Vancomycin")," + ",g("piptazo","Piperacillin / Tazobactam"),")"],
+  ["Lung abscess:","no separate AATS regimen — anaerobic cover as for empyema above; avoid aminoglycosides in empyema"]]}
+]},
+{id:"abdomen",title:"Abdomen",diseases:[
+ {id:"iai",title:"Intra-abdominal infection / Peritonitis",lines:[
+  ["Community-acquired, mild–moderate: (",g("ceftriaxone","Ceftriaxone")," + ",g("metronidazole","Metronidazole"),") or ",g("ertapenem","Ertapenem")],
+  ["Community-acquired, high severity / high risk:",g("piptazo","Piperacillin / Tazobactam")," or ",g("meropenem","Meropenem")," or ",g("imipenem","Imipenem / Cilastatin")],
+  ["Healthcare-associated / high resistance risk:",g("meropenem","Meropenem")," or ",g("imipenem","Imipenem / Cilastatin")," preferred — ",g("cefepime","Cefepime")," + ",g("metronidazole","Metronidazole")," and ",g("piptazo","Piperacillin / Tazobactam")," are not recommended where ESBL / Pseudomonas resistance thresholds are met"],
+  ["If MRSA risk (healthcare-associated / known colonisation): add",g("vancomycin-iv","Vancomycin")],
+  ["If severe beta-lactam allergy:",g("aztreonam","Aztreonam")," + ",g("metronidazole","Metronidazole")," plus gram-positive cover as clinically indicated"]]},
+ {id:"biliary",title:"Cholecystitis / Cholangitis",lines:[
+  ["Community-acquired, grade I:",g("ceftriaxone","Ceftriaxone")," alone — no routine ",g("metronidazole","Metronidazole")," unless biliary-enteric anastomosis"],
+  ["Community-acquired, grade II:",g("piptazo","Piperacillin / Tazobactam")," or ",g("ertapenem","Ertapenem")," or (",g("cefepime","Cefepime")," + ",g("metronidazole","Metronidazole"),")"],
+  ["Grade III / healthcare-associated:",g("meropenem","Meropenem")," or ",g("piptazo","Piperacillin / Tazobactam")," or (",g("cefepime","Cefepime")," + ",g("metronidazole","Metronidazole"),")"],
+  ["If enterococcal cover needed (grade III / healthcare-associated): add",g("vancomycin-iv","Vancomycin")]]},
+ {id:"pancreatic-necrosis",title:"Infected pancreatic necrosis",lines:[
+  ["Preferred: carbapenem —",g("meropenem","Meropenem")," or ",g("imipenem","Imipenem / Cilastatin")],
+  ["Sterile necrosis:","no prophylactic antibiotics"]]},
+ {id:"cdiff",title:"C. difficile",lines:[
+  ["Preferred:",g("fidaxomicin","Fidaxomicin")],
+  ["Alternative:",g("vancomycin-po","Vancomycin (oral)")],
+  ["If fulminant:",g("vancomycin-po","Vancomycin (oral)")," + ",g("metronidazole","Metronidazole IV")],
+  ["If fidaxomicin / vancomycin unavailable (non-severe):",g("metronidazole","Metronidazole (oral)")]]},
+ {id:"sbp",title:"Spontaneous bacterial peritonitis",lines:[
+  ["Community-acquired:","IV third-generation cephalosporin — cefotaxime or ",g("ceftriaxone","Ceftriaxone")],
+  ["Nosocomial:",g("piptazo","Piperacillin / Tazobactam")],
+  ["If known VRE / VRE colonisation: add",g("daptomycin","Daptomycin")],
+  ["If known MDR gram-negative organisms:",g("meropenem","Meropenem")],
+  ["Adjunct:","Albumin — day 1 and day 3"]]}
+]},
+{id:"renal",title:"Renal / Urosepsis",diseases:[
+ {id:"cystitis",title:"Cystitis",lines:[
+  ["Options (uncomplicated cystitis):","Nitrofurantoin or ",g("tmpsmx","Trimethoprim / Sulfamethoxazole")," (only if local resistance ≤20% or known susceptible) or ",g("fosfomycin","Fosfomycin")," (inferior efficacy)"],
+  ["Only when the above cannot be used:",g("cephalexin","Cephalexin")," or ",g("cefpodoxime","Cefpodoxime")," or ",g("amoxclav","Amoxicillin / Clavulanate")]]},
+ {id:"pyelonephritis",title:"Pyelonephritis",lines:[
+  ["Outpatient (if fluoroquinolone resistance ≤10%):",g("ciprofloxacin","Ciprofloxacin")," or ",g("levofloxacin","Levofloxacin")],
+  ["Inpatient (unranked options):","IV ",g("ciprofloxacin","Ciprofloxacin")," / ",g("levofloxacin","Levofloxacin"),", or aminoglycoside ± ",g("ampicillin","Ampicillin"),", or extended-spectrum cephalosporin / penicillin ± aminoglycoside, or carbapenem (",g("ertapenem","Ertapenem")," / ",g("meropenem","Meropenem"),")"],
+  ["If septic:","follow the Complicated UTI / Urosepsis pathway"]]},
+ {id:"cuti",title:"Complicated UTI / Urosepsis",lines:[
+  ["Initial empiric classes (choose by four-step assessment — severity, resistance risk, prior cultures / antibiotics, local antibiogram):","third- / fourth-generation cephalosporin, carbapenem, ",g("piptazo","Piperacillin / Tazobactam"),", or fluoroquinolone"],
+  ["Examples:",g("ceftriaxone","Ceftriaxone")," (no Pseudomonas cover) or ",g("cefepime","Cefepime")," or ",g("piptazo","Piperacillin / Tazobactam")," or ",g("ciprofloxacin","Ciprofloxacin")," or ",g("levofloxacin","Levofloxacin")," or ",g("meropenem","Meropenem")],
+  ["Note:","sepsis alone does not mandate ",g("meropenem","Meropenem")," — severity is one step of the assessment"],
+  ["After AST:","review empiric ",g("cefepime","Cefepime")," / ",g("piptazo","Piperacillin / Tazobactam")," — if ESBL is confirmed, avoid ",g("cefepime","Cefepime"),"; ",g("piptazo","Piperacillin / Tazobactam")," is not therapy for invasive ESBL infection, even if susceptible"]]},
+ {id:"cauti",title:"Catheter-associated UTI",lines:[
+  ["Guideline position:","IDSA catheter-associated UTI guideline names no empiric regimen"],
+  ["First:","urine culture before antibiotics; replace the catheter if in place ≥2 weeks, then culture from the new catheter"],
+  ["Do not treat:","asymptomatic bacteriuria"],
+  ["Empiric choice:","follow the Complicated UTI four-step assessment (severity, resistance risk, prior cultures / antibiotics, local antibiogram)"]]}
+]},
+{id:"skin",title:"Skin",diseases:[
+ {id:"cellulitis",title:"Cellulitis",lines:[
+  ["Mild (oral):",g("cephalexin","Cephalexin")],
+  ["Moderate (IV):",g("cefazolin","Cefazolin")," or ",g("ceftriaxone","Ceftriaxone")],
+  ["If purulent / MRSA risk: (",g("tmpsmx","Trimethoprim / Sulfamethoxazole")," or ",g("doxycycline","Doxycycline"),") + a beta-lactam (",g("cephalexin","Cephalexin")," / ",g("cefazolin","Cefazolin"),")"],
+  ["If severe:",g("vancomycin-iv","Vancomycin")," IV or another IV agent covering MRSA + streptococci"]]},
+ {id:"nec-fasc",title:"Necrotizing fasciitis",lines:[
+  ["Empiric: (",g("vancomycin-iv","Vancomycin")," or ",g("linezolid","Linezolid"),") + (",g("piptazo","Piperacillin / Tazobactam")," or ",g("meropenem","Meropenem")," / ",g("imipenem","Imipenem / Cilastatin"),")"],
+  ["Alternative:",g("vancomycin-iv","Vancomycin")," + ",g("ceftriaxone","Ceftriaxone")," + ",g("metronidazole","Metronidazole")],
+  ["If documented group A streptococcal infection:",g("peng","Penicillin G")," + ",g("clindamycin","Clindamycin")," (",g("clindamycin","Clindamycin")," is not routine empiric cover and is redundant with ",g("linezolid","Linezolid"),")"],
+  ["Plus:","emergent surgical debridement"]]},
+ {id:"wound",title:"Wound infection",lines:[
+  ["Bite wound:",g("amoxclav","Amoxicillin / Clavulanate")," — never ",g("cephalexin","Cephalexin")," alone for a bite"],
+  ["If purulent / MRSA risk:",g("tmpsmx","Trimethoprim / Sulfamethoxazole")," or ",g("doxycycline","Doxycycline")],
+  ["If severe bite infection (IV):",g("ampsulb","Ampicillin / Sulbactam")," or ",g("piptazo","Piperacillin / Tazobactam")," or a carbapenem — no routine ",g("vancomycin-iv","Vancomycin")]]},
+ {id:"ssi",title:"Surgical site infection",lines:[
+  ["First:","suture removal + incision and drainage — systemic therapy is not routine"],
+  ["If systemic signs, clean trunk / extremity surgery (away from axilla / perineum):",g("cefazolin","Cefazolin")],
+  ["If high MRSA risk: add",g("vancomycin-iv","Vancomycin")," or ",g("linezolid","Linezolid")," or ",g("daptomycin","Daptomycin")," or Telavancin or ",g("ceftaroline","Ceftaroline")," (add-on only, not sole therapy)"],
+  ["If axilla / gastrointestinal tract / perineum / female genital tract surgery: (cephalosporin or fluoroquinolone) + ",g("metronidazole","Metronidazole")," — e.g. (",g("ceftriaxone","Ceftriaxone")," + ",g("metronidazole","Metronidazole"),") or (",g("ciprofloxacin","Ciprofloxacin")," + ",g("metronidazole","Metronidazole"),")"]]},
+ {id:"diabetic-foot",title:"Diabetic foot infection",lines:[
+  ["Mild:",g("cephalexin","Cephalexin")," or cloxacillin (",g("amoxclav","Amoxicillin / Clavulanate")," only in specific circumstances)"],
+  ["Moderate or severe (stratify by complicating factors):",g("ampsulb","Ampicillin / Sulbactam")," or ",g("ertapenem","Ertapenem")," or (",g("piptazo","Piperacillin / Tazobactam")," or ",g("meropenem","Meropenem"),") if severe / extensive"],
+  ["If MRSA risk: add",g("vancomycin-iv","Vancomycin")," or ",g("linezolid","Linezolid")," or ",g("daptomycin","Daptomycin")],
+  ["Pseudomonas:","no routine empiric cover in temperate climates — cover only if isolated from the site in the previous few weeks or other stated risk"]]}
+]},
+{id:"blood",title:"Bloodstream / Sepsis",diseases:[
+ {id:"sepsis-unknown",title:"Sepsis, unknown source",lines:[
+  ["Guideline position:","Surviving Sepsis Campaign names no specific agents — choose by likely source, local resistance and prior cultures"],
+  ["Empiric:","broad gram-negative cover with one agent if MDR risk is low"],
+  ["If high MRSA risk: add MRSA cover (e.g.",g("vancomycin-iv","Vancomycin"),"); if low MRSA risk, do not add MRSA cover"],
+  ["If high MDR gram-negative risk:","use two gram-negative agents from different classes; if low risk, one agent"],
+  ["If high fungal risk: add empiric antifungal therapy; if low risk, do not"]]},
+ {id:"clabsi",title:"CLABSI",lines:[
+  ["Empiric gram-positive cover:",g("vancomycin-iv","Vancomycin")," only if elevated MRSA prevalence"],
+  ["If MRSA vancomycin MIC >2:",g("daptomycin","Daptomycin")," instead of ",g("vancomycin-iv","Vancomycin")],
+  ["Empiric gram-negative cover:",g("cefepime","Cefepime")," or ",g("piptazo","Piperacillin / Tazobactam")," or ",g("meropenem","Meropenem")],
+  ["If septic with Candida risk factors: add","an echinocandin (e.g. ",g("caspofungin","Caspofungin"),") or selected ",g("fluconazole","Fluconazole")],
+  ["Avoid:","empiric ",g("linezolid","Linezolid")]]},
+ {id:"candidemia",title:"Candidemia",lines:[
+  ["Preferred:","an echinocandin — ",g("caspofungin","Caspofungin")," or micafungin or anidulafungin (no preference among them)"],
+  ["Alternative:",g("fluconazole","Fluconazole")," only if not critically ill and fluconazole resistance unlikely (non-neutropenic), or not critically ill with no prior azole exposure (neutropenic)"],
+  ["Step-down to",g("fluconazole","Fluconazole")," only if clinically stable, isolate susceptible, and repeat blood cultures negative"]]},
+ {id:"sab",title:"S. aureus bacteremia",lines:[
+  ["If proven MRSA:",g("vancomycin-iv","Vancomycin")," or ",g("daptomycin","Daptomycin")," — ",g("daptomycin","Daptomycin")," not if the source is pneumonia"],
+  ["If MSSA:",g("cefazolin","Cefazolin")," or ",g("nafcillin","Nafcillin")," / oxacillin (stop ",g("vancomycin-iv","Vancomycin"),")"]]}
+]},
+{id:"bone",title:"Bone & Joint",diseases:[
+ {id:"osteomyelitis",title:"Osteomyelitis",lines:[
+  ["Scope:","regimens below are from the IDSA native vertebral osteomyelitis guideline"],
+  ["If septic / haemodynamically unstable:",g("vancomycin-iv","Vancomycin")," + gram-negative cover (",g("ceftriaxone","Ceftriaxone")," or ",g("cefepime","Cefepime")," or a carbapenem or ",g("ciprofloxacin","Ciprofloxacin"),")"],
+  ["If stable neurology and haemodynamics:","withhold empiric antibiotics until blood cultures / biopsy"],
+  ["If proven Pseudomonas:",g("cefepime","Cefepime")," or ",g("meropenem","Meropenem")," or ",g("ciprofloxacin","Ciprofloxacin")," by susceptibility — ",g("vancomycin-iv","Vancomycin")," not routinely continued"],
+  ["If MSSA:",g("cefazolin","Cefazolin")," or ",g("nafcillin","Nafcillin")]]},
+ {id:"septic-arthritis",title:"Septic arthritis",lines:[
+  ["Guideline position:","no IDSA empiric regimen — lines below are standard practice, not a guideline recommendation"],
+  ["Standard empiric:",g("vancomycin-iv","Vancomycin")," + ",g("ceftriaxone","Ceftriaxone")],
+  ["If Pseudomonas risk:",g("vancomycin-iv","Vancomycin")," + ",g("cefepime","Cefepime")],
+  ["If MSSA:",g("cefazolin","Cefazolin")," or ",g("nafcillin","Nafcillin")]]},
+ {id:"pji",title:"Prosthetic joint infection",lines:[
+  ["Guideline position:","IDSA prosthetic joint guideline recommends no empiric regimen"],
+  ["If medically stable:","withhold antibiotics ≥2 weeks before synovial / intraoperative cultures"],
+  ["If sepsis:","cultures first, then empiric cover without delay"],
+  ["If staphylococcal and implant retained: add",g("rifampin","Rifampin")," with a companion drug, after debridement once the wound is dry — never ",g("rifampin","Rifampin")," alone"],
+  ["If MSSA, implant retained: (",g("cefazolin","Cefazolin")," or ",g("nafcillin","Nafcillin"),") + ",g("rifampin","Rifampin")]]}
+]},
+{id:"febrile",title:"Febrile Neutropenia",diseases:[
+ {id:"febrile-neutropenia",title:"Febrile Neutropenia",lines:[
+  ["High risk:",g("cefepime","Cefepime")," or ",g("piptazo","Piperacillin / Tazobactam")," or ",g("meropenem","Meropenem")," or ",g("imipenem","Imipenem / Cilastatin")],
+  ["Add",g("vancomycin-iv","Vancomycin")," only if: catheter / skin-soft-tissue infection, pneumonia, haemodynamic instability, or MRSA risk — stop at 2 days if no gram-positive evidence"],
+  ["Low risk, oral (outpatient): (",g("ciprofloxacin","Ciprofloxacin")," or ",g("levofloxacin","Levofloxacin"),") + ",g("amoxclav","Amoxicillin / Clavulanate")," — if penicillin allergy, ",g("clindamycin","Clindamycin")," instead of ",g("amoxclav","Amoxicillin / Clavulanate"),"; fluoroquinolone alone is not recommended as initial empiric outpatient therapy"],
+  ["If immediate-type penicillin hypersensitivity: (",g("aztreonam","Aztreonam")," + ",g("vancomycin-iv","Vancomycin"),") or (",g("ciprofloxacin","Ciprofloxacin")," + ",g("clindamycin","Clindamycin"),")"],
+  ["Add empiric antifungal only if:","high risk with persistent / recurrent fever after 4–7 days of antibacterials and expected neutropenia >7 days — ",g("caspofungin","Caspofungin")," or ",g("voriconazole","Voriconazole")," or ",g("amphotericin","Amphotericin B, Liposomal")]]}
+]}
+];
+var currentSystem=null,currentDisease=null;
+function dsSystemById(id){
+  for(var i=0;i<DS_SYSTEMS.length;i++){if(DS_SYSTEMS[i].id===id)return DS_SYSTEMS[i];}
+  return null;
+}
+function openDs(){
+  var grid=$("dsGrid");grid.innerHTML="";
+  for(var i=0;i<DS_SYSTEMS.length;i++){
+    var btn=document.createElement("button");
+    btn.className="choice-box ds-box theme-ds-"+DS_SYSTEMS[i].id;btn.type="button";
+    btn.setAttribute("data-system",DS_SYSTEMS[i].id);
+    btn.innerHTML='<span class="choice-title"></span>';
+    btn.querySelector(".choice-title").textContent=DS_SYSTEMS[i].title;
+    btn.addEventListener("click",function(){
+      var sys=dsSystemById(this.getAttribute("data-system"));
+      /* Febrile Neutropenia is one page, split by risk — open it directly. */
+      if(sys.diseases.length===1){openDisease(sys.id,sys.diseases[0].id);}
+      else{openSystem(sys.id);}
+    });
+    grid.appendChild(btn);
+  }
+  showOnly("dsView");
+}
+function openSystem(systemId){
+  var sys=dsSystemById(systemId);
+  if(!sys)return;
+  currentSystem=sys.id;
+  $("dsSystemView").className="theme-ds-"+sys.id;
+  $("dsSystemTitle").textContent=sys.title;
+  var grid=$("dsDiseaseGrid");grid.innerHTML="";
+  for(var i=0;i<sys.diseases.length;i++){
+    var btn=document.createElement("button");
+    btn.className="choice-box ds-box theme-ds-"+sys.id;btn.type="button";
+    btn.setAttribute("data-disease",sys.diseases[i].id);
+    btn.innerHTML='<span class="choice-title"></span>';
+    btn.querySelector(".choice-title").textContent=sys.diseases[i].title;
+    btn.addEventListener("click",function(){openDisease(currentSystem,this.getAttribute("data-disease"));});
+    grid.appendChild(btn);
+  }
+  showOnly("dsSystemView");
+}
+function openDisease(systemId,diseaseId){
+  var sys=dsSystemById(systemId);
+  if(!sys)return;
+  var dis=null;
+  for(var i=0;i<sys.diseases.length;i++){if(sys.diseases[i].id===diseaseId)dis=sys.diseases[i];}
+  if(!dis)return;
+  currentSystem=sys.id;currentDisease=dis.id;
+  $("dsDiseaseView").className="theme-ds-"+sys.id;
+  $("dsDiseaseTitle").textContent=dis.title;
+  var panel=$("dsDiseasePanel");panel.innerHTML="";
+  var ol=document.createElement("ol");ol.className="empiric-list";
+  for(var j=0;j<dis.lines.length;j++){
+    var line=dis.lines[j];
+    var li=document.createElement("li");
+    var label=document.createElement("span");label.className="emp-label";
+    label.textContent=line[0]+" ";
+    li.appendChild(label);
+    for(var k=1;k<line.length;k++){
+      var seg=line[k];
+      if(typeof seg==="string"){
+        li.appendChild(document.createTextNode(seg));
+      }else{
+        var pill=document.createElement("button");
+        pill.className="emp-drug";pill.type="button";
+        pill.setAttribute("data-drug",seg[0]);
+        pill.textContent=seg[1];
+        pill.addEventListener("click",function(){openDrug(this.getAttribute("data-drug"),"dsDiseaseView");});
+        li.appendChild(pill);
+      }
+    }
+    ol.appendChild(li);
+  }
+  panel.appendChild(ol);
+  showOnly("dsDiseaseView");
+}
+$("dsOpenBtn").addEventListener("click",openDs);
 
 /* Back returns to the previous page; Home jumps straight to the main
    page from anywhere, so there is no need to press Back repeatedly. */
 $("navBackBtn").addEventListener("click",function(){
   if(currentView==="mdroDetailView"){
     openMdro();
+  }else if(currentView==="dsDiseaseView"){
+    var sys=dsSystemById(currentSystem);
+    if(sys&&sys.diseases.length===1){openDs();}
+    else if(sys){openSystem(sys.id);}
+    else{showOnly("homeView");}
+  }else if(currentView==="dsSystemView"||currentView==="dsView"){
+    if(currentView==="dsSystemView"){openDs();}
+    else{showOnly("homeView");}
   }else if(currentView==="sectionView"){
     if(currentDrug&&currentSection==="renal"&&currentRenalMode){openRenalMenu();}
     else if(currentDrug){openDrug(currentDrug.id);}
@@ -1936,7 +2363,10 @@ $("navBackBtn").addEventListener("click",function(){
     if(currentDrug){openDrug(currentDrug.id);}
     else{showOnly("homeView");}
   }else if(currentView==="detailView"){
-    if(currentDrug){openCategory(currentDrug.c);}
+    if(drugReturnView==="dsDiseaseView"&&currentSystem&&currentDisease){
+      openDisease(currentSystem,currentDisease);
+    }
+    else if(currentDrug){openCategory(currentDrug.c);}
     else{showOnly("homeView");}
   }else{
     showOnly("homeView");
@@ -1945,5 +2375,6 @@ $("navBackBtn").addEventListener("click",function(){
 $("navHomeBtn").addEventListener("click",function(){showOnly("homeView");});
 
 </script>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))}</script>
 </body>
 </html>
