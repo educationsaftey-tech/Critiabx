@@ -198,7 +198,12 @@
   .choice-box:active{border-color:var(--teal);background:var(--teal-soft)}
   .choice-grid.count-1{grid-template-columns:1fr;max-width:560px}
   .choice-grid.count-3{grid-template-columns:repeat(3,1fr)}
-  @media (min-width:760px){.choice-grid.count-4{grid-template-columns:repeat(4,1fr)}}
+  .choice-grid.count-5>.choice-box:last-child{grid-column:1/-1}
+  @media (min-width:760px){
+    .choice-grid.count-4{grid-template-columns:repeat(4,1fr)}
+    .choice-grid.count-5{grid-template-columns:repeat(5,1fr)}
+    .choice-grid.count-5>.choice-box:last-child{grid-column:auto}
+  }
   .seq-label{font-weight:700;color:var(--teal-dark)}
   @media (prefers-color-scheme: dark){.seq-label{color:var(--teal)}}
   .result .dose .seq-label{display:block;font-size:.78rem;text-transform:uppercase;
@@ -228,6 +233,7 @@
   .theme-mode-ihd{--t-solid:#2d5fa3;--t-soft:#e4ecf8;--t-deep:#21487c}
   .theme-mode-crrt{--t-solid:#9c3f55;--t-soft:#f8e6ea;--t-deep:#772f40}
   .theme-sec-standard{--t-solid:#315f7d;--t-soft:#e4eef5;--t-deep:#24485f}
+  .theme-sec-extended{--t-solid:#9a3d2e;--t-soft:#f6e3de;--t-deep:#722b20}
   .theme-sec-renal{--t-solid:#1f6a6a;--t-soft:#e0efef;--t-deep:#175050}
   .theme-sec-hepatic{--t-solid:#8a5f10;--t-soft:#f7ecd4;--t-deep:#68470c}
   .theme-sec-other{--t-solid:#565b8c;--t-soft:#e8e9f4;--t-deep:#404468}
@@ -240,6 +246,7 @@
     .theme-mode-ihd{--t-soft:#1c3050;--t-deep:#aac8f0}
     .theme-mode-crrt{--t-soft:#3a1f28;--t-deep:#eda3b1}
     .theme-sec-standard{--t-soft:#1a3040;--t-deep:#a5cbe0}
+    .theme-sec-extended{--t-soft:#3a211c;--t-deep:#edb7aa}
     .theme-sec-renal{--t-soft:#173636;--t-deep:#9fd4d4}
     .theme-sec-hepatic{--t-soft:#362a12;--t-deep:#e8c88a}
     .theme-sec-other{--t-soft:#262945;--t-deep:#bcbfe6}
@@ -642,6 +649,7 @@
       <ol class="references-list">
         <li>Stanford Health Care Antimicrobial Dosing Reference Guide</li>
         <li>Aminoglycosides 2026</li>
+        <li>Stanford Health Care Aminoglycoside Dosing Guideline</li>
         <li>Stanford SHC Vancomycin Dosing Guide</li>
         <li>IDSA 2026 AMR Guidance</li>
         <li>FDA labels</li>
@@ -649,6 +657,7 @@
         <li>ASHP/IDSA vancomycin guideline</li>
         <li>IDSA aspergillosis guideline</li>
         <li>IDSA bacterial meningitis guideline</li>
+        <li>NICE guideline NG240 — Meningitis (bacterial) and meningococcal disease</li>
         <li>IDSA healthcare-associated ventriculitis and meningitis guideline</li>
         <li>IDSA encephalitis guideline</li>
         <li>ESCMID brain abscess guideline</li>
@@ -658,6 +667,8 @@
         <li>EHRA cardiovascular implantable electronic device infection consensus</li>
         <li>IDSA catheter-associated urinary tract infection guideline</li>
         <li>ATS/IDSA community-acquired pneumonia guideline</li>
+        <li>NICE guideline NG250 — Pneumonia: diagnosis and management</li>
+        <li>ERS/ESICM/ESCMID/ALAT severe community-acquired pneumonia guideline</li>
         <li>IDSA/ATS hospital-acquired and ventilator-associated pneumonia guideline</li>
         <li>AATS empyema guideline</li>
         <li>IDSA complicated intra-abdominal infection guideline</li>
@@ -672,6 +683,11 @@
         <li>Surviving Sepsis Campaign guidelines</li>
         <li>IDSA intravascular catheter-related infection guideline</li>
         <li>IDSA candidiasis guideline</li>
+        <li>ESCMID Candida diseases guideline</li>
+        <li>IDSA cryptococcal disease guideline</li>
+        <li>ASM/ECMM/ISHAM global cryptococcosis guideline</li>
+        <li>IDSA histoplasmosis guideline</li>
+        <li>HIV opportunistic infections guidelines — antimicrobial dosing in kidney disease</li>
         <li>IDSA MRSA guideline</li>
         <li>IDSA native vertebral osteomyelitis guideline</li>
         <li>IDSA prosthetic joint infection guideline</li>
@@ -1172,6 +1188,12 @@ var DRUGS = [
  std:"3–5 mg/kg/day IV.",
  bands:[[0,9999,"3–5 mg/kg/day IV — no renal dose adjustment"]],
  ihd:"No change", crrt:"No change", hep:null, other:"No adjustment at any CrCl, including dialysis."},
+{id:"anidulafungin",n:"Anidulafungin",c:"antifungal",r:"IV — infusion rate must not exceed 1.1 mg/minute",
+ std:"Candidemia and other Candida infections: First / loading dose: 200 mg IV x 1 on day 1 · Then — standard (maintenance) dose: 100 mg IV q24h; continue for at least 14 days after the last positive culture. Oesophageal candidiasis: First / loading dose: 100 mg IV x 1 · Then — standard (maintenance) dose: 50 mg IV q24h for a minimum of 14 days and at least 7 days after symptoms resolve; fluconazole is preferred for oesophageal candidiasis, and relapse rates after anidulafungin are high. Infusion rate must not exceed 1.1 mg/minute (200 mg over 180 minutes, 100 mg over 90 minutes, 50 mg over 45 minutes). No renal, intermittent haemodialysis or CRRT dose adjustment — negligible renal clearance and not dialysable. Monitor liver function.",
+ bands:[[0,9999,"Candidemia / other Candida infections: First / loading dose: 200 mg IV x 1 on day 1 · Then — maintenance dose: 100 mg IV q24h — no renal dose adjustment"]],
+ ihd:"No change — not dialysable; may be given without regard to haemodialysis timing", crrt:"No change",
+ hep:"Child-Pugh A, B or C: no dose adjustment. Candidemia and other Candida infections: First / loading dose: 200 mg IV x 1 on day 1 · Then — hepatic (maintenance) dose: 100 mg IV q24h. Oesophageal candidiasis: First / loading dose: 100 mg IV x 1 · Then — hepatic (maintenance) dose: 50 mg IV q24h. Not hepatically metabolised; monitor liver function — abnormal liver tests, hepatitis and hepatic failure have been reported.",
+ other:"No renal, intermittent haemodialysis or CRRT dose adjustment. Infusion rate must not exceed 1.1 mg/minute. Monitor liver function."},
 {id:"caspofungin",n:"Caspofungin",c:"antifungal",r:"IV",
  std:"First / loading dose: 70 mg IV x 1 · Then — standard (maintenance) dose: 50 mg IV q24h. If on phenytoin, rifampin or other strong enzyme inducers: 70 mg IV q24h. Body weight >80 kg: maintenance dose 70 mg IV q24h (EMA label). High-dose caspofungin 150 mg IV q24h may be used for Candida endocarditis and selected endovascular infections — ID consult; not automatic for all endovascular infections.",
  bands:[[0,9999,"First / loading dose: 70 mg IV x 1 · Then — maintenance dose: 50 mg IV q24h — no renal dose adjustment"]],
@@ -1186,10 +1208,30 @@ var DRUGS = [
  crrt:"Oropharyngeal candidiasis / Candida peritonitis: First / loading dose: 400 mg x 1 · Then — modified renal (maintenance) dose: 100–200 mg q24h. Oesophageal candidiasis, osteoarticular candidiasis, Candida pyelonephritis: First / loading dose: 800 mg (or 12 mg/kg) x 1 · Then — modified renal (maintenance) dose: 400 mg (or 6 mg/kg) q24h. Severe candidiasis — candidaemia, CNS, endophthalmitis, endovascular, intra-abdominal (upper end for C. glabrata susceptible-dose dependent / high MIC, by ID decision): First / loading dose: 800–1,200 mg x 1 · Then — modified renal (maintenance) dose: 400–800 mg (or 6–12 mg/kg) q24h — some experts increase the total daily dose on CRRT up to a maximum of 1,200 mg q24h in total, by ID decision (do not double an 800 mg dose to 1,600 mg)",
  timing:"IHD: give after haemodialysis on HD days.",
  hep:null, other:"Weight-based dosing may be used at extremes of weight and for dose-related adverse effects such as QTc prolongation. SDD = susceptible-dose dependent; all C. glabrata isolates are considered SDD or resistant."},
+{id:"flucytosine",n:"Flucytosine",c:"antifungal",r:"PO capsules — combination therapy, not monotherapy",noDataIn:"FDA label / IDSA guidance",
+ std:"Usual dose: 25 mg/kg PO q6h (100 mg/kg/day). FDA-labelled range: 50–150 mg/kg/day PO divided q6h. For serious Candida and/or Cryptococcus infection, in combination — with amphotericin B for systemic candidiasis and cryptococcosis; resistance emerges during monotherapy. Monitor serum flucytosine concentration, renal function, leukocyte and platelet counts, and liver function.",
+ bands:[[40,9999,"25 mg/kg PO q6h"],[20,39,"25 mg/kg PO q12h"],[10,19,"25 mg/kg PO q24h"],[0,9,"25 mg/kg PO q48h — then guide further doses by serum level, renal function, blood counts and liver function"]],
+ bandNote:"Use with extreme caution in renal impairment. The FDA label gives no CrCl table; these intervals express the IDSA cryptococcal guidance of 50% of the standard daily dose at CrCl 20–40 mL/min and 25% at CrCl 10–20 mL/min, with the CrCl <10 q48h interval from the HIV opportunistic infections kidney-dosing table. Exact boundaries are assigned as shown (CrCl exactly 40: q6h; exactly 20: q12h; exactly 10: q24h). Adjust by serum level, renal function, blood counts and liver function.",
+ ihd:"No data in the FDA label or IDSA guidance for an intermittent haemodialysis maintenance dose. Haemodialysis rapidly lowers serum concentrations — dose after haemodialysis only under a level-guided Infectious Diseases / pharmacy plan; do not apply the CrCl <10 q48h band automatically on haemodialysis.",
+ crrt:"No data in the FDA label or IDSA guidance for a CRRT dose. Use only under a level-guided Infectious Diseases / pharmacy plan, with close monitoring of serum level, renal function, blood counts and liver function.",
+ hep:"No established Child-Pugh A, B or C dose — hepatic impairment has not been studied for dose adjustment. Use with extreme caution and strict monitoring of liver function, blood counts and serum flucytosine concentration; hepatitis and hepatic injury can occur, especially with prolonged concentrations above 100 mcg/mL. Consult Infectious Diseases / hepatology and pharmacy.",
+ other:"Complete dihydropyrimidine dehydrogenase (DPD) deficiency is a contraindication. Capsules: 250 mg and 500 mg. Do not use as monotherapy for systemic candidiasis or cryptococcosis — resistance emerges during monotherapy."},
 {id:"isavuconazole",n:"Isavuconazole",c:"antifungal",r:"IV / PO",
  std:"First / loading doses: 372 mg IV/PO q8h for 6 doses · Then — standard (maintenance) dose: 372 mg IV/PO q24h. Child-Pugh C (severe hepatic impairment): not studied — use only if the benefit outweighs the risk.",
  bands:[[0,9999,"First / loading doses: 372 mg IV/PO q8h x 6 doses · Then — maintenance dose: 372 mg IV/PO q24h — no renal dose adjustment"]],
  ihd:"No change", crrt:"No change", hep:"Child-Pugh A or B (mild–moderate hepatic impairment): no dose adjustment — First / loading doses: 372 mg IV/PO q8h for 6 doses · Then — hepatic (maintenance) dose: 372 mg IV/PO q24h. Child-Pugh C (severe hepatic impairment): not studied — use only if the benefit outweighs the risk, and monitor for adverse drug reactions.", other:"No adjustment at any CrCl, including dialysis. Child-Pugh A/B: no hepatic dose adjustment. Child-Pugh C (severe hepatic impairment): not studied — use only if the benefit outweighs the risk."},
+{id:"itraconazole",n:"Itraconazole",c:"antifungal",r:"PO capsules / oral solution — formulations are not interchangeable",
+ std:"Capsules — blastomycosis and histoplasmosis: 200 mg PO q24h; if no improvement or progressive disease, increase in 100 mg increments to a maximum of 400 mg/day, with doses above 200 mg/day divided into two doses. Capsules — aspergillosis: 200–400 mg PO daily. Life-threatening infection: First / loading doses: 200 mg PO three times daily for the first 3 days · Then — standard (maintenance) dose: the indication dose above. Oral solution — oropharyngeal candidiasis: 200 mg (20 mL) PO q24h for 1–2 weeks; fluconazole-unresponsive disease: 100 mg (10 mL) PO q12h. Oral solution — oesophageal candidiasis: 100 mg (10 mL) PO q24h for a minimum of 3 weeks and for 2 weeks after symptoms resolve; up to 200 mg/day may be used by response. Capsules and oral solution are not interchangeable. Capsules: take with a full meal; reduced gastric acidity, H2 blockers and PPIs reduce absorption. Oral solution: take without food if possible, swish 10 mL at a time vigorously for several seconds, then swallow.",
+ bands:[[0,9999,"Indication and formulation dose (see Standard dose) — no established renal dose adjustment"]],
+ ihd:"No established renal or intermittent haemodialysis dose adjustment — dialysis does not remove itraconazole or hydroxyitraconazole; use therapeutic drug monitoring", crrt:"No established CRRT dose — use therapeutic drug monitoring and Infectious Diseases / pharmacy advice",
+ hep:"No established Child-Pugh A, B or C dose — data in hepatic impairment are limited. Itraconazole is predominantly metabolised in the liver by CYP3A4; in cirrhosis, peak concentration is lower and half-life is prolonged. Strongly discouraged with elevated or abnormal liver enzymes, active liver disease, or previous drug-induced liver toxicity, unless the infection is serious or life-threatening and the benefit exceeds the risk. Monitor liver function and drug concentration closely.",
+ other:"Boxed warning: congestive heart failure and other cardiac effects. Many CYP3A4 interactions, including contraindicated combinations — check every co-prescribed drug before starting and when interacting drugs start or stop."},
+{id:"micafungin",n:"Micafungin",c:"antifungal",r:"IV — infuse over 1 hour",
+ std:"Candidemia, acute disseminated candidiasis, Candida peritonitis and abscesses: 100 mg IV q24h. Oesophageal candidiasis: 150 mg IV q24h. Candida prophylaxis in haematopoietic stem-cell transplant recipients: 50 mg IV q24h. Infuse over 1 hour. No renal, intermittent haemodialysis or CRRT dose adjustment — not dialysable and no supplementary dose after haemodialysis. No hepatic dose adjustment in mild, moderate or severe hepatic impairment; monitor hepatic function and discontinue if severe hepatic dysfunction occurs.",
+ bands:[[0,9999,"Candidemia / disseminated candidiasis / peritonitis / abscesses: 100 mg IV q24h — no renal dose adjustment"]],
+ ihd:"No change — not dialysable; no supplementary dose after haemodialysis", crrt:"No change",
+ hep:"No loading dose advised. Child-Pugh A, B or C: no dose adjustment — candidemia, acute disseminated candidiasis, Candida peritonitis and abscesses: 100 mg IV q24h; oesophageal candidiasis: 150 mg IV q24h; Candida prophylaxis in haematopoietic stem-cell transplant recipients: 50 mg IV q24h. The FDA label states no adjustment is required in mild, moderate or severe hepatic impairment, including studied severe impairment (Child-Pugh score 10–12). Monitor hepatic function and discontinue if severe hepatic dysfunction occurs.",
+ other:"No renal, intermittent haemodialysis or CRRT dose adjustment. Infuse over 1 hour. Monitor hepatic function."},
 {id:"posaconazole",n:"Posaconazole",c:"antifungal",r:"IV / PO — Restricted (IV)",
  std:"Delayed-release tablet: First / loading doses: 300 mg PO q12h x 2 doses · Then — standard (maintenance) dose: 300 mg PO q24h. IV: First / loading doses: 300 mg IV q12h x 2 doses · Then — standard (maintenance) dose: 300 mg IV q24h. Suspension and delayed-release tablets are NOT interchangeable. IV formulation: avoid if eGFR <50 mL/min/1.73 m\u00b2 unless the benefit outweighs the risk (cyclodextrin vehicle accumulation) — consider the delayed-release tablet (PO) instead.",
  bands:[[0,9999,"First / loading doses: 300 mg q12h x 2 doses · Then — maintenance dose: 300 mg q24h — no renal dose adjustment"]],
@@ -1295,7 +1337,9 @@ var NO_RENAL={
   "linezolid":"On haemodialysis days, give the dose after haemodialysis.", "moxifloxacin":"", "isoniazid":"", "rifampin":"",
   "fidaxomicin":"", "tedizolid":"", "vancomycin-po":"",
   "eravacycline":"", "tigecycline":"No renal or haemodialysis dose adjustment per FDA/EMA. No CRRT guidance is given in the FDA/EMA labels or IDSA AMR — CRRT use is not source-supported as \u201cno change\u201d; consult ID/pharmacy.",
-  "amphotericin":"", "caspofungin":"", "isavuconazole":"", "posaconazole":"",
+  "amphotericin":"", "anidulafungin":"", "caspofungin":"", "isavuconazole":"",
+  "micafungin":"", "posaconazole":"",
+  "itraconazole":"No established renal dose adjustment — data in renal impairment are limited, exposure may be lower in some patients, and dose adjustment may need to be considered using therapeutic drug monitoring. Dialysis has no effect on itraconazole or hydroxyitraconazole clearance and neither is removed by dialysis. No established intermittent haemodialysis or CRRT dose is given.",
   "metronidazole":"Caution: the dose itself does not change, but metabolites can accumulate if CrCl <30 mL/min, particularly if treatment lasts more than 1–2 weeks. On haemodialysis days, give the dose after haemodialysis. CRRT: no change — same dose (Stanford merged CrCl/IHD/CRRT cell). Severe hepatic impairment: 500 mg IV/PO q12h (see Modified hepatic dose).",
   "nafcillin":"No CrCl band and no IHD or CRRT dose is given for nafcillin — it is primarily metabolised by the liver. A dose adjustment may be necessary if hepatic impairment and renal impairment occur together (see Modified hepatic dose).",
   "polymyxinb":"No IHD dose is given for polymyxin B; CRRT: no change. The dose is weight-based (units/kg) — use adjusted body weight in obesity (BMI ≥30).",
@@ -1415,7 +1459,7 @@ function doseWithLoadingStatus(text,thenLabel){
   var t=text.trim();
   if(/^No loading dose advised/i.test(t)){return doseHTML(text,thenLabel);}
   if(/single dose/i.test(t)&&!/maintenance/i.test(t)){return doseHTML(text,thenLabel);}
-  if(/^(No data|Not recommended|See IHD dosing|No change|No dose change|No specific)/i.test(t)){
+  if(/^(No data|No established|Not recommended|See IHD dosing|No change|No dose change|No specific)/i.test(t)){
     return doseHTML(text,thenLabel);
   }
   /* Regimens that are not loading-plus-maintenance and must be shown as
@@ -1475,6 +1519,9 @@ var STD_CONDITION_OVERRIDE={
   "metronidazole":{cond:"No renal dose adjustment — metabolite accumulation caution if CrCl <30; give after haemodialysis on HD days:"},
   "polymyxinb":{cond:"No renal dose adjustment — no IHD dose given; CRRT: no change; weight-based (adjusted body weight in obesity):"},
   "caspofungin":{cond:"No renal dose adjustment — weight >80 kg, enzyme inducer and hepatic exceptions:"},
+  "anidulafungin":{cond:"No renal / haemodialysis / CRRT dose adjustment — monitor liver function:"},
+  "micafungin":{cond:"No renal / haemodialysis / CRRT dose adjustment — infuse over 1 hour:"},
+  "itraconazole":{cond:"No established renal dose adjustment — limited renal data; therapeutic drug monitoring:"},
   "isavuconazole":{cond:"No renal dose adjustment — Child-Pugh C not studied:"},
   "posaconazole":{cond:"No renal dose adjustment — avoid IV if eGFR <50 unless benefit outweighs risk:"},
   "isoniazid":{cond:"No renal dose adjustment — dose by weight, maximum 300 mg/day:"}
@@ -1569,6 +1616,21 @@ var SPECIAL_SITUATIONS={
     ifs:[["body weight >80 kg (EMA label)","maintenance dose 70 mg IV q24h"],
          ["on phenytoin, rifampin or other strong enzyme inducers","maintenance dose 70 mg IV q24h"],
          ["Candida endocarditis and selected endovascular infections (ID consult; not automatic for all endovascular infections)","high-dose caspofungin 150 mg IV q24h may be used"]]},
+  "anidulafungin":{dose:"First / loading dose: 200 mg IV x 1 on day 1 · Then — maintenance dose: 100 mg IV q24h (candidemia and other Candida infections)",
+    ifs:[["oesophageal candidiasis","First / loading dose: 100 mg IV x 1 · Then — maintenance dose: 50 mg IV q24h"]],
+    note:"Candidemia and other Candida infections: continue for at least 14 days after the last positive culture. Oesophageal candidiasis: minimum 14 days and at least 7 days after symptoms resolve; fluconazole is preferred there, and relapse rates after anidulafungin are high. Infusion rate must not exceed 1.1 mg/minute (200 mg over 180 minutes, 100 mg over 90 minutes, 50 mg over 45 minutes). No renal, haemodialysis, CRRT or Child-Pugh A/B/C dose adjustment. Monitor liver function."},
+  "micafungin":{dose:"100 mg IV q24h (candidemia, acute disseminated candidiasis, Candida peritonitis and abscesses)",
+    ifs:[["oesophageal candidiasis","150 mg IV q24h"],
+         ["Candida prophylaxis in haematopoietic stem-cell transplant recipients","50 mg IV q24h"]],
+    note:"Infuse over 1 hour. No renal, haemodialysis, CRRT or mild/moderate/severe hepatic dose adjustment. Monitor hepatic function and discontinue if severe hepatic dysfunction occurs."},
+  "flucytosine":{dose:"25 mg/kg PO q6h (100 mg/kg/day; FDA-labelled range 50–150 mg/kg/day PO divided q6h)",
+    note:"Serious Candida and/or Cryptococcus infection, in combination — with amphotericin B for systemic candidiasis and cryptococcosis. Resistance emerges during monotherapy. Monitor serum concentration, renal function, leukocyte and platelet counts, and liver function."},
+  "itraconazole":{dose:"Capsules, blastomycosis / histoplasmosis: 200 mg PO q24h; if no improvement or progressive disease, increase in 100 mg increments to a maximum of 400 mg/day, with doses above 200 mg/day divided into two doses",
+    ifs:[["capsules, aspergillosis","200–400 mg PO daily"],
+         ["life-threatening infection","First / loading doses: 200 mg PO three times daily for the first 3 days · Then — maintenance dose: the indication dose"],
+         ["oral solution, oropharyngeal candidiasis","200 mg (20 mL) PO q24h for 1–2 weeks; fluconazole-unresponsive disease: 100 mg (10 mL) PO q12h"],
+         ["oral solution, oesophageal candidiasis","100 mg (10 mL) PO q24h for a minimum of 3 weeks and for 2 weeks after symptoms resolve; up to 200 mg/day by response"]],
+    note:"Capsules and oral solution are not interchangeable. Capsules: take with a full meal; reduced gastric acidity, H2 blockers and PPIs reduce absorption. Oral solution: take without food if possible, swish 10 mL at a time vigorously for several seconds, then swallow. Systemic fungal infection treatment generally continues for a minimum of 3 months and until clinical and laboratory evidence subsides."},
   "fluconazole":{dose:"Severe candidiasis (candidaemia, CNS, endophthalmitis, endovascular, intra-abdominal): First / loading dose: 800 mg (or 12 mg/kg) x 1 · Then — maintenance dose: 400 mg q24h usual after the 800 mg loading dose; 800 mg q24h for C. glabrata susceptible-dose dependent / high MIC (ID decision)",
     ifs:[["oropharyngeal candidiasis / Candida peritonitis","First / loading dose: 200 mg x 1 · Then — maintenance dose: 100–200 mg q24h"],
          ["oesophageal or osteoarticular candidiasis, Candida pyelonephritis","First / loading dose: 400 mg (or 6 mg/kg) x 1 · Then — maintenance dose: 400 mg (or 6 mg/kg) q24h"],
@@ -1942,7 +2004,8 @@ function renderGrid(){
     btn.setAttribute("data-id",d.id);
     btn.innerHTML='<span><span class="nm"></span><div class="rt"></div></span><span class="chev">›</span>';
     btn.querySelector(".nm").textContent=d.n;
-    btn.querySelector(".rt").textContent=d.r+(isNoRenal(d)?" · No renal adjustment":"");
+    btn.querySelector(".rt").textContent=d.r+(isNoRenal(d)
+      ?(d.id==="itraconazole"?" · No established renal adjustment":" · No renal adjustment"):"");
     btn.addEventListener("click",function(){openDrug(this.getAttribute("data-id"),null);});
     grid.appendChild(btn);
   }
@@ -1984,6 +2047,7 @@ var OTHER_SUPPRESS={
   "cefiderocol":1,"ceftaroline":1,"ceftazavi":1,"ceftolozane":1,
   "cefpodoxime":1,"cephalexin":1,"ethambutol":1,
   "fidaxomicin":1,"tedizolid":1,"vancomycin-po":1,"caspofungin":1,
+  "anidulafungin":1,"micafungin":1,
   "foscarnet":1,"ganciclovir":1,"oseltamivir":1,"valacyclovir":1,"isavuconazole":1,
   "valganciclovir":1,"vancomycin-iv":1,
   "aztreonam-avibactam":1,"cefepime-enmetazobactam":1,
@@ -1996,6 +2060,7 @@ function otherText(d){
   if(d.id==="metronidazole")return NO_RENAL[d.id];
   if(d.id==="voriconazole")return NO_RENAL[d.id];
   if(d.id==="polymyxinb")return (d.other?d.other+" ":"")+NO_RENAL[d.id];
+  if(d.id==="itraconazole")return (d.other?d.other+" ":"")+NO_RENAL[d.id];
   if(OTHER_SUPPRESS[d.id])return "";
   var t=(d.other||"").trim();
   t=t.replace(/No adjustment (at any CrCl|for renal impairment)[^.]*\.\s*/g,"")
@@ -2036,10 +2101,34 @@ var TDM={
   "posaconazole":{
     target:"Trough — prophylaxis: ≥0.7 mg/L · treatment: ≥1.0 mg/L (some experts ≥1.25 mg/L). Toxicity rises above ~3 mg/L.",
     timing:"Trough immediately before a dose at steady state: day 5 with loading doses, day 7 without. Repeat 5–7 days after any dose or formulation change.",
-    action:"Below target: check adherence and absorption — switch suspension to delayed-release tablets or IV, review acid suppression and interactions; increase the daily dose by 100 mg (tablet / IV) and recheck. Above 3 mg/L or toxic: reduce the daily dose by 100 mg and recheck; watch liver function, QTc and electrolytes."}
+    action:"Below target: check adherence and absorption — switch suspension to delayed-release tablets or IV, review acid suppression and interactions; increase the daily dose by 100 mg (tablet / IV) and recheck. Above 3 mg/L or toxic: reduce the daily dose by 100 mg and recheck; watch liver function, QTc and electrolytes."},
+  "flucytosine":{
+    target:"Peak serum concentration 30–80 mcg/mL, measured 2 hours after a dose. Avoid concentrations above 100 mcg/mL — prolonged levels above 100 mcg/mL are associated with gastrointestinal, haematologic and hepatic toxicity.",
+    timing:"Measure after 3–5 days of therapy. Repeat with renal-function change, suspected toxicity, or dose/interval change; monitor renal function, leukocyte and platelet counts, and liver function alongside the level.",
+    action:"Above 80 mcg/mL, and especially above 100 mcg/mL: hold or extend the interval and adjust the dose by level with Infectious Diseases / pharmacy; check blood counts, liver function and renal function. Below 30 mcg/mL: check adherence, absorption and renal recovery before any increase — do not increase into toxicity."},
+  "itraconazole":{
+    target:"Treatment, chromatographic assay: itraconazole component 1–4 mg/L (IDSA histoplasmosis random-level target). If the laboratory reports itraconazole plus hydroxyitraconazole by HPLC, use the sum instead: treatment success is associated with a sum of at least 1 mg/L and toxicity with a sum above 5 mg/L (IDSA candidiasis). Do not apply the parent-only and parent-plus-metabolite targets interchangeably.",
+    timing:"Measure after 1–2 weeks of therapy. Repeat after any dose or formulation change, when an interacting drug starts or stops, and if treatment failure or toxicity is suspected.",
+    action:"Low: check adherence, formulation-specific food and acid instructions, absorption and interacting drugs before increasing the dose. High or toxic: reduce or hold with Infectious Diseases / pharmacy advice; monitor liver function and heart-failure symptoms, and recheck the level after the change."}
+};
+/* Extended-interval aminoglycosides — Stanford Health Care Aminoglycoside
+   Dosing Guideline, Appendix A1 (Hartford nomogram), kept completely
+   separate from the conventional dosing in Standard / Modified renal dose.
+   No calculator on this page: the interval is read from the CrCl bands
+   below, then confirmed or modified by the Hartford nomogram level. */
+var EXTENDED_INTERVAL={
+  "gentamicin":{
+    dose:"7 mg/kg IV over 30 minutes",
+    level:"Plot the gentamicin / tobramycin level directly on the Hartford nomogram."},
+  "amikacin":{
+    dose:"15 mg/kg IV over 30 minutes",
+    level:"Divide the amikacin level by 2, then plot the result on the Hartford nomogram."}
 };
 function sectionsFor(d){
   var s=[{id:"standard",title:"Standard dose"}];
+  if(EXTENDED_INTERVAL[d.id]){
+    s.push({id:"extended",title:"Extended-interval dose"});
+  }
   if(!isNoRenal(d)){
     s.push({id:"renal",title:"Modified renal dose"});
   }
@@ -2089,8 +2178,9 @@ function openDrug(id,returnView){
   }
   showOnly("detailView");
 }
-var SECTION_TITLES={standard:"Standard dose",renal:"Modified renal dose",
-  hepatic:"Modified hepatic dose",tdm:"TDM",other:"Other modification"};
+var SECTION_TITLES={standard:"Standard dose",extended:"Extended-interval dose",
+  renal:"Modified renal dose",hepatic:"Modified hepatic dose",tdm:"TDM",
+  other:"Other modification"};
 /* Modified renal dose opens a page with exactly three boxes. Each box
    opens its own page:
    - No dialysis: the ONLY page with the creatinine clearance calculator
@@ -2180,6 +2270,24 @@ function renderPanel(){
         &&!(STD_CONDITION_OVERRIDE[d.id]&&STD_CONDITION_OVERRIDE[d.id].useStd)){
       html+="<p>"+doseWithLoadingStatus(d.std,"maintenance dose")+"</p>";
     }
+  }else if(currentSection==="extended"){
+    var ex=EXTENDED_INTERVAL[d.id];
+    html+="<h3>Stanford Appendix A1 — Hartford nomogram</h3>";
+    html+="<p><b>"+escHtml(ex.dose)+"</b>, using actual body weight; if obese, use adjusted body weight: IBW plus 0.4 times (total body weight minus IBW).</p>";
+    html+='<table class="bands"><tr><th>CrCl (mL/min)</th><th>Extended-interval dose</th></tr>'
+      +"<tr><td>≥ 60</td><td>"+escHtml(ex.dose)+" q24h</td></tr>"
+      +"<tr><td>40–59</td><td>"+escHtml(ex.dose)+" q36h</td></tr>"
+      +"<tr><td>30–39</td><td>"+escHtml(ex.dose)+" q48h</td></tr>"
+      +"<tr><td>&lt; 30</td><td>Not recommended</td></tr>"
+      +"<tr><td>Intermittent haemodialysis</td><td>Not recommended</td></tr>"
+      +"<tr><td>CRRT</td><td>Not recommended</td></tr></table>";
+    html+='<div class="rowblock"><div class="k">Monitoring</div>'
+      +"<p>Single random level 8–12 hours after the first dose. "+escHtml(ex.level)
+      +" The nomogram confirms or modifies the interval: q24h, q36h or q48h.</p></div>";
+    html+='<div class="rowblock"><div class="k">Do not use extended-interval dosing if</div>'
+      +"<p>CrCl &lt;30 mL/min or rapidly declining renal function · pregnancy · "
+      +"gram-positive synergy indication · ascites · burns &gt;20%.</p></div>";
+    html+="<p>Conventional dosing remains unchanged in Standard dose and Modified renal dose.</p>";
   }else if(currentSection==="renal"&&(currentRenalMode==="ihd"||currentRenalMode==="crrt")){
     /* IHD / CRRT: dose directly, no calculator fields on this page. */
     var isIHD=currentRenalMode==="ihd";
@@ -2293,7 +2401,23 @@ function hepaticDoseFor(d,cls){
     "nafcillin":{
       A:"No loading dose advised. Maintenance dose: 2 g IV q4h — no specific hepatic dose adjustment is provided. Primarily hepatic metabolism; an adjustment may be necessary with concomitant renal impairment.",
       B:"No loading dose advised. Maintenance dose: 2 g IV q4h — no specific hepatic dose adjustment is provided. Primarily hepatic metabolism; an adjustment may be necessary with concomitant renal impairment.",
-      C:"No loading dose advised. Maintenance dose: 2 g IV q4h — no specific hepatic dose adjustment is provided. Primarily hepatic metabolism; an adjustment may be necessary with concomitant renal impairment. Monitor closely in Child-Pugh C."}
+      C:"No loading dose advised. Maintenance dose: 2 g IV q4h — no specific hepatic dose adjustment is provided. Primarily hepatic metabolism; an adjustment may be necessary with concomitant renal impairment. Monitor closely in Child-Pugh C."},
+    "anidulafungin":{
+      A:"First / loading dose: 200 mg IV x 1 on day 1 · Then — hepatic (maintenance) dose: 100 mg IV q24h for candidemia and other Candida infections — no dose adjustment in Child-Pugh A. Oesophageal candidiasis: First / loading dose: 100 mg IV x 1 · Then — hepatic (maintenance) dose: 50 mg IV q24h. Monitor liver function.",
+      B:"First / loading dose: 200 mg IV x 1 on day 1 · Then — hepatic (maintenance) dose: 100 mg IV q24h for candidemia and other Candida infections — no dose adjustment in Child-Pugh B. Oesophageal candidiasis: First / loading dose: 100 mg IV x 1 · Then — hepatic (maintenance) dose: 50 mg IV q24h. Monitor liver function.",
+      C:"First / loading dose: 200 mg IV x 1 on day 1 · Then — hepatic (maintenance) dose: 100 mg IV q24h for candidemia and other Candida infections — no dose adjustment in Child-Pugh C. Oesophageal candidiasis: First / loading dose: 100 mg IV x 1 · Then — hepatic (maintenance) dose: 50 mg IV q24h. Monitor liver function — abnormal liver tests, hepatitis and hepatic failure have been reported."},
+    "micafungin":{
+      A:"No loading dose advised. Maintenance dose: 100 mg IV q24h for candidemia, acute disseminated candidiasis, Candida peritonitis and abscesses — no dose adjustment in Child-Pugh A. Oesophageal candidiasis: 150 mg IV q24h. Candida prophylaxis in haematopoietic stem-cell transplant recipients: 50 mg IV q24h. Monitor hepatic function.",
+      B:"No loading dose advised. Maintenance dose: 100 mg IV q24h for candidemia, acute disseminated candidiasis, Candida peritonitis and abscesses — no dose adjustment in Child-Pugh B. Oesophageal candidiasis: 150 mg IV q24h. Candida prophylaxis in haematopoietic stem-cell transplant recipients: 50 mg IV q24h. Monitor hepatic function.",
+      C:"No loading dose advised. Maintenance dose: 100 mg IV q24h for candidemia, acute disseminated candidiasis, Candida peritonitis and abscesses — no dose adjustment in Child-Pugh C; the FDA label states no adjustment is required in severe hepatic impairment, including studied Child-Pugh score 10–12. Oesophageal candidiasis: 150 mg IV q24h. Candida prophylaxis in haematopoietic stem-cell transplant recipients: 50 mg IV q24h. Monitor hepatic function and discontinue if severe hepatic dysfunction occurs."},
+    "flucytosine":{
+      A:"No established Child-Pugh A dose — hepatic impairment has not been studied for dose adjustment. Use with extreme caution, strict liver-function, blood-count and serum-level monitoring, and Infectious Diseases / hepatology and pharmacy advice.",
+      B:"No established Child-Pugh B dose — hepatic impairment has not been studied for dose adjustment. Use with extreme caution, strict liver-function, blood-count and serum-level monitoring, and Infectious Diseases / hepatology and pharmacy advice.",
+      C:"No established Child-Pugh C dose — hepatic impairment has not been studied for dose adjustment. Use with extreme caution, strict liver-function, blood-count and serum-level monitoring, and Infectious Diseases / hepatology and pharmacy advice; hepatitis and hepatic injury can occur, especially with prolonged concentrations above 100 mcg/mL."},
+    "itraconazole":{
+      A:"No established Child-Pugh A dose — data in hepatic impairment are limited. Strongly discouraged with elevated or abnormal liver enzymes, active liver disease, or previous drug-induced liver toxicity, unless the infection is serious or life-threatening and the benefit exceeds the risk. Monitor liver function and drug concentration closely.",
+      B:"No established Child-Pugh B dose — data in hepatic impairment are limited. Strongly discouraged with elevated or abnormal liver enzymes, active liver disease, or previous drug-induced liver toxicity, unless the infection is serious or life-threatening and the benefit exceeds the risk. Monitor liver function and drug concentration closely.",
+      C:"No established Child-Pugh C dose — data in hepatic impairment are limited; in cirrhosis, peak concentration is lower and half-life is prolonged. Strongly discouraged with elevated or abnormal liver enzymes, active liver disease, or previous drug-induced liver toxicity, unless the infection is serious or life-threatening and the benefit exceeds the risk. Monitor liver function and drug concentration closely, with Infectious Diseases / hepatology advice."}
   };
   if(m[d.id]&&m[d.id][cls])return m[d.id][cls];
   return d.hep||"";
@@ -2488,10 +2612,16 @@ var DS_SYSTEMS=[
    [g("vancomycin-iv","Vancomycin")," plus ",g("ampicillin","Ampicillin")," plus ",g("cefepime","Cefepime")],
    [g("cefepime","Cefepime")," replaces ",g("ceftriaxone","Ceftriaxone"),"; ",g("ampicillin","Ampicillin")," for Listeria cover"],
   ]],
-  [["Adjunct"],[
-   ["Dexamethasone before or with the first antibiotic dose"],
-   ["Do not start after antibiotics have been given"],
-   ["Continue only if Gram stain shows gram-positive diplococci or culture grows S. pneumoniae"],
+  [["Adjunct — dexamethasone (NICE NG240)"],[
+   ["Age over 3 months with strongly suspected or confirmed bacterial meningitis: IV dexamethasone"],
+   ["Give the first dose with or before the first antibiotic dose if possible"],
+   ["Do not delay antibiotics to wait for dexamethasone"],
+   ["If dexamethasone is delayed less than 12 hours after antibiotics start: give as soon as possible"],
+   ["If delayed more than 12 hours: get infection-specialist advice on whether it is still likely to benefit"],
+   ["Continue dexamethasone if the organism is pneumococcus"],
+   ["Continue dexamethasone if the organism is Haemophilus influenzae type b"],
+   ["Stop dexamethasone for all other organisms"],
+   ["If no causative organism is found: get infection-specialist advice on whether to continue"],
   ]],
  ]},
  {id:"ha-meningitis",title:"Hospital-acquired meningitis",sections:[
@@ -2633,6 +2763,13 @@ var DS_SYSTEMS=[
   [["Influenza-positive CAP"],[
    ["Add ",g("oseltamivir","Oseltamivir")],
    ["Initially continue standard antibacterial therapy"],
+  ]],
+  [["High-severity CAP in hospital — corticosteroid"],[
+   ["Consider a corticosteroid plus antibiotics for 4–7 days, or until discharge if sooner (NICE NG250)"],
+   ["Consider starting with IV hydrocortisone"],
+   ["If hydrocortisone is unsuitable, consider dexamethasone by the most appropriate route"],
+   ["Severe CAP with shock: corticosteroid suggested (ERS/ESICM/ESCMID/ALAT)"],
+   ["Avoid corticosteroid plus fluoroquinolone coadministration (MHRA advice noted by NICE)"],
   ]],
   [["Duration / de-escalation"],[
    ["Reassess extended-spectrum cover at 48 hours"],
@@ -3022,8 +3159,8 @@ var DS_SYSTEMS=[
  {id:"candidemia",title:"Candidemia",sections:[
   [["Preferred"],[
    ["An echinocandin: ",g("caspofungin","Caspofungin")],
-   ["or micafungin"],
-   ["or anidulafungin"],
+   ["or ",g("micafungin","Micafungin")],
+   ["or ",g("anidulafungin","Anidulafungin")],
    ["No preference among them"],
   ]],
   [["Alternative"],[
@@ -3031,11 +3168,25 @@ var DS_SYSTEMS=[
    ["Not critically ill and fluconazole resistance unlikely (non-neutropenic)"],
    ["or not critically ill with no prior azole exposure (neutropenic)"],
   ]],
-  [["Step-down"],[
+  [["Step-down controls"],[
    ["To ",g("fluconazole","Fluconazole")," only if all of:"],
    ["Clinically stable"],
    ["and isolate susceptible"],
    ["and repeat blood cultures negative"],
+   ["IDSA: transition usually within 5–7 days if all controls above are met"],
+   ["ESCMID: oral switch after 10 days of IV therapy in a stable non-neutropenic patient with a susceptible species"],
+   ["Persistent neutropenia: ",g("fluconazole","Fluconazole")," step-down only if stable, isolate susceptible, and bloodstream clearance documented"],
+  ]],
+  [["Catheter removal"],[
+   ["Remove the indwelling central venous catheter as early as possible when it is the presumed source and removal is safe"],
+   ["ESCMID: removal of indwelling catheters is strongly recommended"],
+   ["If the catheter cannot be removed: ",g("amphotericin","lipid-based amphotericin B")," or an echinocandin preferred over an azole"],
+  ]],
+  [["Cultures and duration"],[
+   ["Follow-up blood cultures daily or every other day until clearance (IDSA)"],
+   ["ESCMID: one blood culture per day until negativity defines the end of candidaemia"],
+   ["Without metastatic complications: treat for at least 14 days after the end of candidaemia / last positive culture"],
+   ["and until symptoms attributable to candidaemia have resolved"],
   ]],
  ]},
  {id:"sab",title:"S. aureus bacteremia",sections:[
