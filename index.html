@@ -3592,7 +3592,7 @@ function openMdroDetail(id){
   if(!m)return;
   $("mdroDetailView").className="theme-mdro-"+m.id;
   $("mdroTitle").textContent=m.full+" ("+m.abbr+")";
-  var html='<p class="mdro-note">Doses are for normal renal and hepatic function unless a creatinine clearance (CrCl) or estimated glomerular filtration rate (eGFR) threshold is stated in the line itself. Abbreviations: cUTI = complicated urinary tract infection; uUTI = uncomplicated urinary tract infection; TMP-SMX = trimethoprim-sulfamethoxazole; MIC = minimum inhibitory concentration; CrCl = creatinine clearance.</p>';
+  var html='';
   if(m.id==="kpc"||m.id==="oxa48"||m.id==="mbl"){
     html+='<p class="mdro-note">'+linesHTML("Scope: the CRE boxes cover carbapenemase-producing CRE only (KPC, OXA-48 and MBL/NDM). Non-carbapenemase CRE has no separate box here — manage by susceptibility testing and Infectious Diseases advice, not by extrapolating a carbapenemase regimen.","maintenance dose")+'</p>';
   }
