@@ -246,6 +246,10 @@
   .theme-sec-hepatic{--t-solid:#8a5f10;--t-soft:#f7ecd4;--t-deep:#68470c}
   .theme-sec-other{--t-solid:#565b8c;--t-soft:#e8e9f4;--t-deep:#404468}
   .theme-sec-tdm{--t-solid:#74365e;--t-soft:#f3e6ef;--t-deep:#562747}
+  /* Vancomycin method boxes: CrCl Based wears the renal teal, AUC Based
+     the monitoring plum, and each page they open wears the same colour. */
+  .theme-vanco-crcl{--t-solid:#1f6a6a;--t-soft:#e0efef;--t-deep:#175050}
+  .theme-vanco-auc{--t-solid:#74365e;--t-soft:#f3e6ef;--t-deep:#562747}
   @media (prefers-color-scheme: dark){
     .theme-antibiotic{--t-soft:#1d2f4d;--t-deep:#a9c6f2}
     .theme-antifungal{--t-soft:#14362c;--t-deep:#8fd8bf}
@@ -259,6 +263,8 @@
     .theme-sec-hepatic{--t-soft:#362a12;--t-deep:#e8c88a}
     .theme-sec-other{--t-soft:#262945;--t-deep:#bcbfe6}
     .theme-sec-tdm{--t-soft:#37202f;--t-deep:#e3b3d1}
+    .theme-vanco-crcl{--t-soft:#173636;--t-deep:#9fd4d4}
+    .theme-vanco-auc{--t-soft:#37202f;--t-deep:#e3b3d1}
   }
   .cat-box,.choice-box{background:var(--t-solid);border-color:transparent;color:#fff;
     transition:filter .15s ease}
@@ -278,13 +284,13 @@
 
   /* Drug / renal-menu / dose pages: header in the colour of the box that
      opened them, dose panel tinted with the same colour. */
-  #detailView .detail-head,#renalMenuView .detail-head,#sectionView .detail-head{
+  #detailView .detail-head,#renalMenuView .detail-head,#sectionView .detail-head,#vancoMethodView .detail-head{
     background:var(--t-solid);border-color:transparent;color:#fff}
-  #detailView .detail-head .rt,#renalMenuView .detail-head .rt,#sectionView .detail-head .rt{
+  #detailView .detail-head .rt,#renalMenuView .detail-head .rt,#sectionView .detail-head .rt,#vancoMethodView .detail-head .rt{
     color:rgba(255,255,255,.86)}
-  #detailView .tag,#renalMenuView .tag,#sectionView .tag{
+  #detailView .tag,#renalMenuView .tag,#sectionView .tag,#vancoMethodView .tag{
     background:rgba(255,255,255,.22);color:#fff}
-  #renalMenuView .section-title,#sectionView .section-title{color:#fff;opacity:.94}
+  #renalMenuView .section-title,#sectionView .section-title,#vancoMethodView .section-title{color:#fff;opacity:.94}
   /* Drug header on one line: "Meropenem IV — Standard dose", written
      side by side instead of stacked. The category tag stays on its own
      line above. Long names/routes wrap onto the next line whole —
@@ -298,11 +304,13 @@
   .detail-head .rt .dline{display:inline}
   .detail-head .rt .dline+.dline{margin:0;padding:0;border-top:0}
   .detail-head .rt .dline+.dline::before{content:" "}
-  #renalMenuView .section-title,#sectionView .section-title{display:inline;
+  #renalMenuView .section-title,#sectionView .section-title,#vancoMethodView .section-title{display:inline;
     margin:0;line-height:1.3;font-size:clamp(1rem,4.8vw,1.2rem);
     overflow-wrap:break-word}
-  #renalMenuView .section-title::before,#sectionView .section-title::before{
+  #renalMenuView .section-title::before,#sectionView .section-title::before,#vancoMethodView .section-title::before{
     content:"— "}
+  /* Vancomycin method chooser: two short boxes side by side. */
+  .vanco-grid .choice-box{min-height:5.25rem}
   #sectionView .panel{background:var(--t-soft);border-color:var(--t-solid)}
   #sectionView .panel h3{color:var(--t-deep)}
   #sectionView .panel .seq-label{color:var(--t-deep)}
@@ -831,10 +839,10 @@
         <span class="cat-name">Antibiotics</span>
       </button>
       <button class="cat-box theme-antifungal" type="button" data-open-cat="antifungal">
-        <span class="cat-name">Antifungal</span>
+        <span class="cat-name">Antifungals</span>
       </button>
       <button class="cat-box theme-antiviral" type="button" data-open-cat="antiviral">
-        <span class="cat-name">Antiviral</span>
+        <span class="cat-name">Antivirals</span>
       </button>
     </div>
     <div class="home-pair">
@@ -975,7 +983,8 @@
         <li>Stanford Health Care. Antimicrobial Dosing Reference Guide. ABX Subcommittee approved February 2026.</li>
         <li>Stanford Health Care. Aminoglycosides 2026 — Appendix B, conventional (traditional) dosing table.</li>
         <li>Stanford Health Care. Aminoglycoside Dosing Guideline — Appendix A1 extended-interval (Hartford nomogram) and Appendix C endocarditis synergy dosing.</li>
-        <li>Stanford Health Care. SHC Vancomycin Dosing Guide. Revised 22 February 2023.</li>
+        <li>Stanford Health Care. SHC Vancomycin Dosing Guide. Revised 22 February 2023 (CrCl Based).</li>
+        <li>Stanford Health Care. SHC Vancomycin Dosing Guide. Revised 2026 (AUC Based).</li>
         <li>Tamma PD, Bonomo RA, Heil EL, Justo JA, Satlin MJ, Mathers AJ. Infectious Diseases Society of America 2026 Guidance on the Treatment of Antimicrobial Resistant Gram-Negative Infections. Clinical Infectious Diseases. 2026.</li>
         <li>U.S. Food and Drug Administration prescribing information (DailyMed) for the individual drug and formulation named on each drug page.</li>
         <li>Tsuji BT, Pogue JM, Zavascki AP, et al. International Consensus Guidelines for the Optimal Use of the Polymyxins. Pharmacotherapy. 2019.</li>
@@ -1046,13 +1055,24 @@
     <div class="choice-grid" id="choiceGrid"></div>
   </div>
 
+  <!-- ============ VANCOMYCIN METHOD CHOOSER (CrCl Based / AUC Based) ============ -->
+  <div id="vancoMethodView">
+    <div class="detail-head">
+      <span class="tag" id="vmTag"></span>
+      <h2 id="vmName"></h2>
+      <div class="rt" id="vmRoute"></div>
+      <div class="section-title" id="vmTitle"></div>
+    </div>
+    <div class="choice-grid vanco-grid" id="vancoChoiceGrid"></div>
+  </div>
+
   <!-- ============ MODIFIED RENAL MENU (three boxes, each its own page) ============ -->
   <div id="renalMenuView">
     <div class="detail-head">
       <span class="tag" id="rmTag"></span>
       <h2 id="rmName"></h2>
       <div class="rt" id="rmRoute"></div>
-      <div class="section-title">Modified renal dose</div>
+      <div class="section-title" id="rmTitle">Modified renal dose</div>
     </div>
     <div class="choice-grid renal-grid" id="renalChoiceGrid"></div>
   </div>
@@ -1493,7 +1513,7 @@ var DRUGS = [
  bandNote:"[[FDA]] FDA label: pharmacokinetics in renal impairment (CrCl <80 mL/min) are not fully characterised; the total daily dose should not exceed 200 mg in 24 hours in patients with renal impairment.",
  ihd:null, crrt:null, hep:null, other:""},
 {id:"plazomicin",n:"Plazomicin",c:"antibiotic",r:"IV — 30-minute infusion. Use total body weight; if total body weight is ≥25% above ideal body weight, use adjusted body weight",noDataIn:"FDA label",
- std:"Complicated urinary tract infection (cUTI), including pyelonephritis: CrCl ≥60: 15 mg/kg IV q24h; CrCl ≥30 to <60: 10 mg/kg IV q24h; CrCl ≥15 to <30: 10 mg/kg IV q48h. Each dose infused over 30 minutes. Use total body weight; if total body weight is ≥25% above ideal body weight, use adjusted body weight for dosing and ideal body weight to estimate CrCl. Duration 4–7 days, maximum 7 days of plazomicin. [[IDSA]] IDSA AMR regimens (not the FDA complicated urinary tract infection course): uncomplicated urinary tract infection single dose 15 mg/kg IV x 1; complicated urinary tract infection 15 mg/kg IV once, subsequent doses by pharmacokinetic evaluation.",
+ std:"Complicated urinary tract infection (cUTI), including pyelonephritis: CrCl ≥60: 15 mg/kg IV q24h; CrCl ≥30 to <60: 10 mg/kg IV q24h; CrCl ≥15 to <30: 10 mg/kg IV q48h. Each dose infused over 30 minutes. Use total body weight for dosing and to estimate CrCl; if total body weight is ≥25% above ideal body weight, use adjusted body weight for dosing and ideal body weight to estimate CrCl. Duration 4–7 days, maximum 7 days of plazomicin. [[IDSA]] IDSA AMR regimens (not the FDA complicated urinary tract infection course): uncomplicated urinary tract infection single dose 15 mg/kg IV x 1; complicated urinary tract infection 15 mg/kg IV once, subsequent doses by pharmacokinetic evaluation.",
  bands:[[60,9999,"15 mg/kg IV q24h, infused over 30 minutes"],
         [30,59,"10 mg/kg IV q24h, infused over 30 minutes"],
         [15,29,"10 mg/kg IV q48h, infused over 30 minutes"],
@@ -2768,10 +2788,17 @@ function sectionsFor(d){
   return s;
 }
 var currentDrug=null,currentSection="standard",currentRenalMode=null;
+/* Vancomycin only: Standard dose and Modified renal dose each open with
+   two short boxes, CrCl Based and AUC Based. CrCl Based keeps the old
+   tables, calculator and 2023 reference; AUC Based follows Stanford
+   2026. Neither method is forced on the other. */
+var currentVancoMethod=null,currentVancoContext=null;
+function isVanco(d){return !!d&&d.id==="vancomycin-iv";}
+function vancoMethodLabel(){return currentVancoMethod==="auc"?"AUC Based":"CrCl Based";}
 var currentView="homeView";
 function showOnly(viewId){
   currentView=viewId;
-  var ids=["homeView","categoryView","mdroView","mdroDetailView","dsView","dsSystemView","dsDiseaseView","scoresView","scoreDetailView","referencesView","detailView","renalMenuView","sectionView"];
+  var ids=["homeView","categoryView","mdroView","mdroDetailView","dsView","dsSystemView","dsDiseaseView","scoresView","scoreDetailView","referencesView","detailView","vancoMethodView","renalMenuView","sectionView"];
   for(var i=0;i<ids.length;i++){
     $(ids[i]).style.display=(ids[i]===viewId)?((viewId==="homeView"||viewId==="mdroView")?"flex":"block"):"none";
   }
@@ -2789,6 +2816,8 @@ function openDrug(id,returnView){
   if(returnView!==undefined)drugReturnView=returnView;
   currentDrug=drugById(id);
   currentRenalMode=null;
+  currentVancoMethod=null;
+  currentVancoContext=null;
   var d=currentDrug;
   $("detailView").className="theme-"+d.c;
   $("dTag").textContent=CAT_SINGULAR[d.c];
@@ -2824,11 +2853,100 @@ var RENAL_MODES=[
   {id:"ihd",title:"Intermittent haemodialysis"},
   {id:"crrt",title:"CRRT (continuous renal replacement therapy)"}
 ];
+
+/* Vancomycin AUC Based content — Stanford 2026. Where the 2026 guide
+   states two different figures (intermittent haemodialysis loading,
+   continuous infusion daily dose), both statements are written out
+   explicitly instead of one being chosen silently. */
+var VANCO_AUC_LOADING="First / loading dose: approximately 25 mg/kg actual body weight, using the Stanford weight bands. Modified loading dose 20–25 mg/kg: obesity, CrCl <30 mL/min, acute kidney injury, continuous renal replacement therapy, or emergent treatment when serum creatinine is unavailable.";
+var VANCO_AUC_MAINTENANCE="CrCl 10–129 mL/min: Bayesian AUC-guided dosing. Target AUC24: 400–600 mg·h/L. Maximum initial dose: 2 g per dose and 4.5 g per 24 hours.";
+var VANCO_AUC_CONTINUOUS="First / loading dose: 15–20 mg/kg, maximum 3 g. Stanford main text: 20–25 mg/kg/day. Stanford appendix: 40–45 mg/kg/day. Target concentration at 24 hours: 17–25 mg/L.";
+function vancoRefNote(method){
+  return '<p class="std-note">Reference: Stanford Health Care. SHC Vancomycin Dosing Guide. '
+    +(method==="auc"?"Revised 2026 (AUC Based).":"Revised 22 February 2023 (CrCl Based).")+"</p>";
+}
+function vancoRow(title,text){
+  return '<div class="rowblock"><div class="k">'+escHtml(title)+'</div><p>'
+    +linesHTML(text,"maintenance dose")+"</p></div>";
+}
+function vancoAucStandardHTML(){
+  return vancoRow("Loading dose",VANCO_AUC_LOADING)
+    +vancoRow("Maintenance dose",VANCO_AUC_MAINTENANCE)
+    +vancoRow("Continuous infusion",VANCO_AUC_CONTINUOUS)
+    +vancoRefNote("auc");
+}
+function vancoAucRenalHTML(mode){
+  if(mode==="ihd"){
+    return "<h3>Intermittent haemodialysis dose</h3>"
+      +"<p class='dialysis-dose'>"+linesHTML("Stanford dialysis algorithm loading dose: approximately 20 mg/kg, maximum 2 g. Stanford maintenance table loading dose: 20–25 mg/kg, maximum 2 g. Preferred level: pre-haemodialysis trough 15–20 mg/L.","modified renal (maintenance) dose")+"</p>"
+      +vancoRefNote("auc");
+  }
+  if(mode==="crrt"){
+    return "<h3>CRRT dose (continuous renal replacement therapy)</h3>"
+      +"<p class='dialysis-dose'>"+linesHTML("First / loading dose: 20–25 mg/kg, modified loading dose for continuous renal replacement therapy. Then — modified renal (maintenance) dose: 10–15 mg/kg IV q24h, maximum 2 g per dose. Target AUC24: 400–600 mg·h/L.","modified renal (maintenance) dose")+"</p>"
+      +vancoRefNote("auc");
+  }
+  return vancoRow("Loading dose",VANCO_AUC_LOADING)
+    +vancoRow("Maintenance dose",VANCO_AUC_MAINTENANCE)
+    +vancoRow("CrCl <10 mL/min or acute kidney injury",
+      "15 mg/kg once, then dose according to the vancomycin level. Random level target: approximately 15 mg/L, range 10–20 mg/L.")
+    +vancoRow("Continuous infusion",VANCO_AUC_CONTINUOUS)
+    +vancoRefNote("auc");
+}
+/* Vancomycin Standard dose / Modified renal dose first open two short
+   boxes side by side: CrCl Based | AUC Based. */
+function openVancoMethod(context){
+  currentSection=context;
+  currentRenalMode=null;
+  currentVancoContext=context;
+  currentVancoMethod=null;
+  var d=currentDrug;
+  $("vancoMethodView").className="theme-sec-"+context;
+  $("vmTag").textContent=CAT_SINGULAR[d.c];
+  $("vmName").textContent=d.n;
+  $("vmRoute").innerHTML=linesHTML(d.r,"maintenance dose");
+  $("vmTitle").textContent=SECTION_TITLES[context];
+  var methods=[{id:"crcl",title:"CrCl Based"},{id:"auc",title:"AUC Based"}];
+  var grid=$("vancoChoiceGrid");
+  grid.innerHTML="";
+  for(var i=0;i<methods.length;i++){
+    var btn=document.createElement("button");
+    btn.className="choice-box theme-vanco-"+methods[i].id;btn.type="button";
+    btn.setAttribute("data-vanco-method",methods[i].id);
+    btn.innerHTML='<span class="choice-title"></span>';
+    btn.querySelector(".choice-title").textContent=methods[i].title;
+    btn.addEventListener("click",function(){openVancoMethodPage(this.getAttribute("data-vanco-method"));});
+    grid.appendChild(btn);
+  }
+  showOnly("vancoMethodView");
+}
+function openVancoMethodPage(method){
+  currentVancoMethod=method;
+  if(currentVancoContext==="standard"){openVancoStandard();}
+  else{openRenalMenu();}
+}
+function openVancoStandard(){
+  currentSection="standard";
+  currentRenalMode=null;
+  var d=currentDrug;
+  $("sectionView").className="theme-vanco-"+currentVancoMethod;
+  $("sTag").textContent=CAT_SINGULAR[d.c];
+  $("sName").textContent=d.n;
+  $("sRoute").innerHTML=linesHTML(d.r,"maintenance dose");
+  $("sTitle").textContent="Standard dose — "+vancoMethodLabel();
+  $("result").style.display="none";
+  $("calcError").style.display="none";
+  $("renalCalcSection").style.display="none";
+  $("hepCalcSection").style.display="none";
+  renderPanel();
+  showOnly("sectionView");
+}
 function openRenalMenu(){
   currentSection="renal";
   currentRenalMode=null;
   var d=currentDrug;
-  $("renalMenuView").className="theme-sec-renal";
+  $("renalMenuView").className=isVanco(d)?"theme-vanco-"+currentVancoMethod:"theme-sec-renal";
+  $("rmTitle").textContent=isVanco(d)?"Modified renal dose — "+vancoMethodLabel():"Modified renal dose";
   $("rmTag").textContent=CAT_SINGULAR[d.c];
   $("rmName").textContent=d.n;
   $("rmRoute").innerHTML=linesHTML(d.r,"maintenance dose");
@@ -2857,18 +2975,31 @@ function openRenalMode(mode){
   $("sTag").textContent=CAT_SINGULAR[d.c];
   $("sName").textContent=d.n;
   $("sRoute").innerHTML=linesHTML(d.r,"maintenance dose");
-  $("sTitle").textContent=titles[mode];
+  var modeTitles={none:"No haemodialysis",ihd:"Intermittent haemodialysis",
+    crrt:"CRRT (continuous renal replacement therapy)"};
+  $("sTitle").textContent=isVanco(d)
+    ?"Modified renal dose — "+vancoMethodLabel()+" — "+modeTitles[mode]
+    :titles[mode];
   $("result").style.display="none";
   $("calcError").style.display="none";
   /* Calculator ONLY under No dialysis. IHD and CRRT pages have no
-     age / weight / sex / creatinine fields at all. */
-  $("renalCalcSection").style.display=(mode==="none")?"block":"none";
+     age / weight / sex / creatinine fields at all. Vancomycin AUC Based
+     has no CrCl calculator either: its maintenance dose is Bayesian
+     AUC-guided, so a CrCl band result under that heading would mislead.
+     The calculator stays under CrCl Based, exactly as before. */
+  var showCalc=(mode==="none"&&!(isVanco(d)&&currentVancoMethod==="auc"));
+  $("renalCalcSection").style.display=showCalc?"block":"none";
   $("hepCalcSection").style.display="none";
-  if(mode==="none"){updateCalcForDrug();}
+  if(showCalc){updateCalcForDrug();}
   renderPanel();
   showOnly("sectionView");
 }
 function openSection(section){
+  if(isVanco(currentDrug)&&(section==="standard"||section==="renal")){
+    openVancoMethod(section);return;
+  }
+  currentVancoMethod=null;
+  currentVancoContext=null;
   if(section==="renal"){openRenalMenu();return;}
   currentSection=section;
   currentRenalMode=null;
@@ -2889,7 +3020,9 @@ function openSection(section){
 }
 function renderPanel(){
   var d=currentDrug,p=$("panel"),html="";
-  if(currentSection==="standard"){
+  if(currentSection==="standard"&&isVanco(d)&&currentVancoMethod==="auc"){
+    html+=vancoAucStandardHTML();
+  }else if(currentSection==="standard"){
     /* First box: "CrCl > 50:" (each drug's own threshold), then the
        loading dose / maintenance dose — or "" —
        with any special situations inside the same box underneath as
@@ -2901,6 +3034,7 @@ function renderPanel(){
         &&!(STD_CONDITION_OVERRIDE[d.id]&&STD_CONDITION_OVERRIDE[d.id].useStd)){
       html+="<p>"+linesHTML(d.std,"maintenance dose")+"</p>";
     }
+    if(isVanco(d)&&currentVancoMethod==="crcl"){html+=vancoRefNote("crcl");}
   }else if(currentSection==="extended"){
     var ex=EXTENDED_INTERVAL[d.id];
     html+="<h3>Stanford Appendix A1 — Hartford nomogram</h3>";
@@ -2919,6 +3053,9 @@ function renderPanel(){
       +"<p>"+linesHTML("CrCl <30 mL/min or rapidly declining renal function · pregnancy · "
       +"Gram-positive synergy indication · ascites · burns >20%.","maintenance dose")+"</p></div>";
     html+="<p>Conventional dosing remains unchanged in Standard dose and Modified renal dose.</p>";
+  }else if(currentSection==="renal"&&(currentRenalMode==="ihd"||currentRenalMode==="crrt")
+      &&isVanco(d)&&currentVancoMethod==="auc"){
+    html+=vancoAucRenalHTML(currentRenalMode);
   }else if(currentSection==="renal"&&(currentRenalMode==="ihd"||currentRenalMode==="crrt")){
     /* IHD / CRRT: dose directly, no calculator fields on this page. */
     var isIHD=currentRenalMode==="ihd";
@@ -2933,6 +3070,9 @@ function renderPanel(){
     if(isIHD&&d.timing){
       html+="<p class='dialysis-timing'>"+linesHTML("Timing: "+d.timing,"maintenance dose")+"</p>";
     }
+    if(isVanco(d)&&currentVancoMethod==="crcl"){html+=vancoRefNote("crcl");}
+  }else if(currentSection==="renal"&&isVanco(d)&&currentVancoMethod==="auc"){
+    html+=vancoAucRenalHTML("none");
   }else if(currentSection==="renal"){
     /* No dialysis: calculator above + CrCl reference bands. The IHD and
        CRRT doses are NOT shown here — they have their own pages. */
@@ -2950,6 +3090,7 @@ function renderPanel(){
       html+="<h3 style='margin-top:16px'>Exact CrCl boundary — sources differ</h3>";
       html+="<p>"+linesHTML(boundaryNotesText(d.id),"modified renal (maintenance) dose")+"</p>";
     }
+    if(isVanco(d)&&currentVancoMethod==="crcl"){html+=vancoRefNote("crcl");}
   }else if(currentSection==="hepatic"){
     html+="<p>"+linesHTML(d.hep,"hepatic (maintenance) dose")+"</p>";
   }else if(currentSection==="tdm"){
@@ -4736,9 +4877,16 @@ $("navBackBtn").addEventListener("click",function(){
     else{showOnly("homeView");}
   }else if(currentView==="sectionView"){
     if(currentDrug&&currentSection==="renal"&&currentRenalMode){openRenalMenu();}
+    else if(isVanco(currentDrug)&&currentSection==="standard"&&currentVancoMethod){
+      openVancoMethod("standard");
+    }
     else if(currentDrug){openDrug(currentDrug.id);}
     else{showOnly("homeView");}
   }else if(currentView==="renalMenuView"){
+    if(isVanco(currentDrug)){openVancoMethod("renal");}
+    else if(currentDrug){openDrug(currentDrug.id);}
+    else{showOnly("homeView");}
+  }else if(currentView==="vancoMethodView"){
     if(currentDrug){openDrug(currentDrug.id);}
     else{showOnly("homeView");}
   }else if(currentView==="detailView"){
