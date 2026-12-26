@@ -2858,8 +2858,8 @@ var RENAL_MODES=[
    states two different figures (intermittent haemodialysis loading,
    continuous infusion daily dose), both statements are written out
    explicitly instead of one being chosen silently. */
-var VANCO_AUC_LOADING="First / loading dose: approximately 25 mg/kg actual body weight, using the Stanford weight bands. Modified loading dose 20–25 mg/kg: obesity, CrCl <30 mL/min, acute kidney injury, continuous renal replacement therapy, or emergent treatment when serum creatinine is unavailable.";
-var VANCO_AUC_MAINTENANCE="CrCl 10–129 mL/min: Bayesian AUC-guided dosing. Target AUC24: 400–600 mg·h/L. Maximum initial dose: 2 g per dose and 4.5 g per 24 hours.";
+var VANCO_AUC_LOADING="First / loading dose: approximately 25 mg/kg actual body weight, using the Stanford weight bands. Modified loading dose 20–25 mg/kg: obesity, creatinine clearance (CrCl) <30 mL/min, acute kidney injury, continuous renal replacement therapy, or emergent treatment when serum creatinine is unavailable.";
+var VANCO_AUC_MAINTENANCE="CrCl 10–129 mL/min: Bayesian area under the curve (AUC)-guided dosing. Target AUC24: 400–600 mg·h/L. Maximum initial dose: 2 g per dose and 4.5 g per 24 hours.";
 var VANCO_AUC_CONTINUOUS="First / loading dose: 15–20 mg/kg, maximum 3 g. Stanford main text: 20–25 mg/kg/day. Stanford appendix: 40–45 mg/kg/day. Target concentration at 24 hours: 17–25 mg/L.";
 function vancoRefNote(method){
   return '<p class="std-note">Reference: Stanford Health Care. SHC Vancomycin Dosing Guide. '
@@ -2883,7 +2883,7 @@ function vancoAucRenalHTML(mode){
   }
   if(mode==="crrt"){
     return "<h3>CRRT dose (continuous renal replacement therapy)</h3>"
-      +"<p class='dialysis-dose'>"+linesHTML("First / loading dose: 20–25 mg/kg, modified loading dose for continuous renal replacement therapy. Then — modified renal (maintenance) dose: 10–15 mg/kg IV q24h, maximum 2 g per dose. Target AUC24: 400–600 mg·h/L.","modified renal (maintenance) dose")+"</p>"
+      +"<p class='dialysis-dose'>"+linesHTML("First / loading dose: 20–25 mg/kg, modified loading dose for continuous renal replacement therapy. Then — modified renal (maintenance) dose: 10–15 mg/kg IV q24h, maximum 2 g per dose. Target area under the curve over 24 hours (AUC24): 400–600 mg·h/L.","modified renal (maintenance) dose")+"</p>"
       +vancoRefNote("auc");
   }
   return vancoRow("Loading dose",VANCO_AUC_LOADING)
