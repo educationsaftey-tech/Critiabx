@@ -2640,6 +2640,8 @@ $("checkBtn").addEventListener("click",function(){
     for(var bi=0;bi<BOUNDARY_NOTES[d.id].length;bi++){
       if(Math.abs(crcl-BOUNDARY_NOTES[d.id][bi][0])<=0.5){
         warn=(warn?warn+"\n":"")
+          +(Math.abs(crcl-BOUNDARY_NOTES[d.id][bi][0])>1e-9
+            ?"Your calculated CrCl is within 0.5 mL/min of the exact boundary where the sources differ:\n":"")
           +"[[FDA]] "+BOUNDARY_NOTES[d.id][bi][1]
           +"\n[[STANFORD]] "+BOUNDARY_NOTES[d.id][bi][2];
       }
