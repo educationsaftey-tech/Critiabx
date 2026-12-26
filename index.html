@@ -1081,7 +1081,6 @@
         <li>Freifeld AG, Bow EJ, Sepkowitz KA, et al. Clinical practice guideline for the use of antimicrobial agents in neutropenic patients with cancer: 2010 update by the Infectious Diseases Society of America. Clinical Infectious Diseases. 2011.</li>
         <li>Taplitz RA, Kennedy EB, Bow EJ, et al. Outpatient Management of Fever and Neutropenia in Adults Treated for Malignancy: American Society of Clinical Oncology and Infectious Diseases Society of America Clinical Practice Guideline Update. Journal of Clinical Oncology. 2018.</li>
         <li>Vincent JL, Moreno R, Takala J, et al. The SOFA (Sepsis-related Organ Failure Assessment) score to describe organ dysfunction/failure. SOFA is now read as Sequential Organ Failure Assessment. Intensive Care Medicine. 1996.</li>
-        <li>Ranzani OT, Singer M, Salluh JIF, et al. Development and Validation of the Sequential Organ Failure Assessment (SOFA)-2 Score. JAMA. 2025;334:2090–2103. SOFA-2 is not interchangeable with the original SOFA calculator in this app.</li>
         <li>Knaus WA, Draper EA, Wagner DP, Zimmerman JE. Acute Physiology and Chronic Health Evaluation (APACHE) II: a severity of disease classification system. Critical Care Medicine. 1985.</li>
         <li>Lim WS, van der Eerden MM, Laing R, et al. Defining community acquired pneumonia severity on presentation to hospital: an international derivation and validation study (British Thoracic Society [BTS] CURB-65 severity assessment). Thorax. 2003;58:377–382.</li>
         <li>Fine MJ, Auble TE, Yealy DM, et al. A prediction rule to identify low-risk patients with community-acquired pneumonia. New England Journal of Medicine. 1997.</li>
@@ -3021,7 +3020,7 @@ var RENAL_MODES=[
 var VANCO_AUC_LOADING="First / loading dose: approximately 25 mg/kg actual body weight, stat dose. Modified loading dose 20–25 mg/kg, stat dose: obesity, creatinine clearance (CrCl) <30 mL/min, acute kidney injury, continuous renal replacement therapy, or emergent treatment when serum creatinine is unavailable.";
 var VANCO_AUC_MAINTENANCE="CrCl 10–129 mL/min: Bayesian area under the curve (AUC)-guided dosing. Target area under the curve over 24 hours (AUC24): 400–600 mg·h/L. Maximum initial dose: 2 g per dose and 4.5 g per 24 hours.";
 var VANCO_AUC_CONT_LOADING="Indication: creatinine clearance (CrCl) ≥130 mL/min in intensive care unit (ICU) patients. First / loading dose: 15–20 mg/kg, stat dose, maximum 3 g.";
-var VANCO_AUC_CONT_MAINTENANCE="[[STANFORD]] Stanford 2026 main table: Then — maintenance dose: 20–25 mg/kg/day by continuous infusion.\n[[STANFORD]] Stanford 2026 Appendix A: Then — maintenance dose: 40–45 mg/kg/day by continuous infusion.\nTarget concentration at 24 hours: 17–25 mg/L. The two Stanford maintenance figures conflict inside the same guide — confirm the intended pathway with Infectious Diseases / pharmacy before prescribing; do not average them.";
+var VANCO_AUC_CONT_MAINTENANCE="[[STANFORD]] Then — maintenance dose: 40–45 mg/kg/day by continuous infusion.\nTarget concentration at 24 hours: 17–25 mg/L, with Infectious Diseases / pharmacy.";
 function vancoRefNote(method){
   return '<p class="std-note">Reference: Stanford Health Care. SHC Vancomycin Dosing Guide. '
     +(method==="auc"?"Revised 2026 (AUC Based).":"Revised 22 February 2023 (CrCl Based).")+"</p>";
@@ -4640,7 +4639,7 @@ $("dsOpenBtn").addEventListener("click",openDs);
 
 /* ================= SCORES =================
    Seven calculators, each its own page: inputs + result + brief
-   interpretation only. This calculator is the original SOFA (SOFA-1). SOFA-2 (JAMA 2025) uses different thresholds and organ-support definitions and is not interchangeable with this result. Sources on the References page: Vincent (SOFA), Ranzani (SOFA-2),
+   interpretation only. This calculator is the original SOFA. Sources on the References page: Vincent (SOFA),
    Knaus (APACHE II), Lim (CURB-65), Fine (PSI), Wong (LRINEC),
    León (Candida Score), Fowler 2023 (Duke-ISCVID). */
 /* SCORES-BEGIN */
@@ -4683,7 +4682,7 @@ function sofaCompute(o){
   var renal=Math.max(renalC,renalU);
   var total=resp+coag+liver+cardio+cns+renal;
   return{big:total,unit:"/ 24 points",
-    headline:"Original SOFA (SOFA-1) "+total+" of 24",
+    headline:"Original SOFA "+total+" of 24",
     lines:["Respiration "+resp+" · Coagulation "+coag+" · Liver "+liver+
       " · Cardiovascular "+cardio+" · CNS "+cns+" · Renal "+renal,
       "An acute increase of ≥2 points with suspected infection meets the Sepsis-3 criterion for sepsis. Higher score = more organ dysfunction."]};
@@ -4917,7 +4916,7 @@ function psiToggles(from,to){
   return out;
 }
 var SCORES=[
-{id:"sofa",title:"SOFA (original)",sub:"Sequential Organ Failure Assessment — original SOFA (SOFA-1), not SOFA-2",compute:sofaCompute,groups:[
+{id:"sofa",title:"SOFA (original)",sub:"Sequential Organ Failure Assessment — original SOFA",compute:sofaCompute,groups:[
   {title:"Respiration",fields:[
     scNum("pf","PaO<sub>2</sub>/FiO<sub>2</sub> (mmHg)","e.g. 180"),
     scTog("support","Respiratory support (ventilation / continuous positive airway pressure [CPAP])","Support")]},
