@@ -250,8 +250,8 @@
      the monitoring plum, and each page they open wears the same colour. */
   .theme-vanco-crcl{--t-solid:#1f6a6a;--t-soft:#e0efef;--t-deep:#175050}
   .theme-vanco-auc{--t-solid:#74365e;--t-soft:#f3e6ef;--t-deep:#562747}
-  /* Route boxes wear the A / B route colours: intermittent deep rose,
-     continuous dark amber — the same colours as the A and B bars. */
+  /* Route boxes wear the route colours: intermittent deep rose,
+     continuous dark amber — the same colours as the route bars. */
   .theme-route-a{--t-solid:#9c3f55;--t-soft:#f8e6ea;--t-deep:#772f40}
   .theme-route-b{--t-solid:#8a5f10;--t-soft:#f7ecd4;--t-deep:#68470c}
   @media (prefers-color-scheme: dark){
@@ -351,7 +351,8 @@
      - Loading dose differs (Vancomycin intermittent vs continuous):
        each way is its own box opening its own page, with that way's
        Loading dose and Maintenance dose only — never both loadings
-       on one page.
+       on one page, and no A/B sub-head inside Maintenance dose,
+       because the page itself is already that one way.
      - No loading dose, or the same loading dose, and only the
        maintenance differs (Piperacillin/Tazobactam, Ampicillin,
        Ampicillin/Sulbactam in CRAB, Penicillin G): both ways stay
@@ -1467,7 +1468,7 @@ var DRUGS = [
  timing:"IHD: give post-HD only.",
  hep:null, other:"[[IDSA]] Once-daily regimens (IDSA AMR): uncomplicated urinary tract infection (uUTI) single dose amikacin 15 mg/kg IV x 1; complicated urinary tract infection (cUTI) amikacin 15 mg/kg IV once, subsequent doses by pharmacokinetic evaluation.",doseTable:true},
 {id:"vancomycin-iv",n:"Vancomycin",c:"antibiotic",r:"IV",special:"vanco",
- std:"First / loading dose: normal renal function 20–35 mg/kg IV stat dose using total body weight, maximum 3 g; modified loading dose 20–25 mg/kg, maximum 2 g, if body mass index (BMI) \u226530, creatinine clearance (CrCl) <30 / acute kidney injury (AKI), intermittent haemodialysis (IHD) or continuous renal replacement therapy (CRRT) (the 3 g maximum applies only to the normal-renal-function loading dose without those modifiers).\n[[MAINT]]\n[[A:Intermittent doses]]\nBy CrCl (Stanford Health Care (SHC) guide). CrCl ≥90: 15 mg/kg IV q8–12h.\n[[B:Continuous infusion]]\nCrCl >130, intensive care unit (ICU) only: Stanford Health Care (SHC) continuous-infusion pathway. First / loading dose for this pathway: 15 mg/kg IV stat dose, maximum 3 g. Then — maintenance dose: 40–45 mg/kg/day by continuous infusion. Random level 24 hours after starting, goal 17–25 mg/L, with Infectious Diseases / pharmacy.\nAdministration, limits and target: infuse each 1,000 mg over 60 minutes. Round doses to the nearest 250 mg; maximum 2 g per single maintenance dose and 4.5 g/day initially including the loading dose. Target: area under the curve (AUC) 400–600 mg·h/L (AUC / minimum inhibitory concentration (MIC) 400–600, assuming MIC 1 mg/L; Bayesian AUC estimation preferred over trough-only monitoring).",
+ std:"First / loading dose: normal renal function 20–35 mg/kg IV stat dose using total body weight, maximum 3 g; modified loading dose 20–25 mg/kg, maximum 2 g, if body mass index (BMI) \u226530, creatinine clearance (CrCl) <30 / acute kidney injury (AKI), intermittent haemodialysis (IHD) or continuous renal replacement therapy (CRRT) (the 3 g maximum applies only to the normal-renal-function loading dose without those modifiers).\n[[MAINT]]\n[[RA:Intermittent doses]]\nBy CrCl (Stanford Health Care (SHC) guide). CrCl ≥90: 15 mg/kg IV q8–12h.\n[[RB:Continuous infusion]]\nCrCl >130, intensive care unit (ICU) only: Stanford Health Care (SHC) continuous-infusion pathway. First / loading dose for this pathway: 15 mg/kg IV stat dose, maximum 3 g. Then — maintenance dose: 40–45 mg/kg/day by continuous infusion. Random level 24 hours after starting, goal 17–25 mg/L, with Infectious Diseases / pharmacy.\nAdministration, limits and target: infuse each 1,000 mg over 60 minutes. Round doses to the nearest 250 mg; maximum 2 g per single maintenance dose and 4.5 g/day initially including the loading dose. Target: area under the curve (AUC) 400–600 mg·h/L (AUC / minimum inhibitory concentration (MIC) 400–600, assuming MIC 1 mg/L; Bayesian AUC estimation preferred over trough-only monitoring).",
  bands:[[90,9999,"15 mg/kg IV q8–12h"],[51,89,"10–20 mg/kg IV q12h"],[30,50,"10–15 mg/kg IV q12h to 20 mg/kg IV q24h"],[10,29,"10–15 mg/kg IV q24h to 15 mg/kg IV q48h"],[0,9,"Dose by level"]],
  bandNote:"Normal renal function: First / loading dose: 20–35 mg/kg IV stat dose (total body weight, maximum 3 g). Modified loading dose 20–25 mg/kg, maximum 2 g, if body mass index (BMI) \u226530 or creatinine clearance (CrCl) <30 / acute kidney injury (AKI). The 3 g maximum applies only to the normal-renal-function loading dose without those modifiers. Then — modified renal (maintenance) dose: the band dose in the table above.",
  ihd:"First / loading dose: 20–25 mg/kg IV stat dose (maximum 2 g) · Then — modified renal (maintenance) dose: dose by level, given post-HD", crrt:"First / loading dose: 20–25 mg/kg IV stat dose (maximum 2 g) · Then — modified renal (maintenance) dose: 10–15 mg/kg IV q24h (maximum 2 g/dose) — AUC target 400–600 mg·h/L", timing:"IHD: give post-HD and dose by level.",
@@ -1992,7 +1993,7 @@ function splitDoseLines(text){
       ch=piece[i];
       /* A route-division token ([[A:...]], [[B:...]], [[MAINT]]) is
          always its own heading line, wherever it sits in the text. */
-      var routeM=piece.substr(i).match(/^\[\[(A|B|MAINT)(?::[^\]]+)?\]\]/);
+      var routeM=piece.substr(i).match(/^\[\[(A|B|MAINT|RA|RB)(?::[^\]]+)?\]\]/);
       if(routeM){
         if(cur.replace(/\s/g,""))parts.push(cur);
         parts.push(routeM[0]);cur="";i+=routeM[0].length-1;continue;
@@ -2103,11 +2104,15 @@ function linesHTML(text,thenLabel,noTransform){
   var h="",lastSrc=null;
   for(var i=0;i<parts.length;i++){
     if(parts[i]==="[[PLAIN]]"){lastSrc=null;continue;}
-    var routeM=parts[i].match(/^\[\[(A|B|MAINT)(?::([^\]]+))?\]\]$/);
+    var routeM=parts[i].match(/^\[\[(A|B|MAINT|RA|RB)(?::([^\]]+))?\]\]$/);
     if(routeM){
+      /* [[RA:...]] / [[RB:...]]: the same route bar with no A/B letter —
+         Vancomycin's routes are isolated pages, so they are not A and B. */
       var routeTitle=routeM[1]==="MAINT"?"Maintenance dose"
+        :(routeM[1]==="RA"||routeM[1]==="RB")?(routeM[2]||"")
         :routeM[1]+" — "+(routeM[2]||"");
-      h+='<span class="route-head route-'+routeM[1].toLowerCase()+'">'
+      var routeCls=routeM[1]==="RA"?"a":routeM[1]==="RB"?"b":routeM[1].toLowerCase();
+      h+='<span class="route-head route-'+routeCls+'">'
         +escHtml(routeTitle)+"</span>";
       lastSrc=null;continue;
     }
@@ -2196,7 +2201,7 @@ var STD_CONDITION_OVERRIDE={
   "ampicillin":{dose:"[[A:Intermittent doses]]\nMild/uncomplicated: 1–2 g IV q6h. Meningitis / endovascular / PJI: 2 g IV q4h. If CrCl >130, consider 2 g IV q4h even for mild infection.\n[[B:Continuous infusion]]\nMeningitis / endovascular / PJI may be given by continuous infusion. No continuous-infusion dose is stated here."},
   "ceftaroline":{dose:"General: 600 mg IV q12h. Endocarditis / S. aureus bacteraemia (susceptible-dose dependent, SDD): 600 mg IV q8h over 2 hours"},
   "cefiderocol":{cond:"CrCl \u2265 60:",dose:"CrCl ≥60 to <120: 2 g IV q8h over 3 hours. CrCl \u2265 120: 2 g IV q6h over 3 hours"},
-  "vancomycin-iv":{cond:"CrCl ≥ 90:",dose:"First / loading dose: 20–35 mg/kg IV stat dose (total body weight, max 3 g in normal renal function; modified load 20–25 mg/kg, maximum 2 g, if BMI \u226530, CrCl <30/AKI, IHD or CRRT).\n[[MAINT]]\n[[A:Intermittent doses]]\n15 mg/kg IV q8–12h."},
+  "vancomycin-iv":{cond:"CrCl ≥ 90:",dose:"First / loading dose: 20–35 mg/kg IV stat dose (total body weight, max 3 g in normal renal function; modified load 20–25 mg/kg, maximum 2 g, if BMI \u226530, CrCl <30/AKI, IHD or CRRT).\n[[MAINT]]\n15 mg/kg IV q8–12h."},
   "voriconazole":{cond:"No renal dose adjustment — IV vehicle accumulates if CrCl <50, consider PO:",dose:"IV: First / loading doses: 6 mg/kg q12h x 2 doses · Then — maintenance dose: 4 mg/kg q12h. PO (≥40 kg): First / loading doses: 400 mg q12h x 2 doses · Then — maintenance dose: 200 mg q12h. PO (<40 kg): First / loading doses: 200 mg q12h x 2 doses · Then — maintenance dose: 100 mg q12h"},
   "cephalexin":{useStd:true},
   "tmpsmx":{useStd:true},
@@ -2628,7 +2633,7 @@ $("checkBtn").addEventListener("click",function(){
     }
     dose=b?b[2]:"Dose by level";
     if(crcl<10){dose="Dose by level after the loading dose";}
-    if(crcl>130){dose="[[A:Intermittent doses]]\n"+dose;}
+    if(crcl>130){dose="[[RA:Intermittent doses]]\n"+dose;}
     bandTxt=b?bandLabel(b):"";
     /* Maintenance totals for every regimen in the band, including
        single-value bands (CrCl >90: 15 mg/kg q8–12h) and alternative
@@ -2648,7 +2653,7 @@ $("checkBtn").addEventListener("click",function(){
     }
     if(vParts.length)kg="Maintenance at "+w+" kg — "+vParts.join("; ")
       +" (rounded to nearest 250 mg, max 2 g/dose).";
-    warn="Infuse each 1,000 mg over 60 minutes. Target AUC 400–600 mg·h/L (Bayesian AUC preferred). Initial maximum 4.5 g/day including the loading dose."+(crcl>130?"\n[[B:Continuous infusion]]\n[[STANFORD]] CrCl >130: ICU-only Stanford Health Care (SHC) continuous-infusion pathway may be considered. First / loading dose for this pathway: 15 mg/kg stat dose, maximum 3 g, different from the general loading dose above. Then — maintenance dose: 40–45 mg/kg/day by continuous infusion. Random level 24 hours after starting, goal 17–25 mg/L.":"");
+    warn="Infuse each 1,000 mg over 60 minutes. Target AUC 400–600 mg·h/L (Bayesian AUC preferred). Initial maximum 4.5 g/day including the loading dose."+(crcl>130?"\n[[RB:Continuous infusion]]\n[[STANFORD]] CrCl >130: ICU-only Stanford Health Care (SHC) continuous-infusion pathway may be considered. First / loading dose for this pathway: 15 mg/kg stat dose, maximum 3 g, different from the general loading dose above. Then — maintenance dose: 40–45 mg/kg/day by continuous infusion. Random level 24 hours after starting, goal 17–25 mg/L.":"");
     if(vDailyMax>4500)warn+=" WARNING: at "+w+" kg the top of this band at the shortest interval is "
       +vDailyMax.toLocaleString()+" mg/day, above the 4.5 g/day initial maximum including the loading dose — reduce the dose and/or extend the interval so the initial daily dose including loading does not exceed 4.5 g/day, then dose by AUC.";
   }else if(d.special==="foscarnet"){
@@ -3033,9 +3038,12 @@ function vancoRow(title,text){
 function vancoMaintenanceHead(){
   return '<div class="route-head route-maint">Maintenance dose</div>';
 }
-function vancoRouteRow(kind,title,text){
-  return '<div class="rowblock route-block"><div class="route-head route-'+kind+'">'
-    +escHtml(title)+'</div><p>'+linesHTML(text,"maintenance dose")+"</p></div>";
+/* The maintenance dose itself, directly under the Maintenance dose
+   head. No A/B sub-head: each route is its own isolated page, named
+   in the page title, so there is no A or B inside it. */
+function vancoMaintenanceBody(text){
+  return '<div class="rowblock route-block"><p>'
+    +linesHTML(text,"maintenance dose")+"</p></div>";
 }
 /* CrCl Based standard dose, one route per page because the loading
    dose differs: intermittent loading 20–35 mg/kg, continuous loading
@@ -3046,14 +3054,14 @@ function vancoCrclStandardHTML(route){
     return vancoRow("Loading dose",
         "Creatinine clearance (CrCl) >130 mL/min, intensive care unit (ICU) only: Stanford Health Care (SHC) continuous-infusion pathway. First / loading dose: 15 mg/kg IV stat dose, maximum 3 g.")
       +vancoMaintenanceHead()
-      +vancoRouteRow("b","B — Continuous infusion",
+      +vancoMaintenanceBody(
         "Then — maintenance dose: 40–45 mg/kg/day by continuous infusion. Random level 24 hours after starting, goal 17–25 mg/L, with Infectious Diseases / pharmacy.")
       +vancoRefNote("crcl");
   }
   return vancoRow("Loading dose",
       "Normal renal function: First / loading dose: 20–35 mg/kg IV stat dose using total body weight, maximum 3 g. Modified loading dose 20–25 mg/kg, maximum 2 g, if body mass index (BMI) \u226530, creatinine clearance (CrCl) <30 / acute kidney injury (AKI), intermittent haemodialysis (IHD) or continuous renal replacement therapy (CRRT). The 3 g maximum applies only to the normal-renal-function loading dose without those modifiers.")
     +vancoMaintenanceHead()
-    +vancoRouteRow("a","A — Intermittent doses",
+    +vancoMaintenanceBody(
       "Creatinine clearance (CrCl) \u226590 mL/min: 15 mg/kg IV q8–12h.")
     +vancoRow("Administration and limits",
       "Infuse each 1,000 mg over 60 minutes. Round doses to the nearest 250 mg. Maximum 2 g per single maintenance dose. Maximum 4.5 g/day initially, including the loading dose.")
@@ -3065,12 +3073,12 @@ function vancoAucStandardHTML(route){
   if(route==="b"){
     return vancoRow("Loading dose",VANCO_AUC_CONT_LOADING)
       +vancoMaintenanceHead()
-      +vancoRouteRow("b","B — Continuous infusion",VANCO_AUC_CONT_MAINTENANCE)
+      +vancoMaintenanceBody(VANCO_AUC_CONT_MAINTENANCE)
       +vancoRefNote("auc");
   }
   return vancoRow("Loading dose",VANCO_AUC_LOADING)
     +vancoMaintenanceHead()
-    +vancoRouteRow("a","A — Intermittent doses",VANCO_AUC_MAINTENANCE)
+    +vancoMaintenanceBody(VANCO_AUC_MAINTENANCE)
     +vancoRefNote("auc");
 }
 function vancoAucRenalHTML(mode){
@@ -3087,7 +3095,7 @@ function vancoAucRenalHTML(mode){
   return vancoRow("Loading dose",
       "Modified loading dose: 20–25 mg/kg, stat dose: obesity, creatinine clearance (CrCl) <30 mL/min, acute kidney injury, or emergent treatment when serum creatinine is unavailable.")
     +vancoMaintenanceHead()
-    +vancoRouteRow("a","A — Intermittent doses",
+    +vancoMaintenanceBody(
       VANCO_AUC_MAINTENANCE+" CrCl <10 mL/min or acute kidney injury: 15 mg/kg stat dose, then dose according to the vancomycin level. Random level target: approximately 15 mg/L, range 10–20 mg/L.")
     +vancoRefNote("auc");
 }
@@ -3294,7 +3302,6 @@ function renderPanel(){
     if(isVanco(d)&&currentVancoMethod==="crcl"){
       html+=vancoRow("Loading dose",d.bandNote);
       html+=vancoMaintenanceHead();
-      html+='<div class="route-head route-a">A — Intermittent doses</div>';
     }
     if(noteFirst){html+="<p>"+linesHTML(d.bandNote,"modified renal (maintenance) dose")+"</p>";}
     if(d.bands.length){
