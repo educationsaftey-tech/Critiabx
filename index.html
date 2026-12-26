@@ -2911,9 +2911,9 @@ var RENAL_MODES=[
    states two different figures for intermittent haemodialysis loading,
    both statements are written out explicitly instead of one being
    chosen silently. */
-var VANCO_AUC_LOADING="First / loading dose: approximately 25 mg/kg actual body weight. Modified loading dose 20–25 mg/kg: obesity, creatinine clearance (CrCl) <30 mL/min, acute kidney injury, continuous renal replacement therapy, or emergent treatment when serum creatinine is unavailable.";
+var VANCO_AUC_LOADING="First / loading dose: approximately 25 mg/kg actual body weight, stat dose. Modified loading dose 20–25 mg/kg, stat dose: obesity, creatinine clearance (CrCl) <30 mL/min, acute kidney injury, continuous renal replacement therapy, or emergent treatment when serum creatinine is unavailable.";
 var VANCO_AUC_MAINTENANCE="CrCl 10–129 mL/min: Bayesian area under the curve (AUC)-guided dosing. Target AUC24: 400–600 mg·h/L. Maximum initial dose: 2 g per dose and 4.5 g per 24 hours.";
-var VANCO_AUC_CONTINUOUS="Indication: creatinine clearance (CrCl) ≥130 mL/min in intensive care unit (ICU) patients. First / loading dose: 15–20 mg/kg, maximum 3 g. Then — maintenance dose: 40–45 mg/kg/day by continuous infusion. Target concentration at 24 hours: 17–25 mg/L.";
+var VANCO_AUC_CONTINUOUS="Indication: creatinine clearance (CrCl) ≥130 mL/min in intensive care unit (ICU) patients. First / loading dose: 15–20 mg/kg, stat dose, maximum 3 g. Then — maintenance dose: 40–45 mg/kg/day by continuous infusion. Target concentration at 24 hours: 17–25 mg/L.";
 function vancoRefNote(method){
   return '<p class="std-note">Reference: Stanford Health Care. SHC Vancomycin Dosing Guide. '
     +(method==="auc"?"Revised 2026 (AUC Based).":"Revised 22 February 2023 (CrCl Based).")+"</p>";
@@ -2947,19 +2947,19 @@ function vancoAucStandardHTML(){
 function vancoAucRenalHTML(mode){
   if(mode==="ihd"){
     return "<h3>Intermittent haemodialysis dose</h3>"
-      +"<p class='dialysis-dose'>"+linesHTML("Stanford dialysis algorithm loading dose: approximately 20 mg/kg, maximum 2 g. Stanford maintenance table loading dose: 20–25 mg/kg, maximum 2 g. Preferred level: pre-haemodialysis trough 15–20 mg/L.","modified renal (maintenance) dose")+"</p>"
+      +"<p class='dialysis-dose'>"+linesHTML("Stanford dialysis algorithm loading dose: approximately 20 mg/kg, stat dose, maximum 2 g. Stanford maintenance table loading dose: 20–25 mg/kg, stat dose, maximum 2 g. Preferred level: pre-haemodialysis trough 15–20 mg/L.","modified renal (maintenance) dose")+"</p>"
       +vancoRefNote("auc");
   }
   if(mode==="crrt"){
     return "<h3>CRRT dose (continuous renal replacement therapy)</h3>"
-      +"<p class='dialysis-dose'>"+linesHTML("First / loading dose: 20–25 mg/kg, modified loading dose for continuous renal replacement therapy. Then — modified renal (maintenance) dose: 10–15 mg/kg IV q24h, maximum 2 g per dose. Target area under the curve over 24 hours (AUC24): 400–600 mg·h/L.","modified renal (maintenance) dose")+"</p>"
+      +"<p class='dialysis-dose'>"+linesHTML("First / loading dose: 20–25 mg/kg, stat dose, modified loading dose for continuous renal replacement therapy. Then — modified renal (maintenance) dose: 10–15 mg/kg IV q24h, maximum 2 g per dose. Target area under the curve over 24 hours (AUC24): 400–600 mg·h/L.","modified renal (maintenance) dose")+"</p>"
       +vancoRefNote("auc");
   }
   return vancoRow("Modified loading dose",
-      "20–25 mg/kg: obesity, creatinine clearance (CrCl) <30 mL/min, acute kidney injury, or emergent treatment when serum creatinine is unavailable.")
+      "20–25 mg/kg, stat dose: obesity, creatinine clearance (CrCl) <30 mL/min, acute kidney injury, or emergent treatment when serum creatinine is unavailable.")
     +vancoRow("Maintenance dose",VANCO_AUC_MAINTENANCE)
     +vancoRow("CrCl <10 mL/min or acute kidney injury",
-      "15 mg/kg once, then dose according to the vancomycin level. Random level target: approximately 15 mg/L, range 10–20 mg/L.")
+      "15 mg/kg stat dose, then dose according to the vancomycin level. Random level target: approximately 15 mg/L, range 10–20 mg/L.")
     +vancoRow("Continuous infusion",VANCO_AUC_CONTINUOUS)
     +vancoRefNote("auc");
 }
@@ -4719,11 +4719,11 @@ function dukeCompute(o){
   else if(rejected){cls="Rejected";why="A rejection criterion is met.";}
   else if(major>=2||(major===1&&minor>=3)||minor>=5){
     cls="Definite IE";
-    why=major>=2?"2 major criteria.":major===1?"1 major + "+minor+" minor criteria.":minor+" minor criteria.";
+    why=major>=2?"2 major criteria.":major===1?"1 major plus "+minor+" minor criteria.":minor+" minor criteria.";
   }
   else if((major===1&&minor>=1)||minor>=3){
     cls="Possible IE";
-    why=major===1?"1 major + "+minor+" minor criteria.":minor+" minor criteria.";
+    why=major===1?"1 major plus "+minor+" minor criteria.":minor+" minor criteria.";
   }
   else{cls="Rejected";why="Does not meet criteria for possible IE.";}
   var dukeLines=[why];
