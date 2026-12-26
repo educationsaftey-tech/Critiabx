@@ -2836,6 +2836,7 @@ function otherText(d){
   /* Drugs with no renal modification but a real renal caution keep that
      caution in Other modification, since they have no renal page. */
   if(d.id==="metronidazole")return NO_RENAL[d.id];
+  if(d.id==="eravacycline")return NO_RENAL[d.id];
   if(d.id==="voriconazole")return NO_RENAL[d.id];
   if(d.id==="polymyxinb")return (d.other?d.other+" ":"")+NO_RENAL[d.id];
   if(d.id==="itraconazole")return (d.other?d.other+" ":"")+NO_RENAL[d.id];
