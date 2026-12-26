@@ -2585,11 +2585,12 @@ $("checkBtn").addEventListener("click",function(){
       warn="Check the peak and trough timing in the dose text, and the target levels in the TDM box.";
     }
   }
-  /* Calculated CrCl exactly on a boundary where FDA and Stanford
-     differ: show both statements, FDA first, Stanford underneath. */
+  /* Calculated CrCl on (or rounding to) a boundary where FDA and
+     Stanford differ: show both statements, FDA first, Stanford
+     underneath. The band dose itself is unchanged. */
   if(renalStatus!=="ihd"&&renalStatus!=="crrt"&&BOUNDARY_NOTES[d.id]){
     for(var bi=0;bi<BOUNDARY_NOTES[d.id].length;bi++){
-      if(Math.abs(crcl-BOUNDARY_NOTES[d.id][bi][0])<1e-9){
+      if(Math.abs(crcl-BOUNDARY_NOTES[d.id][bi][0])<=0.5){
         warn=(warn?warn+" ":"")
           +"[[FDA]] "+BOUNDARY_NOTES[d.id][bi][1]
           +" [[STANFORD]] "+BOUNDARY_NOTES[d.id][bi][2];
