@@ -859,7 +859,7 @@
   .score-warn{margin-top:12px;background:var(--amber-soft);color:var(--amber);
     border-radius:9px;padding:11px 13px;line-height:1.55;font-weight:600}
 </style>
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0b1f4d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CritiABX"></head>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0b1f4d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
 <body class="home-active">
 <main>
   <!-- ============ BACK / HOME (every page except home) ============ -->
@@ -1263,7 +1263,7 @@ var DRUGS = [
  hep:null, other:"Extended infusion over 3–4 hours.\n[[IDSA]] Cystitis / uncomplicated urinary tract infection (uUTI): 1 g IV q8h over 30 minutes (IDSA AMR)."},
 {id:"piptazo",n:"Piperacillin / Tazobactam",c:"antibiotic",r:"IV",
  std:"[[A:Intermittent doses]]\nGeneral: 3.375 g IV q6h (30-min). Severe / sepsis / cystic fibrosis / nosocomial pneumonia: 4.5 g IV q6h (30-min).\n[[B:Extended infusion]]\nCrCl >20: general, cystic fibrosis, Pseudomonas, nosocomial pneumonia 3.375–4.5 g IV q8h over 4 hours. Susceptible-dose dependent (SDD): 4.5 g IV q8h over 4 hours.",
- bands:[[41,9999,"[[A:Intermittent doses]]\n3.375 g IV q6h (30-min).\n[[B:Extended infusion]]\n3.375–4.5 g IV q8h over 4 hours. Susceptible-dose dependent (SDD): 4.5 g IV q8h over 4 hours."],[21,40,"[[A:Intermittent doses]]\n2.25 g IV q6h (30-min).\n[[B:Extended infusion]]\nCrCl >20: 3.375–4.5 g IV q8h over 4 hours. Susceptible-dose dependent (SDD): 4.5 g IV q8h over 4 hours."],[0,20,"[[A:Intermittent doses]]\nCrCl 20: 2.25 g IV q6h (30-min). CrCl <20: 2.25 g IV q8h (30-min).\n[[B:Extended infusion]]\nCrCl \u226420: 3.375 g IV q12h over 4 hours."]],
+ bands:[[41,9999,"[[A:Intermittent doses]]\n3.375 g IV q6h (30-min).\n[[B:Extended infusion]]\n3.375–4.5 g IV q8h over 4 hours. Susceptible-dose dependent (SDD): 4.5 g IV q8h over 4 hours."],[21,40,"[[A:Intermittent doses]]\n2.25 g IV q6h (30-min).\n[[B:Extended infusion]]\n3.375–4.5 g IV q8h over 4 hours. Susceptible-dose dependent (SDD): 4.5 g IV q8h over 4 hours."],[0,20,"[[A:Intermittent doses]]\nCrCl 20: 2.25 g IV q6h (30-min). CrCl <20: 2.25 g IV q8h (30-min).\n[[B:Extended infusion]]\nCrCl \u226420: 3.375 g IV q12h over 4 hours."]],
  bandNote:"[[A:Intermittent doses]]\nSevere / sepsis / cystic fibrosis / nosocomial pneumonia (30-min): CrCl >40 → 4.5 g q6h · 20–40 → 3.375 g q6h · <20 → 2.25 g q6h.",
  ihd:"[[A:Intermittent doses]]\nGeneral: 2.25 g IV q12h.\n[[STANFORD]] Alternative (Stanford regimen): 2.25 g IV q8h.\n[[B:Extended infusion]]\nSevere: 3.375 g IV q12h over 4 hours.", crrt:"[[A:Intermittent doses]]\nGeneral: 3.375 g IV q6h over 30 minutes.\n[[B:Extended infusion]]\n3.375–4.5 g IV q8h over 4 hours.", timing:"IHD: give after haemodialysis on HD days.",
  hep:null, other:"Consider higher dosing for sepsis; deep-seated infection; minimum inhibitory concentration (MIC) 16 mg/L; weight >120 kg / body mass index (BMI) >40; creatinine clearance (CrCl) >120 mL/min; or cystic fibrosis.\n[[A:Intermittent doses]]\n4.5 g q6h.\n[[B:Extended infusion]]\n4.5 g q8h over 4 hours."},
@@ -1300,13 +1300,13 @@ var DRUGS = [
 {id:"ampicillin",n:"Ampicillin",c:"antibiotic",r:"IV",
  std:"[[A:Intermittent doses]]\nMild / uncomplicated: 1–2 g IV q6h. Meningitis / endovascular / prosthetic joint infection (PJI): 2 g IV q4h. If CrCl >130, consider 2 g IV q4h even for mild infection.\n[[B:Continuous infusion]]\nMeningitis / endovascular / prosthetic joint infection (PJI) may be given by continuous infusion. No continuous-infusion dose is stated here.",
  bands:[[51,9999,"[[A:Intermittent doses]]\n1–2 g IV q6h (mild/uncomplicated)."],[30,50,"[[A:Intermittent doses]]\n1–2 g IV q8h."],[15,29,"[[A:Intermittent doses]]\n1–2 g IV q12h."],[0,14,"[[A:Intermittent doses]]\n1–2 g IV q24h."]],
- bandNote:"[[A:Intermittent doses]]\nMeningitis / endovascular / PJI: CrCl >50 → 2 g q4h · 30–50 → 2 g q6h (including CrCl exactly 30 and exactly 50, as in the table above) · 15–29 → 2 g q8h · <15 → 2 g q12h.",
+ bandNote:"[[A:Intermittent doses]]\nMeningitis / endovascular / PJI: CrCl >50 → 2 g q4h · 30–50 → 2 g q6h (including CrCl exactly 30 and exactly 50, as in the table above) · 15–29 → 2 g q8h · <15 → 2 g q12h.\n[[B:Continuous infusion]]\nNo renal, intermittent haemodialysis or CRRT continuous-infusion dose is stated — the bands and dialysis doses are intermittent doses.",
  ihd:"[[A:Intermittent doses]]\nMild/uncomplicated: 1–2 g IV q24h; meningitis/endovascular/PJI: 2 g IV q12h.", crrt:"[[A:Intermittent doses]]\nMild/uncomplicated: 2 g IV q8–12h; meningitis/endovascular/PJI: 2 g IV q6–8h.",
  hep:null, other:""},
 {id:"ampsulb",n:"Ampicillin / Sulbactam",c:"antibiotic",r:"IV",
  std:"[[A:Intermittent doses]]\nMild / uncomplicated: 1.5 g IV q6h (CrCl >30). Systemic infection: 3 g IV q6h. Acinetobacter baumannii: 3 g IV q4h.\n[[IDSA]] Carbapenem-resistant Acinetobacter baumannii (CRAB) high-dose sulbactam regimen (IDSA AMR): 9 g sulbactam/day, combination / bridging therapy — see MDRO CRAB.\n[[A:Intermittent doses — CRAB]]\n9 g ampicillin-sulbactam IV q8h over 4 hours.\n[[B:Continuous infusion — CRAB]]\n27 g IV as a continuous infusion over 24 hours.",
  bands:[[31,9999,"[[A:Intermittent doses]]\n3 g IV q6h (systemic). Mild/uncomplicated: 1.5 g IV q6h."],[15,30,"[[A:Intermittent doses]]\n3 g IV q12h. Mild/uncomplicated: 1.5 g IV q12h."],[0,14,"[[A:Intermittent doses]]\n3 g IV q24h. Mild/uncomplicated: 1.5 g IV q24h."]],
- bandNote:"[[A:Intermittent doses]]\nA. baumannii: CrCl >30 → 3 g q4h · 15–30 → 3 g q8h · <15 → 3 g q12h.",
+ bandNote:"[[A:Intermittent doses]]\nA. baumannii: CrCl >30 → 3 g q4h · 15–30 → 3 g q8h · <15 → 3 g q12h.\n[[B:Continuous infusion — CRAB]]\nNo renal, intermittent haemodialysis or CRRT continuous-infusion dose is stated for the CRAB regimen — the bands and dialysis doses are intermittent doses.",
  ihd:"[[A:Intermittent doses]]\nMild/uncomplicated: 1.5 g IV q24h · systemic infection: 3 g IV q24h · A. baumannii: 3 g IV q12h.", crrt:"[[A:Intermittent doses]]\n3 g IV q8h. A. baumannii: 3 g IV q6h. Mild: 3 g IV q12h.",
  hep:null, other:"High-dose sulbactam regimens for A. baumannii — consult Infectious Diseases."},
 {id:"aztreonam",n:"Aztreonam",c:"antibiotic",r:"IV",
@@ -1359,6 +1359,7 @@ var DRUGS = [
 {id:"peng",n:"Penicillin G",c:"antibiotic",r:"IV",
  std:"[[A:Intermittent doses]]\n12–24 million units/day, divided doses every 4–6 hours: 2–4 million units IV q4h.\n[[B:Continuous infusion]]\n12–24 million units/day by continuous infusion.",
  bands:[[51,9999,"[[A:Intermittent doses]]\n2–4 million units IV q4h."],[10,50,"[[A:Intermittent doses]]\n2–3 million units IV q4h."],[0,9,"[[A:Intermittent doses]]\n1–2 million units IV q6h."]],
+ bandNote:"[[B:Continuous infusion]]\nNo renal, intermittent haemodialysis or CRRT continuous-infusion dose is stated — the bands and dialysis doses are intermittent doses.",
  ihd:"[[A:Intermittent doses]]\nMild: 0.5–1 million units IV q4–6h, or 1–2 million units IV q8–12h. Severe: 2 million units IV q4–6h, or 4 million units IV q8–12h.", crrt:"[[A:Intermittent doses]]\n4 million units IV q4–6h.",
  hep:null, other:"Total daily dose 12–24 million units."},
 {id:"daptomycin",n:"Daptomycin",c:"antibiotic",r:"IV — Restricted. Use adjusted body weight in obesity (body mass index (BMI) ≥30)",
@@ -1509,7 +1510,7 @@ var DRUGS = [
         [0,4,"130 mg CBA/day (~3.95 million IU/day), divided q12h"]],
  bandLoading:"300 mg CBA IV stat dose (~9 million IU) over 0.5–1 hour; first maintenance dose 12–24 hours later",
  bandNote:"Every CrCl band starts the same way — First / loading dose: 300 mg CBA IV stat dose (~9 million IU) over 0.5–1 hour, first maintenance dose 12–24 hours later · Then — modified renal (maintenance) dose: the band dose in the table above, each dose infused over 0.5–1 hour.",
- ihd:"First / loading dose: 300 mg CBA IV stat dose (~9 million IU) over 0.5–1 hour · Then — modified renal (maintenance) dose: 130 mg CBA/day (~3.95 million IU/day) on non-dialysis days; on a dialysis day add a supplemental 40 mg CBA (~1.2 million IU) for a 3-hour session or 50 mg CBA (~1.6 million IU) for a 4-hour session, after haemodialysis. SLED supplement: add 10% of the daily dose for each hour of SLED.",
+ ihd:"First / loading dose: 300 mg CBA IV stat dose (~9 million IU) over 0.5–1 hour · Then — modified renal (maintenance) dose: 130 mg CBA/day (~3.95 million IU/day) on non-dialysis days; on a dialysis day add a supplemental 40 mg CBA (~1.2 million IU) for a 3-hour session or 50 mg CBA (~1.5 million IU) for a 4-hour session, after haemodialysis. Sustained low-efficiency dialysis (SLED) supplement: add 10% of the daily dose for each hour of SLED.",
  crrt:"First / loading dose: 300 mg CBA IV stat dose (~9 million IU) over 0.5–1 hour · Then — modified renal (maintenance) dose: 440 mg CBA/day (~13.3 million IU/day), divided q12h (220 mg CBA q12h)",
  hep:null, other:"Doses are colistin base activity (CBA): 1 million international units (IU) ≈ 33 mg CBA. Prescribe in one unit only — IU or mg CBA."},
 {id:"eravacycline",n:"Eravacycline",c:"antibiotic",r:"IV — infusion over approximately 1 hour",noDataIn:"FDA label",
@@ -1604,7 +1605,7 @@ var DRUGS = [
  bands:[[51,9999,"Severe candidiasis: First / loading dose: 800 mg (or 12 mg/kg) stat dose · Then — maintenance dose: 400–800 mg IV/PO q24h (higher end for MIC 4 susceptible-dose dependent (SDD) C. albicans / C. tropicalis / C. parapsilosis, C. glabrata SDD/high MIC, CrCl >130, endophthalmitis or endovascular infection)"],[0,50,"Severe candidiasis: First / loading dose: 800 mg (or 12 mg/kg) stat dose · Then — modified renal (maintenance) dose: 200–400 mg IV/PO q24h (higher end as above, halved)"]],
  bandNote:"At CrCl ≤50 the loading dose stays the same and the maintenance dose is halved for every indication. [[STANFORD]] Oropharyngeal: First / loading dose: 200 mg stat dose · Then — modified renal (maintenance) dose: 100 mg q24h at CrCl ≤50 (Stanford). Oesophageal / osteoarticular / pyelonephritis: First / loading dose: 400 mg stat dose · Then — modified renal (maintenance) dose: 200 mg (or 3 mg/kg) q24h. C. glabrata: First / loading dose: 800 mg stat dose · Then — modified renal (maintenance) dose: 400 mg (or 6 mg/kg) q24h. Severe maintenance range is 400–800 mg q24h (200–400 mg at CrCl ≤50); higher end for MIC 4 SDD species (C. albicans, C. tropicalis, C. parapsilosis), C. glabrata SDD/high MIC, CrCl >130, endophthalmitis or endovascular infection, by Infectious Diseases decision.",
  ihd:"Oropharyngeal: First / loading dose: 200 mg stat dose · Then — modified renal (maintenance) dose: 200 mg q48h. Oesophageal / osteoarticular candidiasis / Candida pyelonephritis: First / loading dose: 400 mg stat dose · Then — modified renal (maintenance) dose: 400 mg post-HD, or 200 mg q24h dosed after HD on HD days. Severe candidiasis: First / loading dose: 800 mg stat dose · Then — modified renal (maintenance) dose: 400–800 mg post-HD, or 200–400 mg q24h dosed after HD on HD days (higher end as in Standard dose, Infectious Diseases decision). Post-HD dose is 100% of the usual (normal-renal) maintenance dose, not the CrCl \u226450 halved dose.",
- crrt:"Oropharyngeal candidiasis / Candida peritonitis: First / loading dose: 400 mg stat dose · Then — modified renal (maintenance) dose: 100–200 mg q24h. Oesophageal candidiasis, osteoarticular candidiasis, Candida pyelonephritis: First / loading dose: 800 mg (or 12 mg/kg) stat dose · Then — modified renal (maintenance) dose: 400 mg (or 6 mg/kg) q24h. Severe candidiasis — candidaemia, CNS, endophthalmitis, endovascular, intra-abdominal: First / loading dose: 800–1,200 mg stat dose · Then — modified renal (maintenance) dose: 400–800 mg q24h; where 1,200 mg/day is used on CRRT (effluent 20–25 mL/kg/h), give 1,200 mg in 2 divided doses, by Infectious Diseases decision",
+ crrt:"Oropharyngeal candidiasis / Candida peritonitis: First / loading dose: 400 mg stat dose · Then — modified renal (maintenance) dose: 100–200 mg q24h. Oesophageal candidiasis, osteoarticular candidiasis, Candida pyelonephritis: First / loading dose: 800 mg (or 12 mg/kg) stat dose · Then — modified renal (maintenance) dose: 400 mg (or 6 mg/kg) q24h. Severe candidiasis — candidaemia, CNS, endophthalmitis, endovascular, intra-abdominal: First / loading dose: 800–1,200 mg stat dose (a 1,200 mg loading dose is given in 2 divided doses) · Then — modified renal (maintenance) dose: 400–800 mg q24h. C. glabrata (susceptible-dose dependent [SDD]): First / loading dose: 800–1,200 mg stat dose (a 1,200 mg loading dose is given in 2 divided doses) · Then — modified renal (maintenance) dose: 800 mg q24h. Some experts recommend doubling the dose, up to a maximum of 1,200 mg, for CRRT with high-flux dialysers and effluent flow rates of 20–25 mL/kg/hour — Infectious Diseases decision",
  timing:"IHD: give after haemodialysis on HD days.",
  hep:"No established Child-Pugh dose adjustment is stated. Use caution in liver dysfunction; monitor liver function tests and discontinue fluconazole if clinical signs of liver disease attributable to fluconazole develop. Consult Infectious Diseases / hepatology in severe hepatic impairment.", other:"Weight-based dosing may be used at extremes of weight and for dose-related adverse effects such as corrected QT interval (QTc) prolongation. Susceptible-dose dependent (SDD); all C. glabrata isolates are considered SDD or resistant."},
 {id:"flucytosine",n:"Flucytosine",c:"antifungal",r:"PO capsules — combination therapy, not monotherapy",noDataIn:"FDA label / IDSA guidance",
@@ -2372,7 +2373,7 @@ var STD_BELOW_OVERRIDE={
   "moxifloxacin":"",
   "dalbavancin":"Skin / soft tissue infection. The 500 mg dose belongs only to the 1,000 mg regimen. Give by IV infusion over 30 minutes.",
   "cefiderocol":"",
-  "ceftazavi":"[[IDSA]] IDSA AMR.",
+  "ceftazavi":"[[IDSA]] Dose per IDSA AMR guidance.",
   "polymyxinb":"Doses are in units (10,000 units = 1 mg).",
   "ethambutol":"By lean body weight: 40–55 kg → 800 mg · 56–75 kg → 1,200 mg · 76–90 kg → 1,600 mg.",
   "pyrazinamide":"By lean body weight: 40–55 kg → 1,000 mg · 56–75 kg → 1,500 mg · 76–90 kg → 2,000 mg.",
@@ -2384,7 +2385,7 @@ var STD_BELOW_OVERRIDE={
   "eravacycline":"Duration 4–14 days. With a strong CYP3A inducer: 1.5 mg/kg IV q12h.",
   "imipenem-relebactam":"",
   "meropenem-vaborbactam":"",
-  "minocycline":"[[FDA]] Usual FDA-labelled dose: 200 mg IV/PO initially, then 100 mg IV/PO q12h (FDA label).",
+  "minocycline":"[[FDA]] Usual labelled dose: 200 mg IV/PO initially, then 100 mg IV/PO q12h.",
   "amphotericin":"Infuse over approximately 120 minutes (may reduce to approximately 60 minutes if well tolerated). Amphotericin formulations are not interchangeable or substitutable mg-per-mg. Monitor renal function, potassium, magnesium and infusion reactions; use actual body weight unless pharmacy advises otherwise in obesity.",
   "isavuconazole":"372 mg isavuconazonium = 200 mg isavuconazole. Maintenance starts 12–24 hours after the last loading dose. IV: infuse over a minimum of 1 hour via an in-line filter (0.2–1.2 micron); do not give IV bolus.",
   "posaconazole":"Delayed-release tablet and IV use the dose above. IV: give via central venous line / peripherally inserted central catheter (PICC) by slow IV infusion over approximately 90 minutes through a 0.22-micron polyethersulfone (PES) / polyvinylidene fluoride (PVDF) in-line filter; do not give IV bolus (peripheral infusion over 30 minutes is a single-dose bridge only). Oral suspension (not substitutable with delayed-release tablets, IV or PowderMix): prophylaxis 200 mg PO three times daily; oropharyngeal candidiasis 100 mg PO twice daily on day 1; then 100 mg PO daily for 13 days; refractory oropharyngeal candidiasis 400 mg PO twice daily. Suspension, delayed-release tablets and IV are NOT interchangeable.",
@@ -2760,8 +2761,10 @@ function renderGrid(){
   var q=$("search").value.trim().toLowerCase();
   var grid=$("grid");grid.innerHTML="";var shown=0;
   var list=sortedDrugs(activeCat);
+  var ALIASES={"piptazo":"pip-tazo piperacillin tazobactam","tmpsmx":"tmp-smx tmp/smx co-trimoxazole cotrimoxazole trimethoprim sulfamethoxazole","amoxclav":"amoxicillin clavulanate co-amoxiclav","ampsulb":"ampicillin sulbactam","peng":"penicillin g","vancomycin-iv":"vanco vancomycin iv","vancomycin-po":"vanco vancomycin oral po","ceftazavi":"ceftazidime avibactam","gentamicin":"gentamicin tobramycin","amphotericin":"amphotericin b liposomal ambisome"};
   for(var i=0;i<list.length;i++){var d=list[i];
-    if(q&&d.n.toLowerCase().indexOf(q)===-1)continue;
+    if(q&&d.n.toLowerCase().indexOf(q)===-1
+        &&(ALIASES[d.id]||"").indexOf(q)===-1)continue;
     shown++;
     var btn=document.createElement("button");btn.className="drug-row";btn.type="button";
     btn.setAttribute("data-id",d.id);
@@ -4155,7 +4158,7 @@ var DS_SYSTEMS=[
    [g("clindamycin","Clindamycin")," is not routine empiric cover"],
    [g("clindamycin","Clindamycin")," is redundant with ",g("linezolid","Linezolid")],
   ]],
-  [["Plus — surgery"],[
+  [["Surgery"],[
    ["Emergent surgical debridement"],
   ]],
  ]},
@@ -4570,7 +4573,10 @@ function openDisease(systemId,diseaseId){
     ["ESCMID","European Society of Clinical Microbiology and Infectious Diseases"],
     ["CIED","cardiac implantable electronic device"],
     ["MIC","minimum inhibitory concentration"],
-    ["SBP","spontaneous bacterial peritonitis"]];
+    ["SBP","spontaneous bacterial peritonitis"],
+    ["EHRA","European Heart Rhythm Association"],
+    ["ESC","European Society of Cardiology"],
+    ["NICE","National Institute for Health and Care Excellence"]];
   var dsText=dis.title+" "+JSON.stringify(dis.sections);
   var dsAbbr=[];
   for(var ai=0;ai<DS_ABBR.length;ai++){
