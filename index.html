@@ -489,9 +489,9 @@
   .home-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
   .home-pair .cat-box{min-height:5.2rem;height:100%;padding:11px 8px;border-radius:14px}
   .home-pair .cat-name{font-size:clamp(.92rem,3.9vw,1.35rem);line-height:1.22}
-  .home-wide{width:100%;margin-top:8px;min-height:4.8rem;padding:13px 8px;border-radius:14px}
-  .home-wide .cat-name{font-size:clamp(1rem,4.2vw,1.45rem)}
-  .home-wide.references-box{min-height:4.3rem}
+  .home-wide{width:100%;margin-top:8px;min-height:3.4rem;padding:10px 8px;border-radius:14px}
+  .home-wide .cat-name{font-size:clamp(.95rem,4vw,1.3rem)}
+  .home-wide.references-box{min-height:3.4rem}
   @media (min-width:700px){
     .home-pair{gap:11px;margin-top:11px}
     .home-wide{margin-top:11px}
@@ -597,7 +597,11 @@
     background:var(--surface);border:1.5px solid var(--line);color:var(--teal-dark);
     font:inherit;font-size:.84rem;font-weight:800;line-height:1.2;
     white-space:nowrap;text-decoration:none;box-shadow:var(--shadow)}
-  #contactBtn{background:#14735c;border-color:#14735c;color:#fff}
+  /* Feedback wears its own crimson — completely different from every
+     other home box (blue Antibiotics, green Antifungals, purple
+     Antivirals, navy MDRO, brown Disease-Specific, teal Scores,
+     slate References, white Offline copy). */
+  #contactBtn{background:#b42318;border-color:#b42318;color:#fff}
   @media (max-width:359px){
     #offlineBtn,#contactBtn{padding:5px 10px;font-size:.8rem}
   }
@@ -612,16 +616,22 @@
   html[data-offline-copy="1"] #offlineBtn{display:none !important}
   #homeView .cat-grid{margin:0;flex:1 1 0;min-height:54px;max-height:132px}
   #homeView .home-pair{margin:0;flex:1.1 1 0;min-height:54px;max-height:132px}
-  #homeView .home-wide{margin:0;flex:.8 1 0;min-height:48px;max-height:104px}
+  /* Scores and References are deliberately compact — a much smaller
+     share of the leftover height and a lower cap than the rows above —
+     so the whole home page, Disclaimer included, shows on one screen
+     with no scrolling, even in a shorter phone browser viewport. */
+  #homeView .home-wide{margin:0;flex:.4 1 0;min-height:40px;max-height:50px;
+    padding-top:6px;padding-bottom:6px}
   #homeView #disclaimerWrap{margin:0;flex:1.35 1 0;min-height:62px;max-height:118px;
     display:flex}
   #homeView .cat-box{min-height:0;height:100%;padding:8px 6px}
+  #homeView .home-wide{padding-top:6px;padding-bottom:6px}
   #homeView .cat-grid .cat-name{font-size:clamp(.78rem,4.05vw,1.44rem);
     font-size:min(clamp(.78rem,4.05vw,1.44rem),3.6dvh)}
   #homeView .home-pair .cat-name{font-size:clamp(.86rem,3.9vw,1.35rem);
     font-size:min(clamp(.86rem,3.9vw,1.35rem),3.4dvh)}
-  #homeView .home-wide .cat-name{font-size:clamp(.95rem,4.2vw,1.45rem);
-    font-size:min(clamp(.95rem,4.2vw,1.45rem),3.6dvh)}
+  #homeView .home-wide .cat-name{font-size:clamp(.9rem,4vw,1.18rem);
+    font-size:min(clamp(.9rem,4vw,1.18rem),2.9dvh)}
   #homeView #disclaimerStrip{flex:1 1 auto;min-height:0;padding:8px 12px;
     font-size:clamp(.7rem,1.85dvh,.86rem);line-height:1.4}
   /* Short screens (a short portrait phone, or landscape): the home page
@@ -637,7 +647,7 @@
     #offlineBtn,#contactBtn{min-height:2rem;font-size:.78rem}
     #homeView .cat-grid{min-height:42px}
     #homeView .home-pair{min-height:46px}
-    #homeView .home-wide{min-height:38px}
+    #homeView .home-wide{min-height:34px;max-height:44px}
     #homeView #disclaimerWrap{min-height:64px}
     #homeView #disclaimerStrip{padding:6px 10px;
       font-size:clamp(.68rem,2.6dvh,.8rem);line-height:1.35}
@@ -655,7 +665,7 @@
     #homeView{justify-content:flex-start}
     .brand{--brand-w:min(220px,52vw)}
     #homeView .cat-grid,#homeView .home-pair{min-height:4.6rem}
-    #homeView .home-wide{min-height:4rem}
+    #homeView .home-wide{min-height:3rem}
     #homeView #disclaimerWrap{min-height:4.3rem}
   }
   /* ---------- MDRO page: 9 boxes, each its own colour ---------- */
@@ -5777,6 +5787,23 @@ function assetDataURL(path){
     return r.blob();
   }).then(blobToDataURL).catch(function(){return imageToDataURL(path);});
 }
+function embeddedImageDataURL(path){
+  /* On the published page the images are already embedded in the page
+     itself and there is no assets folder to fetch from, so reuse the
+     embedded copy: the header is the brand image, and the
+     aminoglycoside table is the other embedded image in the page. */
+  var brand=document.querySelector(".brand-img");
+  var brandSrc=brand?brand.getAttribute("src"):"";
+  if(path.indexOf("critiabx-header")>-1){
+    return (brandSrc&&brandSrc.indexOf("data:")===0)?brandSrc:null;
+  }
+  var matches=document.documentElement.outerHTML
+    .match(/data:image\/jpeg;base64,[A-Za-z0-9+/=]+/g)||[];
+  for(var i=0;i<matches.length;i++){
+    if(matches[i]!==brandSrc)return matches[i];
+  }
+  return null;
+}
 $("offlineBtn").addEventListener("click",function(){
   var btn=$("offlineBtn");
   if(btn.disabled)return;
@@ -5785,7 +5812,7 @@ $("offlineBtn").addEventListener("click",function(){
   var paths=names.map(function(n){return "assets/"+n;});
   var msg=$("offlineMsg");msg.hidden=true;msg.textContent="";
   Promise.all(paths.map(function(p){
-    return assetDataURL(p).catch(function(){return null;});
+    return assetDataURL(p).catch(function(){return embeddedImageDataURL(p);});
   })).then(function(dataURLs){
     if(!dataURLs[0]||!dataURLs[1]){
       msg.textContent="Offline copy could not be prepared — an image did not load, so no incomplete file was downloaded. Check your connection and tap Offline copy again.";
