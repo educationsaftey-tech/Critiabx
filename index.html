@@ -3878,8 +3878,14 @@ var DS_SYSTEMS=[
   [["Empiric, age 18–50"],[
    [g("vancomycin-iv","Vancomycin")," plus ",g("ceftriaxone","Ceftriaxone")],
   ]],
-  [["Age >50"],[
+  [["Age >50 or pregnant"],[
    ["Add ",g("ampicillin","Ampicillin")," (Listeria cover)"],
+  ]],
+  [["Basilar skull fracture, if meningitis suspected"],[
+   [g("vancomycin-iv","Vancomycin")," plus ",g("ceftriaxone","Ceftriaxone")],
+  ]],
+  [["Penetrating head trauma, if meningitis suspected"],[
+   [g("vancomycin-iv","Vancomycin")," plus (",g("cefepime","Cefepime")," or ",g("ceftazidime","Ceftazidime")," or ",g("meropenem","Meropenem"),")"],
   ]],
   [["Immunocompromised"],[
    [g("vancomycin-iv","Vancomycin")," plus ",g("ampicillin","Ampicillin")," plus ",g("cefepime","Cefepime")],
@@ -3900,13 +3906,15 @@ var DS_SYSTEMS=[
   ]],
  ]},
  {id:"ha-meningitis",title:"Hospital-acquired meningitis",sections:[
+  [["Scope"],[
+   ["Post-neurosurgery, cerebrospinal fluid (CSF) shunt or drain, intrathecal pump or deep brain stimulation hardware, or head trauma"],
+  ]],
   [["Preferred"],[
    [g("vancomycin-iv","Vancomycin")," plus (",g("cefepime","Cefepime")," or ",g("ceftazidime","Ceftazidime")," or ",g("meropenem","Meropenem"),")"],
    ["Choose the beta-lactam by local susceptibility"],
   ]],
-  [["Beta-lactam anaphylaxis and meropenem contraindicated — Gram-negative cover"],[
-   [g("aztreonam","Aztreonam")],
-   ["or ",g("ciprofloxacin","Ciprofloxacin")],
+  [["Beta-lactam anaphylaxis and meropenem contraindicated"],[
+   ["Continue Gram-positive cover: ",g("vancomycin-iv","Vancomycin")," plus (",g("aztreonam","Aztreonam")," or ",g("ciprofloxacin","Ciprofloxacin"),") for Gram-negative cover"],
   ]],
  ]},
  {id:"encephalitis",title:"Encephalitis",sections:[
@@ -3915,7 +3923,7 @@ var DS_SYSTEMS=[
   ]],
   [["Bacterial meningitis not excluded"],[
    ["Add empiric meningitis cover: ",g("vancomycin-iv","Vancomycin")," plus ",g("ceftriaxone","Ceftriaxone")],
-   ["Add ",g("ampicillin","Ampicillin")," if age >50"],
+   ["Add ",g("ampicillin","Ampicillin")," if age >50, pregnant or immunocompromised"],
   ]],
   [["Clinical clues suggest rickettsial / ehrlichial infection in season"],[
    ["Add ",g("doxycycline","Doxycycline")],
@@ -3946,10 +3954,14 @@ var DS_SYSTEMS=[
    [g("ampicillin","Ampicillin")," plus ",g("ceftriaxone","Ceftriaxone")],
    ["or ",g("ampicillin","Ampicillin")," plus (flu)cloxacillin plus ",g("gentamicin","Gentamicin")],
   ]],
-  [["Acute, culture-negative (non-ESC empiric regimen)"],[
+  [["Empiric, healthcare-associated (ESC 2023)"],[
+   ["(",g("vancomycin-iv","Vancomycin")," or ",g("daptomycin","Daptomycin"),") plus ",g("gentamicin","Gentamicin")],
+   [g("rifampin","Rifampin")," only if foreign material is present"],
+  ]],
+  [["Acute (days), culture-negative (AHA 2015)"],[
    [g("vancomycin-iv","Vancomycin")," plus ",g("cefepime","Cefepime")],
   ]],
-  [["Subacute, culture-negative (non-ESC empiric regimen)"],[
+  [["Subacute (weeks), culture-negative (AHA 2015)"],[
    [g("vancomycin-iv","Vancomycin")," plus ",g("ampsulb","Ampicillin / Sulbactam")],
   ]],
  ]},
@@ -3957,8 +3969,9 @@ var DS_SYSTEMS=[
   [["Empiric, early (<12 months) / healthcare-associated"],[
    ["(",g("vancomycin-iv","Vancomycin")," or ",g("daptomycin","Daptomycin"),") plus ",g("gentamicin","Gentamicin")," plus ",g("rifampin","Rifampin")],
   ]],
-  [["Empiric, late (≥12 months)"],[
+  [["Empiric, late (≥12 months post-surgery), community-acquired (ESC 2023)"],[
    ["As community-acquired native valve:"],
+   ["Healthcare-associated, even if late: use the early / healthcare-associated regimen above"],
    [g("ampicillin","Ampicillin")," plus ",g("ceftriaxone","Ceftriaxone")],
    ["or ",g("ampicillin","Ampicillin")," plus (flu)cloxacillin plus ",g("gentamicin","Gentamicin")],
   ]],
@@ -4028,7 +4041,7 @@ var DS_SYSTEMS=[
    ["Cultures plus MRSA nasal polymerase chain reaction (PCR)"],
    ["De-escalate if negative and improving"],
   ]],
-  [["Hospital plus parenteral antibiotics <90 days, validated MRSA risk"],[
+  [["Hospital plus parenteral antibiotics within 90 days, validated MRSA risk"],[
    ["Severe: add ",g("vancomycin-iv","Vancomycin")," or ",g("linezolid","Linezolid"),", with cultures/PCR"],
    ["Non-severe: cultures/PCR; withhold MRSA cover unless positive"],
   ]],
@@ -4041,7 +4054,7 @@ var DS_SYSTEMS=[
    ["or ",g("imipenem","Imipenem / Cilastatin")],
    ["Keep macrolide or fluoroquinolone partner"],
   ]],
-  [["Hospital plus parenteral antibiotics <90 days, validated Pseudomonas risk"],[
+  [["Hospital plus parenteral antibiotics within 90 days, validated Pseudomonas risk"],[
    ["Severe: anti-pseudomonal beta-lactam as above"],
    ["Non-severe: cultures; start cover only if positive"],
   ]],
@@ -4080,6 +4093,7 @@ var DS_SYSTEMS=[
    ["or ",g("levofloxacin","Levofloxacin")],
    ["or ",g("imipenem","Imipenem / Cilastatin")],
    ["or ",g("meropenem","Meropenem")],
+   ["If ",g("vancomycin-iv","Vancomycin")," or ",g("linezolid","Linezolid")," is added for MRSA cover, the base may instead be ",g("ceftazidime","Ceftazidime"),", ",g("aztreonam","Aztreonam")," or ",g("ciprofloxacin","Ciprofloxacin")],
   ]],
   [["Add MRSA cover only if"],[
    ["IV antibiotics within 90 days"],
@@ -4095,8 +4109,10 @@ var DS_SYSTEMS=[
   [["Second anti-pseudomonal agent"],[
    ["From a different class than the base, e.g. ",g("ciprofloxacin","Ciprofloxacin")," or ",g("levofloxacin","Levofloxacin")," (if base is not a fluoroquinolone)"],
    ["or ",g("gentamicin","Gentamicin")],
+   ["or ",g("gentamicin","Tobramycin")],
    ["or ",g("amikacin","Amikacin")],
    ["Never an aminoglycoside as the sole anti-pseudomonal agent"],
+   ["Avoid 2 beta-lactams; ",g("aztreonam","Aztreonam")," only if no other option"],
   ]],
   [["Duration and de-escalation"],[
    ["7-day course for most HAP/VAP, guided by clinical response"],
@@ -4112,10 +4128,11 @@ var DS_SYSTEMS=[
    ["or ",g("levofloxacin","Levofloxacin")],
    ["or ",g("imipenem","Imipenem / Cilastatin")],
    ["or ",g("meropenem","Meropenem")],
+   ["If ",g("vancomycin-iv","Vancomycin")," or ",g("linezolid","Linezolid")," is added for MRSA cover, the base may instead be ",g("ceftazidime","Ceftazidime")," or ",g("aztreonam","Aztreonam")],
   ]],
   [["Add MRSA cover only if"],[
    ["IV antibiotics within 90 days"],
-   ["or unit MRSA prevalence >10–20% or unknown"],
+   ["or unit MRSA prevalence above the unit-chosen threshold within 10–20%, or unknown"],
    ["Then add ",g("vancomycin-iv","Vancomycin")," or ",g("linezolid","Linezolid")],
   ]],
   [["Two anti-pseudomonal agents from different classes — only if"],[
@@ -4130,8 +4147,11 @@ var DS_SYSTEMS=[
   [["Second anti-pseudomonal agent"],[
    ["From a different class than the base, e.g. ",g("ciprofloxacin","Ciprofloxacin")," or ",g("levofloxacin","Levofloxacin")," (if base is not a fluoroquinolone)"],
    ["or ",g("gentamicin","Gentamicin")],
+   ["or ",g("gentamicin","Tobramycin")],
    ["or ",g("amikacin","Amikacin")],
+   ["or, only with high local resistance and local expertise: ",g("colistin","Colistin")," or ",g("polymyxinb","Polymyxin B")],
    ["Never an aminoglycoside as the sole anti-pseudomonal agent"],
+   ["Avoid 2 beta-lactams; ",g("aztreonam","Aztreonam")," only if no other option"],
   ]],
   [["Duration and de-escalation"],[
    ["7-day course for most HAP/VAP, guided by clinical response"],
@@ -4180,19 +4200,31 @@ var DS_SYSTEMS=[
   [["Community-acquired, mild–moderate"],[
    [g("ceftriaxone","Ceftriaxone")," plus ",g("metronidazole","Metronidazole")],
    ["or ",g("ertapenem","Ertapenem")],
+   ["or ",g("moxifloxacin","Moxifloxacin")," or ",g("tigecycline","Tigecycline")," alone"],
+   ["or (",g("cefazolin","Cefazolin")," or Cefotaxime or ",g("ciprofloxacin","Ciprofloxacin")," or ",g("levofloxacin","Levofloxacin"),") plus ",g("metronidazole","Metronidazole")],
+   ["Quinolone only if local Escherichia coli quinolone susceptibility is >90%"],
   ]],
   [["Community-acquired, high severity / high risk"],[
    [g("piptazo","Piperacillin / Tazobactam")],
    ["or ",g("meropenem","Meropenem")],
    ["or ",g("imipenem","Imipenem / Cilastatin")],
+   ["or (",g("cefepime","Cefepime")," or ",g("ceftazidime","Ceftazidime")," or ",g("ciprofloxacin","Ciprofloxacin")," or ",g("levofloxacin","Levofloxacin"),") plus ",g("metronidazole","Metronidazole")],
   ]],
   [["Healthcare-associated / high resistance risk"],[
    [g("meropenem","Meropenem")," or ",g("imipenem","Imipenem / Cilastatin")," preferred"],
    ["Choose by local resistance, prior cultures and severity; do not rely on ",g("cefepime","Cefepime")," plus ",g("metronidazole","Metronidazole")," or ",g("piptazo","Piperacillin / Tazobactam")," where ESBL or resistant Pseudomonas is likely"],
    ["Source control is essential; after adequate source control, a short course is usually sufficient"],
   ]],
-  [["MRSA risk (healthcare-associated / known colonisation)"],[
-   ["Add ",g("vancomycin-iv","Vancomycin")],
+  [["Enterococcal cover (healthcare-associated)"],[
+   ["Empiric anti-enterococcal therapy, directed at Enterococcus faecalis: ",g("ampicillin","Ampicillin"),", ",g("piptazo","Piperacillin / Tazobactam")," or ",g("vancomycin-iv","Vancomycin"),", by susceptibility"],
+   ["Vancomycin-resistant Enterococcus faecium cover only if very high risk, e.g. known colonisation or liver transplant with hepatobiliary infection"],
+  ]],
+  [["Candida grown from intra-abdominal cultures (severe / healthcare-associated)"],[
+   [g("fluconazole","Fluconazole")," if Candida albicans"],
+   ["An echinocandin (",g("caspofungin","Caspofungin"),", ",g("micafungin","Micafungin")," or ",g("anidulafungin","Anidulafungin"),") if fluconazole-resistant species or critically ill"],
+  ]],
+  [["MRSA risk (healthcare-associated)"],[
+   ["Add ",g("vancomycin-iv","Vancomycin")," only if known MRSA colonisation, or prior treatment failure with significant antibiotic exposure"],
   ]],
   [["Severe beta-lactam allergy"],[
    [g("aztreonam","Aztreonam")," plus ",g("metronidazole","Metronidazole")," plus Gram-positive cover as clinically indicated"],
@@ -4205,10 +4237,10 @@ var DS_SYSTEMS=[
   ]],
   [["Acute cholangitis severity — Grade 2 (Moderate)"],[
    ["At least 2 of the following, without organ dysfunction:"],
-   ["Fever >39 °C"],
-   ["Age >75 years"],
-   ["Leucocytosis >12 × 10⁹/L"],
-   ["Total bilirubin >85 µmol/L"],
+   ["Fever ≥39 °C"],
+   ["Age ≥75 years"],
+   ["White blood cell count >12 × 10⁹/L or <4 × 10⁹/L"],
+   ["Total bilirubin ≥85.5 µmol/L"],
    ["Hypoalbuminaemia <0.7 × lower limit of normal (LLN)"],
   ]],
   [["Acute cholangitis severity — Grade 3 (Severe)"],[
@@ -4258,6 +4290,11 @@ var DS_SYSTEMS=[
   ]],
  ]},
  {id:"cdiff",title:"C. difficile",sections:[
+  [["Severity"],[
+   ["Non-severe: white blood cell count ≤15,000 cells/µL and creatinine <1.5 mg/dL"],
+   ["Severe: white blood cell count ≥15,000 cells/µL or creatinine ≥1.5 mg/dL"],
+   ["Fulminant: hypotension or shock, ileus, or megacolon"],
+  ]],
   [["Initial episode, preferred"],[
    [g("fidaxomicin","Fidaxomicin")],
   ]],
@@ -4268,15 +4305,18 @@ var DS_SYSTEMS=[
    [g("fidaxomicin","Fidaxomicin")," standard or extended-pulsed, preferred"],
    ["or ",g("vancomycin-po","Vancomycin (oral)")," tapered and pulsed, or a standard course"],
    ["Consider bezlotoxumab co-intervention if recurrence was within the last 6 months"],
+   ["Bezlotoxumab may also be considered with other recurrence risks: age >65 years, immunocompromised, or severe infection on presentation"],
+   ["Bezlotoxumab: data are limited when combined with ",g("fidaxomicin","Fidaxomicin"),"; in congestive heart failure, reserve for when benefit outweighs risk"],
   ]],
   [["Multiple recurrences"],[
    [g("fidaxomicin","Fidaxomicin")],
    ["or ",g("vancomycin-po","Vancomycin (oral)")," tapered and pulsed"],
    ["or ",g("vancomycin-po","Vancomycin (oral)")," followed by rifaximin"],
-   ["or faecal microbiota transplantation in addition to ",g("fidaxomicin","Fidaxomicin")],
+   ["or faecal microbiota transplantation, only after appropriate antibiotics for at least 2 recurrences (3 episodes) have failed"],
+   ["Consider bezlotoxumab co-intervention as above"],
   ]],
   [["Fulminant"],[
-   [g("vancomycin-po","Vancomycin (oral)")," plus ",g("metronidazole","Metronidazole IV")],
+   [g("vancomycin-po","Vancomycin (oral)")," (by mouth or nasogastric tube) plus ",g("metronidazole","Metronidazole IV")],
    ["If ileus present, add vancomycin per rectum"],
   ]],
   [[g("fidaxomicin","Fidaxomicin")," / vancomycin unavailable, non-severe"],[
@@ -4382,7 +4422,8 @@ var DS_SYSTEMS=[
   ]],
   [["First"],[
    ["Urine culture before antibiotics"],
-   ["Replace the catheter if in place ≥2 weeks, then culture from the new catheter"],
+   ["Replace the catheter if in place >2 weeks and still indicated, then culture from the new catheter"],
+   ["Remove the catheter if no longer indicated"],
   ]],
   [["Do not treat"],[
    ["Asymptomatic bacteriuria"],
@@ -4397,20 +4438,25 @@ var DS_SYSTEMS=[
  {id:"cellulitis",title:"Cellulitis",sections:[
   [["Nonpurulent, mild, oral"],[
    [g("cephalexin","Cephalexin")],
+   ["or ",g("amoxicillin","Amoxicillin")," or ",g("amoxclav","Amoxicillin / Clavulanate")," or dicloxacillin or ",g("clindamycin","Clindamycin")],
    ["Uncomplicated cellulitis: 5 days, extend if not improved"],
   ]],
-  [["Nonpurulent, moderate, IV"],[
+  [["Nonpurulent, moderate (systemic signs), IV"],[
    [g("cefazolin","Cefazolin")],
    ["or ",g("ceftriaxone","Ceftriaxone")],
+   ["or ",g("peng","Penicillin G")," or ",g("nafcillin","Nafcillin")," or ",g("clindamycin","Clindamycin")],
   ]],
   [["Purulent infection / abscess / furuncle / carbuncle"],[
    ["Incision and drainage is primary treatment"],
    ["Add antibiotics if severe, extensive, systemic, immunocompromised, or inadequate response to drainage"],
+   ["Mild, no systemic signs: drainage alone may be enough"],
    ["MRSA cover: ",g("tmpsmx","Trimethoprim / Sulfamethoxazole")," or ",g("doxycycline","Doxycycline")],
    ["plus a beta-lactam (",g("cephalexin","Cephalexin")," or ",g("cefazolin","Cefazolin"),") if streptococcal cover is also needed"],
+   ["Severe purulent: ",g("vancomycin-iv","Vancomycin")," or ",g("daptomycin","Daptomycin")," or ",g("linezolid","Linezolid")," or ",g("ceftaroline","Ceftaroline")," or ",g("tedizolid","Tedizolid")],
   ]],
   [["Severe nonpurulent"],[
-   [g("vancomycin-iv","Vancomycin")," plus ",g("piptazo","Piperacillin / Tazobactam")],
+   ["MRSA plus streptococcal cover if penetrating trauma, MRSA elsewhere or nasal colonisation, injection drug use, purulent drainage, or systemic inflammatory response: ",g("vancomycin-iv","Vancomycin")," or ",g("linezolid","Linezolid")," or ",g("daptomycin","Daptomycin")," or ",g("ceftaroline","Ceftaroline")],
+   ["Severely compromised or deeper infection signs (bullae, skin sloughing, hypotension, organ dysfunction): ",g("vancomycin-iv","Vancomycin")," plus ",g("piptazo","Piperacillin / Tazobactam")],
    ["or ",g("vancomycin-iv","Vancomycin")," plus a carbapenem (",g("meropenem","Meropenem"),")"],
    ["Urgent surgical consult to exclude necrotising infection"],
   ]],
@@ -4655,6 +4701,8 @@ var DS_SYSTEMS=[
    ["or ",g("cefepime","Cefepime")],
    ["or a carbapenem"],
    ["or ",g("ciprofloxacin","Ciprofloxacin")],
+   ["Beta-lactam allergy or intolerance: ",g("daptomycin","Daptomycin")," plus a quinolone"],
+   ["No routine empiric anaerobic, antifungal or antimycobacterial cover"],
   ]],
   [["Stable neurology and haemodynamics"],[
    ["Withhold empiric antibiotics until blood cultures / biopsy"],
@@ -4667,7 +4715,26 @@ var DS_SYSTEMS=[
   ]],
   [["MSSA"],[
    [g("cefazolin","Cefazolin")],
-   ["or ",g("nafcillin","Nafcillin")],
+   ["or ",g("nafcillin","Nafcillin")," or oxacillin or ",g("ceftriaxone","Ceftriaxone")],
+  ]],
+  [["MRSA"],[
+   [g("vancomycin-iv","Vancomycin")],
+   ["Alternative: ",g("daptomycin","Daptomycin")," or ",g("linezolid","Linezolid")," or ",g("levofloxacin","Levofloxacin")," plus ",g("rifampin","Rifampin")],
+  ]],
+  [["Enterobacteriaceae"],[
+   [g("cefepime","Cefepime")," or ",g("ertapenem","Ertapenem")],
+   ["Alternative: ",g("ciprofloxacin","Ciprofloxacin"),", by susceptibility"],
+  ]],
+  [["Enterococcus, penicillin-susceptible"],[
+   [g("peng","Penicillin G")," or ",g("ampicillin","Ampicillin")],
+   [g("vancomycin-iv","Vancomycin")," only if penicillin allergy"],
+  ]],
+  [["Beta-haemolytic streptococci"],[
+   [g("peng","Penicillin G")," or ",g("ceftriaxone","Ceftriaxone")],
+  ]],
+  [["Duration"],[
+   ["6 weeks parenteral or highly bioavailable oral therapy for most native vertebral osteomyelitis"],
+   ["Brucellar: 3 months"],
   ]],
  ]},
  {id:"septic-arthritis",title:"Septic arthritis",sections:[
@@ -4697,13 +4764,31 @@ var DS_SYSTEMS=[
    ["Cultures first"],
    ["Then empiric cover without delay"],
   ]],
+  [["Debridement and retention — consider only if"],[
+   ["Well-fixed prosthesis, no sinus tract"],
+   ["and within about 30 days of implantation, or <3 weeks of infectious symptoms"],
+  ]],
   [["Staphylococcal infection, implant retained"],[
-   ["Add ",g("rifampin","Rifampin")," with a companion drug"],
-   ["After debridement, once the wound is dry"],
-   ["Never ",g("rifampin","Rifampin")," alone"],
+   ["2–6 weeks pathogen-specific IV therapy plus ",g("rifampin","Rifampin")],
+   ["Then ",g("rifampin","Rifampin")," plus a companion oral drug: total 3 months (hip) or 6 months (knee)"],
+   ["Companion: ",g("ciprofloxacin","Ciprofloxacin")," or ",g("levofloxacin","Levofloxacin")," preferred"],
+   ["Secondary companion if needed: ",g("tmpsmx","Trimethoprim / Sulfamethoxazole"),", ",g("minocycline","Minocycline"),", ",g("doxycycline","Doxycycline"),", ",g("cephalexin","Cephalexin")," or dicloxacillin"],
+   ["Add ",g("rifampin","Rifampin")," after debridement, once the wound is dry"],
+   ["Never ",g("rifampin","Rifampin")," alone; if ",g("rifampin","Rifampin")," cannot be used: 4–6 weeks pathogen-specific IV therapy"],
   ]],
   [["MSSA, implant retained"],[
    ["(",g("cefazolin","Cefazolin")," or ",g("nafcillin","Nafcillin"),") plus ",g("rifampin","Rifampin")],
+  ]],
+  [["MRSA, implant retained"],[
+   [g("vancomycin-iv","Vancomycin")," plus ",g("rifampin","Rifampin")],
+   ["Alternative: ",g("daptomycin","Daptomycin")," or ",g("linezolid","Linezolid"),", plus ",g("rifampin","Rifampin")],
+  ]],
+  [["Other organisms / resection arthroplasty"],[
+   ["4–6 weeks pathogen-specific IV or highly bioavailable oral therapy"],
+  ]],
+  [["Chronic oral suppression (selected, after the above)"],[
+   [g("cephalexin","Cephalexin"),", dicloxacillin, ",g("tmpsmx","Trimethoprim / Sulfamethoxazole")," or ",g("minocycline","Minocycline"),", by susceptibility"],
+   ["Not ",g("rifampin","Rifampin")," alone"],
   ]],
  ]},
 ]},
@@ -4716,11 +4801,20 @@ var DS_SYSTEMS=[
    ["or ",g("imipenem","Imipenem / Cilastatin")],
   ]],
   [["Add ",g("vancomycin-iv","Vancomycin")," only if"],[
-   ["Catheter / skin-soft-tissue infection"],
-   ["or pneumonia"],
-   ["or haemodynamic instability"],
-   ["or MRSA risk"],
+   ["Haemodynamic instability or severe sepsis"],
+   ["or pneumonia documented radiographically"],
+   ["or positive blood culture for Gram-positive bacteria, before final identification"],
+   ["or suspected serious catheter-related infection"],
+   ["or skin or soft-tissue infection"],
+   ["or known MRSA or penicillin-resistant pneumococcus colonisation"],
+   ["or severe mucositis, if fluoroquinolone prophylaxis was given and ",g("ceftazidime","Ceftazidime")," is empiric therapy"],
+   ["Vancomycin-resistant enterococci (VRE) colonisation: ",g("linezolid","Linezolid")," or ",g("daptomycin","Daptomycin")," instead of ",g("vancomycin-iv","Vancomycin")],
    ["Stop at 2 days if no Gram-positive evidence"],
+  ]],
+  [["Add an aminoglycoside only if"],[
+   ["Complications, e.g. hypotension or pneumonia"],
+   ["or resistance is suspected or proven"],
+   ["Not routinely, and never as monotherapy"],
   ]],
   [["Low risk, oral, outpatient"],[
    [g("ciprofloxacin","Ciprofloxacin")," plus ",g("amoxclav","Amoxicillin / Clavulanate")," is the recommended oral regimen"],
