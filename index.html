@@ -781,6 +781,8 @@
   .crab-subline{display:block;margin-left:18px}
   .crab-subline:first-of-type{margin-top:5px}
   .crab-dose{margin-top:1.55em}
+  .crab-alt-note{margin-top:11px;padding-top:11px;
+    border-top:1px solid rgba(127,127,127,.4)}
   @media (prefers-color-scheme:dark){
     .crab-a .crab-body{background:#14362c;color:#c9f0df}
     .crab-b .crab-body{background:#1d2f4d;color:#d6e5fb}
@@ -3631,6 +3633,7 @@ var MDRO=[
   "If aztreonam-avibactam is not available: Ceftazidime-avibactam 2.5 g IV q8h over 3 hours PLUS Aztreonam 2 g IV q8h over 3 hours, administered simultaneously via Y-site. This combination was preferred in earlier IDSA guidance, before aztreonam-avibactam was available; in IDSA 2026 it is the alternative when aztreonam-avibactam is not available, because the fixed aztreonam-avibactam formulation synchronises beta-lactam and inhibitor exposure, improves joint target attainment and is a single agent — no direct comparison has shown one regimen superior to the other.",
   "Not bloodstream or urinary tract: Eravacycline 1 mg/kg IV q12h — or Tigecycline — First / loading dose: 200 mg IV stat dose · Then — maintenance dose: 100 mg IV q12h.",
   "cUTI: Fosfomycin 6 g IV q8h over 1 hour (preferentially E. coli; confirm susceptibility) — or once-daily aminoglycoside (Amikacin 15 mg/kg IV once, Gentamicin 7 mg/kg IV once, Tobramycin 7 mg/kg IV once, or Plazomicin 15 mg/kg IV once; subsequent doses by pharmacokinetic evaluation).",
+  "cUTI, if Aztreonam-Avibactam unavailable: Ceftazidime-Avibactam PLUS Aztreonam.",
   "uUTI alternative: Colistin: First / loading dose: 300 mg colistin base activity (CBA) IV stat dose over 0.5–1 hour · Then — maintenance dose: 360 mg CBA/day divided q12h at CrCl ≥90 (numeric dose per the international polymyxin consensus, which IDSA refers to for dosing; see Colistin page for renal bands); alternative only because of toxicity: nephrotoxicity risk is approximately 30% even with short courses; no Clinical and Laboratory Standards Institute (CLSI) susceptible breakpoint (MIC ≤2 mcg/mL is intermediate), activity anticipated only from high urinary concentrations — preserve newer agents for when other options are precluded — or oral Fosfomycin 3 g PO as a single dose (E. coli only) — or Gepotidacin 1.5 g PO q12h — or Pivmecillinam 370 mg PO q8h only if KPC co-production is excluded (KPC hydrolyses mecillinam). For uUTI, preserve new IV agents active against MBL producers (aztreonam-avibactam, cefiderocol, IV fosfomycin) for when other options are precluded."],
  avoid:[
   "Meropenem-vaborbactam, Imipenem-Cilastatin-Relebactam, and Ceftazidime-avibactam alone are not active."]},
@@ -3638,7 +3641,8 @@ var MDRO=[
  preferred:[
   "Invasive infection, ertapenem non-susceptible (MIC \u22651 mcg/mL) but meropenem and imipenem both susceptible (MIC \u22641 mcg/mL):\nExtended-infusion Meropenem 1–2 g IV q8h over 3 hours\nor Extended-infusion Imipenem-cilastatin 500 mg IV q6h over 3 hours\nClose clinical monitoring is warranted during extended-infusion carbapenem therapy.\nUncomplicated urinary tract infection (uUTI) with this phenotype: standard-infusion imipenem or meropenem may be a reasonable alternative.",
   "Invasive infection, ertapenem non-susceptible and only one of meropenem or imipenem susceptible:\nThe active carbapenem by extended infusion may be considered only if the patient is not critically ill and adequate source control has been achieved.\nIf meropenem is the active agent: Extended-infusion Meropenem 1–2 g IV q8h over 3 hours\nIf imipenem is the active agent: Extended-infusion Imipenem-cilastatin 500 mg IV q6h over 3 hours\nIf critically ill or the infection source is ongoing, consider a newer beta-lactam / beta-lactamase inhibitor combination instead (see point 3 below).",
-  "Invasive infection, not susceptible to any carbapenem, agent selection guided by susceptibility testing:\nAztreonam-avibactam — First / loading dose: 2.67 g IV stat dose over 3 hours · Then — maintenance dose: 2 g IV q6h over 3 hours\nor Ceftazidime-avibactam 2.5 g IV q8h over 3 hours\nor Imipenem-cilastatin-relebactam 1.25 g IV q6h over 30 minutes\nor Meropenem-vaborbactam 4 g IV q8h over 3 hours\nModest panel preference for ceftazidime-avibactam and imipenem-cilastatin-relebactam over meropenem-vaborbactam."],
+  "Invasive infection, not susceptible to any carbapenem, agent selection guided by susceptibility testing:\nAztreonam-avibactam — First / loading dose: 2.67 g IV stat dose over 3 hours · Then — maintenance dose: 2 g IV q6h over 3 hours\nor Ceftazidime-avibactam 2.5 g IV q8h over 3 hours\nor Imipenem-cilastatin-relebactam 1.25 g IV q6h over 30 minutes\nor Meropenem-vaborbactam 4 g IV q8h over 3 hours\nModest panel preference for ceftazidime-avibactam and imipenem-cilastatin-relebactam over meropenem-vaborbactam.",
+  "uUTI / cUTI: same as KPC / OXA-48 / MBL."],
  alternative:[
   "Invasive infection, not susceptible to any carbapenem:\nCefiderocol 2 g IV q8h over 3 hours (CrCl \u2265120: 2 g IV q6h)",
   "Invasive infection, not susceptible to any carbapenem, not bloodstream or urinary tract:\nEravacycline 1 mg/kg IV q12h\nor Tigecycline — First / loading dose: 200 mg IV stat dose · Then — maintenance dose: 100 mg IV q12h\nEravacycline and tigecycline have low serum and urinary concentrations, limiting their utility in bacteraemia and urinary tract infections."]},
@@ -3648,7 +3652,10 @@ var MDRO=[
   "Sulbactam-Durlobactam 2 g IV q6h over 3 hours (CrCl ≥130: q4h) PLUS Meropenem or Imipenem-Cilastatin"],
  alternative:[
   "Cefiderocol PLUS at least one of:\nHigh-dose Ampicillin-Sulbactam\nMinocycline\nPolymyxin B",
-  "Minocycline PLUS Polymyxin B"],
+  "Minocycline PLUS Polymyxin B",
+  "Minocycline PLUS Ampicillin-Sulbactam",
+  "Polymyxin B PLUS Ampicillin-Sulbactam"],
+ alternativeNote:"Nebulized not suggested.",
  bridging:[
   "If Sulbactam-Durlobactam is not immediately available: High-dose Ampicillin-Sulbactam PLUS at least one of Cefiderocol, Minocycline or Polymyxin B, as temporary bridging only until Sulbactam-Durlobactam PLUS a carbapenem can be started",
   "Ampicillin-Sulbactam dose: total daily dose of 9 grams of the sulbactam component\nIntermittent: 9 g IV q8h over 4 hours\nContinuous: 27 g IV over 24 hours"]},
@@ -3693,7 +3700,7 @@ var PSEUDOMONAS=[
   {head:"MBL-producing P. aeruginosa",cls:"crab-a",
    body:"Metallo-beta-lactamase (MBL): New Delhi metallo-beta-lactamase (NDM), Verona integron-encoded metallo-beta-lactamase (VIM), imipenemase (IMP).\nPreferred:\nCefiderocol — sole preferred agent\nAztreonam-Avibactam is not suggested.\nCeftazidime-Avibactam PLUS Aztreonam only if resistance precludes Cefiderocol."},
   {head:"Avoid",cls:"mdro-avoid",
-   body:"Treatment-emergent resistance to newer beta-lactams occurs in approximately 20% of isolates — repeat susceptibility testing if infection persists or relapses, or the patient re-presents.\nRoutine combination therapy is not suggested when susceptibility to an active newer beta-lactam has been confirmed."}]}
+   body:"Treatment-emergent resistance to newer beta-lactams occurs in approximately 20% of isolates — repeat susceptibility testing if infection persists or relapses, or the patient re-presents.\nCombination not suggested if active beta-lactam confirmed.\nNebulized not routine."}]}
 ];
 var currentMdroParent=null;
 function openMdro(){
@@ -3773,7 +3780,11 @@ function openMdroDetail(id){
       }
       html+="</li>";
     }
-    html+="</ol></div></section>";
+    html+="</ol>";
+    if(m.alternativeNote){
+      html+='<div class="crab-alt-note">'+escHtml(m.alternativeNote)+"</div>";
+    }
+    html+="</div></section>";
     var doseLines=m.bridging[1].split("\n");
     html+='<section class="crab-section crab-c"><h3>C — Bridging</h3>'
       +'<div class="crab-body"><p>'+escHtml(m.bridging[0])+'</p>'
