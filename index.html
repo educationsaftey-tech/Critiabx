@@ -2110,7 +2110,7 @@ function linesHTML(text,thenLabel,noTransform){
          Vancomycin's routes are isolated pages, so they are not A and B. */
       var routeTitle=routeM[1]==="MAINT"?"Maintenance dose"
         :(routeM[1]==="RA"||routeM[1]==="RB")?(routeM[2]||"")
-        :routeM[1]+" — "+(routeM[2]||"");
+        :(routeM[2]||""); /* A/B letters removed at Ashraf request: heading is the method name only */
       var routeCls=routeM[1]==="RA"?"a":routeM[1]==="RB"?"b":routeM[1].toLowerCase();
       h+='<span class="route-head route-'+routeCls+'">'
         +escHtml(routeTitle)+"</span>";
