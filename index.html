@@ -785,6 +785,32 @@
   .crab-dose{margin-top:1.55em}
   .crab-alt-note{margin-top:11px;padding-top:11px;
     border-top:1px solid rgba(127,127,127,.4)}
+  /* CRAB Alternative: each numbered option is its own clearly
+     different colour panel, drug names written directly, with no
+     tags and no intermingling between options. */
+  #mdroDetailView .crab-body ol.crab-alt-list{padding-left:28px}
+  #mdroDetailView .crab-body ol.crab-alt-list li{
+    border:1.5px solid;border-radius:10px;padding:10px 12px}
+  #mdroDetailView .crab-body ol.crab-alt-list li+li{
+    margin-top:10px;padding-top:10px;border-top:1.5px solid}
+  #mdroDetailView .crab-body ol.crab-alt-list li.crab-alt-1{
+    background:#fbeecb;border-color:#c99a2e;color:#5f4008}
+  #mdroDetailView .crab-body ol.crab-alt-list li.crab-alt-2{
+    background:#d9f0e2;border-color:#2e9e6b;color:#0d4a32}
+  #mdroDetailView .crab-body ol.crab-alt-list li.crab-alt-3{
+    background:#e9e2fb;border-color:#7a5fd0;color:#3d2a7a}
+  #mdroDetailView .crab-body ol.crab-alt-list li.crab-alt-4{
+    background:#fbe0e6;border-color:#c94f6d;color:#6e1f33}
+  @media (prefers-color-scheme:dark){
+    #mdroDetailView .crab-body ol.crab-alt-list li.crab-alt-1{
+      background:#3d2f0e;border-color:#c99a2e;color:#f5dd9a}
+    #mdroDetailView .crab-body ol.crab-alt-list li.crab-alt-2{
+      background:#12382a;border-color:#2e9e6b;color:#a9e8c6}
+    #mdroDetailView .crab-body ol.crab-alt-list li.crab-alt-3{
+      background:#2b2150;border-color:#8f76e0;color:#d3c6ff}
+    #mdroDetailView .crab-body ol.crab-alt-list li.crab-alt-4{
+      background:#421c28;border-color:#d96a86;color:#ffb9c9}
+  }
   @media (prefers-color-scheme:dark){
     .crab-a .crab-body{background:#14362c;color:#c9f0df}
     .crab-b .crab-body{background:#1d2f4d;color:#d6e5fb}
@@ -3691,7 +3717,7 @@ var MDRO=[
 {id:"crab",title:"CRAB",full:"Carbapenem-Resistant Acinetobacter baumannii",abbr:"CRAB",
  preferred:[
   "Invasive infection: Sulbactam-durlobactam 2 g IV q6h over 3 hours (CrCl ≥130: q4h) PLUS Meropenem or Imipenem-cilastatin"],
- alternativeIntro:"Use if Sulbactam-durlobactam resistance is present or as bridging until Sulbactam-durlobactam PLUS a carbapenem can be started. Sulbactam-durlobactam resistance or an MBL gene: prefer non-sulbactam combinations.",
+ alternativeIntro:"Use if Sulbactam-durlobactam resistance is present or as bridging until Sulbactam-durlobactam PLUS a carbapenem can be started.\nSulbactam-durlobactam resistance or an MBL gene — prefer:\nCefiderocol PLUS Minocycline\nCefiderocol PLUS Polymyxin B\nMinocycline PLUS Polymyxin B",
  alternative:[
   "Cefiderocol PLUS at least one of:\nHigh-dose Ampicillin-sulbactam\nMinocycline\nPolymyxin B",
   "Minocycline PLUS Polymyxin B",
@@ -3699,7 +3725,7 @@ var MDRO=[
   "Polymyxin B PLUS Ampicillin-sulbactam"],
  alternativeNote:"Nebulised antibiotics for pneumonia: not suggested routinely; selective adjunct only if Sulbactam-durlobactam resistance is present or response to systemic therapy is inadequate.",
  bridging:[
-  "Sulbactam-containing bridging: if Sulbactam-durlobactam is not immediately available, High-dose Ampicillin-sulbactam PLUS at least one of Cefiderocol, Minocycline or Polymyxin B, as temporary bridging only until Sulbactam-durlobactam PLUS a carbapenem can be started",
+  "If Sulbactam-durlobactam is not immediately available, High-dose Ampicillin-sulbactam PLUS at least one of Cefiderocol, Minocycline or Polymyxin B, as temporary bridging only until Sulbactam-durlobactam PLUS a carbapenem can be started",
   "Ampicillin-sulbactam dose (combined product):\nIntermittent: 9 g IV q8h over 4 hours (6 g ampicillin + 3 g sulbactam per dose; total sulbactam 9 g/day)\nContinuous: 27 g IV over 24 hours (18 g ampicillin + 9 g sulbactam/day)"]},
 {id:"steno",title:"Stenotrophomonas",full:"Stenotrophomonas maltophilia",abbr:"SM",
  preferred:[
@@ -3819,12 +3845,17 @@ function openMdroDetail(id){
     html+='<section class="crab-section crab-b"><h3>B — Alternative</h3>'
       +'<div class="crab-body">';
     if(m.alternativeIntro){
-      html+='<p style="margin-bottom:11px">'+escHtml(m.alternativeIntro)+'</p>';
+      var introLines=m.alternativeIntro.split("\n");
+      html+='<p style="margin-bottom:11px">';
+      for(var il=0;il<introLines.length;il++){
+        html+='<span class="crab-line">'+escHtml(introLines[il])+"</span>";
+      }
+      html+="</p>";
     }
-    html+='<ol>';
+    html+='<ol class="crab-alt-list">';
     for(var b=0;b<m.alternative.length;b++){
       var altLines=m.alternative[b].split("\n");
-      html+="<li>";
+      html+='<li class="crab-alt-'+(b+1)+'">';
       for(var bl=0;bl<altLines.length;bl++){
         html+='<span class="'+(bl===0?"crab-line":"crab-subline")+'">'
           +escHtml(altLines[bl])+"</span>";
