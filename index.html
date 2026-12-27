@@ -783,6 +783,19 @@
   .crab-subline{display:block;margin-left:18px}
   .crab-subline:first-of-type{margin-top:5px}
   .crab-dose{margin-top:1.55em}
+  .crab-dose-head{font-weight:700}
+  /* CRAB Bridging dose: Intermittent and Continuous stay inside the
+     same C box, each on its own clearly different colour panel so
+     the two regimens never intermingle. */
+  .crab-dose-panel{border:1.5px solid;border-radius:10px;
+    padding:9px 11px;margin-top:8px}
+  .crab-dose-panel b{font-weight:800}
+  .crab-dose-intermittent{background:#d7ecec;border-color:#1f6a6a;color:#124a4a}
+  .crab-dose-continuous{background:#e9e2fb;border-color:#7a5fd0;color:#3d2a7a}
+  @media (prefers-color-scheme:dark){
+    .crab-dose-intermittent{background:#123636;border-color:#4fb3b3;color:#bfe8e8}
+    .crab-dose-continuous{background:#2b2150;border-color:#8f76e0;color:#d3c6ff}
+  }
   .crab-alt-note{margin-top:11px;padding-top:11px;
     border-top:1px solid rgba(127,127,127,.4)}
   /* CRAB Alternative: each numbered option is its own clearly
@@ -3870,10 +3883,17 @@ function openMdroDetail(id){
     var doseLines=m.bridging[1].split("\n");
     html+='<section class="crab-section crab-c"><h3>C — Bridging</h3>'
       +'<div class="crab-body"><p>'+escHtml(m.bridging[0])+'</p>'
-      +'<div class="crab-dose">';
-    for(var cl=0;cl<doseLines.length;cl++){
-      html+='<span class="crab-line">'+escHtml(doseLines[cl])+"</span>";
-    }
+      +'<div class="crab-dose">'
+      +'<span class="crab-line crab-dose-head">'+escHtml(doseLines[0])+"</span>";
+    /* Intermittent and Continuous: same box, separate colour panels,
+       label bold, dose text exactly as written in the data above. */
+    var dosePanel=function(line,cls){
+      var cut=line.indexOf(":")+1;
+      return '<div class="crab-dose-panel '+cls+'"><b>'
+        +escHtml(line.slice(0,cut))+"</b>"+escHtml(line.slice(cut))+"</div>";
+    };
+    html+=dosePanel(doseLines[1],"crab-dose-intermittent");
+    html+=dosePanel(doseLines[2],"crab-dose-continuous");
     html+="</div></div></section>";
   }else{
     /* Same boxes as CRAB on every MDRO page: A Preferred green,
