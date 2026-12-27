@@ -722,6 +722,35 @@
   #mdroDetailView .panel ul{margin:0 0 4px;padding-left:20px;line-height:1.6}
   #mdroDetailView .panel li{margin-bottom:7px}
   .mdro-note{font-size:.9rem;color:var(--muted);margin:0 0 14px}
+  /* CRAB only: A Preferred, B Alternative and C Bridging are three
+     clearly separate colour sections, in that order. */
+  .crab-section{border:2px solid;border-radius:14px;overflow:hidden;
+    margin:0 0 14px;background:var(--surface)}
+  .crab-section:last-child{margin-bottom:0}
+  .crab-section h3{margin:0 !important;padding:10px 14px;color:#fff !important;
+    font-size:1.18rem;line-height:1.3}
+  .crab-body{padding:13px 15px 14px;font-size:1.04rem;line-height:1.55}
+  .crab-body p{margin:0}
+  .crab-a{border-color:#14735c}.crab-a h3{background:#14735c}
+  .crab-a .crab-body{background:#e0f1ea;color:#0d3f32}
+  .crab-b{border-color:#2456a6}.crab-b h3{background:#2456a6}
+  .crab-b .crab-body{background:#e3ebf8;color:#173f7a}
+  .crab-c{border-color:#9c3f55}.crab-c h3{background:#9c3f55}
+  .crab-c .crab-body{background:#f8e6ea;color:#5f2233}
+  #mdroDetailView .crab-body ol{margin:0;padding-left:24px;line-height:1.55}
+  #mdroDetailView .crab-body li{margin:0;padding-left:2px}
+  #mdroDetailView .crab-body li+li{margin-top:11px;padding-top:11px;
+    border-top:1px solid rgba(23,63,122,.28)}
+  .crab-line{display:block}
+  .crab-subline{display:block;margin-left:18px}
+  .crab-subline:first-of-type{margin-top:5px}
+  .crab-dose{margin-top:1.55em}
+  @media (prefers-color-scheme:dark){
+    .crab-a .crab-body{background:#14362c;color:#c9f0df}
+    .crab-b .crab-body{background:#1d2f4d;color:#d6e5fb}
+    .crab-c .crab-body{background:#3a1f28;color:#f6cfd8}
+    #mdroDetailView .crab-body li+li{border-top-color:rgba(214,229,251,.3)}
+  }
   /* ---------- Disease-Specific Empiric Therapy ----------
      Wide home box directly under MDRO, exactly the same size, different
      colour. Nine system boxes, each its own colour; each system opens its
@@ -3557,10 +3586,13 @@ var MDRO=[
   "Routine combination therapy is not recommended for DTR P. aeruginosa."]},
 {id:"crab",title:"CRAB",full:"Carbapenem-Resistant Acinetobacter baumannii",abbr:"CRAB",
  preferred:[
-  "Invasive infection: Sulbactam-durlobactam plus Meropenem or Imipenem-cilastatin."],
+  "Sulbactam-Durlobactam plus Meropenem or Imipenem-Cilastatin"],
  alternative:[
-  "If sulbactam-durlobactam resistance (minimum inhibitory concentration [MIC] ≥16/4 mcg/mL) or a metallo-beta-lactamase (MBL) gene: use a non-sulbactam combination.\nCefiderocol plus Minocycline or Polymyxin B or Tigecycline.\nor Minocycline plus Polymyxin B.\nor Polymyxin B plus Tigecycline.\nTetracycline choice: Minocycline preferred. Minocycline and Tigecycline use the IDSA AMR dose, not the usual labelled dose.",
-  "Bridging only, if sulbactam-durlobactam is not immediately available: High-dose ampicillin-sulbactam plus Cefiderocol or Minocycline or Polymyxin B.\nAmpicillin-sulbactam dose: 9 g sulbactam/day.\n[[A:Intermittent doses — CRAB]]\n9 g ampicillin-sulbactam IV q8h over 4 hours.\n[[B:Continuous infusion — CRAB]]\n27 g ampicillin-sulbactam IV as a continuous infusion over 24 hours."]},
+  "Cefiderocol plus one of:\nHigh-dose Ampicillin-Sulbactam\nMinocycline\nPolymyxin B",
+  "Minocycline plus Polymyxin B"],
+ bridging:[
+  "If Sulbactam-Durlobactam is not immediately available: High-dose Ampicillin-Sulbactam plus Cefiderocol or Minocycline or Polymyxin B",
+  "Ampicillin-Sulbactam dose: total daily dose of 9 grams of the sulbactam component\nIntermittent: 9 g IV q8h over 4 hours\nContinuous: 27 g IV over 24 hours"]},
 {id:"steno",title:"Stenotrophomonas",full:"Stenotrophomonas maltophilia",abbr:"SM",
  preferred:[
   "Invasive infection: Cefiderocol 2 g IV q8h over 3 hours (CrCl ≥120: 2 g IV q6h), as monotherapy."],
@@ -3597,11 +3629,36 @@ function openMdroDetail(id){
   if(m.id==="kpc"||m.id==="oxa48"||m.id==="mbl"){
     html+='<p class="mdro-note">'+linesHTML("Scope: the CRE boxes cover carbapenemase-producing CRE only (KPC, OXA-48 and MBL/NDM). Non-carbapenemase CRE has no separate box here — manage by susceptibility testing and Infectious Diseases advice, not by extrapolating a carbapenemase regimen.","maintenance dose")+'</p>';
   }
-  html+="<h3>Preferred:</h3><ul>";
-  for(var j=0;j<m.preferred.length;j++){html+="<li>"+linesHTML(m.preferred[j],"maintenance dose")+"</li>";}
-  html+="</ul><h3>Alternative:</h3><ul>";
-  for(var k=0;k<m.alternative.length;k++){html+="<li>"+linesHTML(m.alternative[k],"maintenance dose")+"</li>";}
-  html+="</ul>";
+  if(m.id==="crab"){
+    html+='<section class="crab-section crab-a"><h3>A — Preferred</h3>'
+      +'<div class="crab-body"><p>'+escHtml(m.preferred[0])+'</p></div></section>';
+    html+='<section class="crab-section crab-b"><h3>B — Alternative</h3>'
+      +'<div class="crab-body"><ol>';
+    for(var b=0;b<m.alternative.length;b++){
+      var altLines=m.alternative[b].split("\n");
+      html+="<li>";
+      for(var bl=0;bl<altLines.length;bl++){
+        html+='<span class="'+(bl===0?"crab-line":"crab-subline")+'">'
+          +escHtml(altLines[bl])+"</span>";
+      }
+      html+="</li>";
+    }
+    html+="</ol></div></section>";
+    var doseLines=m.bridging[1].split("\n");
+    html+='<section class="crab-section crab-c"><h3>C — Bridging</h3>'
+      +'<div class="crab-body"><p>'+escHtml(m.bridging[0])+'</p>'
+      +'<div class="crab-dose">';
+    for(var cl=0;cl<doseLines.length;cl++){
+      html+='<span class="crab-line">'+escHtml(doseLines[cl])+"</span>";
+    }
+    html+="</div></div></section>";
+  }else{
+    html+="<h3>Preferred:</h3><ul>";
+    for(var j=0;j<m.preferred.length;j++){html+="<li>"+linesHTML(m.preferred[j],"maintenance dose")+"</li>";}
+    html+="</ul><h3>Alternative:</h3><ul>";
+    for(var k=0;k<m.alternative.length;k++){html+="<li>"+linesHTML(m.alternative[k],"maintenance dose")+"</li>";}
+    html+="</ul>";
+  }
   if(m.avoid&&m.avoid.length){
     html+="<h3>Avoid:</h3><ul>";
     for(var a=0;a<m.avoid.length;a++){html+="<li>"+linesHTML(m.avoid[a],"maintenance dose")+"</li>";}
