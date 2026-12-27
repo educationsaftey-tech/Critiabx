@@ -744,7 +744,7 @@
   #mdroDetailView .panel ul{margin:0 0 4px;padding-left:20px;line-height:1.6}
   #mdroDetailView .panel li{margin-bottom:7px}
   .mdro-note{font-size:.9rem;color:var(--muted);margin:0 0 14px}
-  /* Small reserve note under the MDRO boxes (ESBL / AmpC): deliberately
+  /* Small note under the MDRO boxes (ESBL / AmpC / CRE — KPC): deliberately
      smaller and quieter than the regimen boxes, so it does not compete
      with Preferred / Alternative / Avoid. */
   .mdro-reserve-note{font-size:.82rem;line-height:1.45;color:var(--muted);
@@ -2110,7 +2110,8 @@ function splitDoseLines(text){
           parts.push(cur);cur="or ";i+=3;continue;
         }
         if(ch==="."&&piece[i+1]===" "&&/[A-Z0-9(≥<\[{]/.test(piece[i+2]||"")
-            &&!/e\.g$/.test(cur)&&!/i\.e$/.test(cur)){
+            &&!/e\.g$/.test(cur)&&!/i\.e$/.test(cur)
+            &&!/^\s*\d{1,2}$/.test(cur)){
           cur+=ch;parts.push(cur);cur="";i+=1;continue;
         }
       }
@@ -3595,14 +3596,18 @@ var MDRO=[
   "Gepotidacin is not suggested for uUTI caused by AmpC-producing Enterobacterales in the absence of confirmed susceptibility testing — susceptibility data are sparse and elevated MICs have been reported among common AmpC-producing Enterobacterales isolates."]},
 {id:"kpc",title:"CRE — KPC",full:"Carbapenem-Resistant Enterobacterales — Klebsiella pneumoniae Carbapenemase",abbr:"CRE — KPC",
  preferred:[
-  "Invasive infection: Meropenem-vaborbactam 4 g IV q8h over 3 hours — or Ceftazidime-avibactam 2.5 g IV q8h over 3 hours — or Imipenem-cilastatin-relebactam 1.25 g IV q6h over 30 minutes. On-treatment resistance: ceftazidime-avibactam ~10%, vs <3% for meropenem-vaborbactam and imipenem-relebactam.",
+  "Invasive infection — IDSA panel ranking:\n1. Meropenem-vaborbactam 4 g IV q8h over 3 hours\n2. Ceftazidime-avibactam 2.5 g IV q8h over 3 hours\n3. Imipenem-cilastatin-relebactam 1.25 g IV q6h over 30 minutes",
   "cUTI, if susceptible: Ciprofloxacin 400 mg IV q8h or Ciprofloxacin 750 mg PO q12h, Levofloxacin 750 mg IV/PO q24h, or TMP-SMX 8–15 mg/kg/day (TMP component) divided q8–12h. IV agents are also preferred for cUTI, particularly when the patient is clinically unstable: Meropenem-vaborbactam 4 g IV q8h over 3 hours, Ceftazidime-avibactam 2.5 g IV q8h over 3 hours, Imipenem-cilastatin-relebactam 1.25 g IV q6h over 30 minutes, Aztreonam-avibactam — First / loading dose: 2.67 g IV stat dose over 3 hours · Then — maintenance dose: 2 g IV q6h over 3 hours — or Cefiderocol 2 g IV q8h over 3 hours (CrCl ≥120: 2 g IV q6h).",
   "uUTI, if susceptible: aminoglycoside single dose (Amikacin 15 mg/kg IV x 1, Gentamicin 5 mg/kg IV x 1, Tobramycin 5 mg/kg IV x 1, or Plazomicin 15 mg/kg IV x 1) — or Ciprofloxacin 400 mg IV q12h or Ciprofloxacin 500 mg PO q12h — or Levofloxacin 750 mg IV/PO q24h — or Nitrofurantoin 100 mg PO q12h — or TMP-SMX 160 mg (TMP component) IV/PO q12h."],
  alternative:[
   "Invasive infection: Aztreonam-avibactam — First / loading dose: 2.67 g IV stat dose over 3 hours · Then — maintenance dose: 2 g IV q6h over 3 hours — or Cefiderocol 2 g IV q8h over 3 hours (CrCl ≥120: 2 g IV q6h).",
   "Not bloodstream or urinary tract: Eravacycline 1 mg/kg IV q12h — or Tigecycline — First / loading dose: 200 mg IV stat dose · Then — maintenance dose: 100 mg IV q12h.",
   "cUTI: Fosfomycin 6 g IV q8h over 1 hour (preferentially E. coli; confirm susceptibility) — or once-daily aminoglycoside (Amikacin 15 mg/kg IV once, Gentamicin 7 mg/kg IV once, Tobramycin 7 mg/kg IV once, or Plazomicin 15 mg/kg IV once; subsequent doses by pharmacokinetic evaluation).",
-  "uUTI alternative: Colistin: First / loading dose: 300 mg colistin base activity (CBA) IV stat dose over 0.5–1 hour · Then — maintenance dose: 360 mg CBA/day divided q12h at CrCl ≥90 (numeric dose per the international polymyxin consensus, which IDSA refers to for dosing; see Colistin page for renal bands); alternative only because of toxicity: nephrotoxicity risk is approximately 30% even with short courses; no Clinical and Laboratory Standards Institute (CLSI) susceptible breakpoint (MIC ≤2 mcg/mL is intermediate), activity anticipated only from high urinary concentrations — preserve newer agents for when other options are precluded — or oral Fosfomycin 3 g PO as a single dose (E. coli only) — or Gepotidacin 1.5 g PO q12h. Pivmecillinam is not suggested for KPC producers (KPC enzymes hydrolyse mecillinam) — consider it only if KPC production is excluded / likelihood is low. For uUTI, preserve new IV agents (aztreonam-avibactam, cefiderocol, ceftazidime-avibactam, IV fosfomycin, imipenem-relebactam, meropenem-vaborbactam) for when other options are precluded."]},
+  "uUTI alternative: Colistin: First / loading dose: 300 mg colistin base activity (CBA) IV stat dose over 0.5–1 hour · Then — maintenance dose: 360 mg CBA/day divided q12h at CrCl ≥90 (numeric dose per the international polymyxin consensus, which IDSA refers to for dosing; see Colistin page for renal bands); alternative only because of toxicity: nephrotoxicity risk is approximately 30% even with short courses; no Clinical and Laboratory Standards Institute (CLSI) susceptible breakpoint (MIC ≤2 mcg/mL is intermediate), activity anticipated only from high urinary concentrations — preserve newer agents for when other options are precluded — or oral Fosfomycin 3 g PO as a single dose (E. coli only) — or Gepotidacin 1.5 g PO q12h. Pivmecillinam is not suggested for KPC producers (KPC enzymes hydrolyse mecillinam) — consider it only if KPC production is excluded / likelihood is low. For uUTI, preserve new IV agents (aztreonam-avibactam, cefiderocol, ceftazidime-avibactam, IV fosfomycin, imipenem-relebactam, meropenem-vaborbactam) for when other options are precluded."],
+ note:[
+  "The panel slightly favors Meropenem-vaborbactam, followed by Ceftazidime-avibactam, then Imipenem-relebactam.\nResistance emergence during therapy: Ceftazidime-avibactam approximately 10%; Meropenem-vaborbactam and Imipenem-relebactam <3%.\nThe Meropenem-vaborbactam versus Ceftazidime-avibactam outcome differences were generally not statistically significant.",
+  "Combination therapy is not routinely suggested for CRE infections once an active beta-lactam agent has been identified.\nDo not routinely combine the beta-lactam with an aminoglycoside, fluoroquinolone, IV fosfomycin, tetracycline, or polymyxin.\nContinued combination therapy has not been shown to improve outcomes or prevent resistance emergence and increases antibiotic-associated adverse events.\nException: IV fosfomycin may be considered only in select carbapenem-resistant E. coli infections when no active beta-lactam is available, and only in combination with another active agent (e.g. Tigecycline or Polymyxin B); supporting clinical data are limited.",
+  "Tetracycline derivatives are not suggested for CRE urinary tract or bloodstream infections.\nUse Minocycline or Omadacycline with caution for CRE infections.\nMinocycline: clinical data are limited, and susceptibility proportions appear lower than for Tigecycline or Eravacycline.\nOmadacycline: clinical outcome data for CRE infections are lacking, despite greater in vitro activity than Minocycline."]},
 {id:"oxa48",title:"CRE — OXA-48",full:"Carbapenem-Resistant Enterobacterales — Oxacillinase-48",abbr:"CRE — OXA-48",
  preferred:[
   "Invasive infection: Ceftazidime-avibactam 2.5 g IV q8h over 3 hours.",
