@@ -665,6 +665,19 @@
   @media (min-width:760px){.mdro-box{min-height:6.75rem}}
   .mdro-abbr{font-size:clamp(.85rem,3.7vw,1.12rem);font-weight:700;line-height:1.18;overflow-wrap:break-word}
   .mdro-full{font-size:.66rem;font-weight:600;line-height:1.25;letter-spacing:.01em;opacity:.9;overflow-wrap:break-word}
+  /* Pseudomonas outer box: Difficult-to-Treat and MDR side by side in
+     the one box; tapping it opens the MDR | DTR choice page. */
+  .mdro-pair{display:flex;align-items:stretch;justify-content:center;gap:5px;width:100%}
+  .mdro-pair span{display:flex;align-items:center;justify-content:center;flex:1 1 0;min-width:0;
+    font-size:clamp(.68rem,2.8vw,.95rem);font-weight:800;line-height:1.16;overflow-wrap:break-word}
+  .mdro-pair span+span{border-left:1px solid rgba(255,255,255,.55);padding-left:5px}
+  #mdroPseudoView{display:none}
+  .pseudo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .pseudo-box{flex-direction:column;gap:5px;min-height:9rem;padding:16px 10px;height:100%;min-width:0}
+  .pseudo-box .mdro-abbr{font-size:clamp(1rem,4.4vw,1.35rem)}
+  .pseudo-box .mdro-full{font-size:.78rem}
+  .pseudo-subhead{display:block;font-weight:800;margin-top:10px}
+  .pseudo-subhead:first-child{margin-top:0}
   @media (max-width:759px){
     body.mdro-active{padding-bottom:0}
     body.mdro-active main{height:calc(100vh - 96px);height:calc(100dvh - 96px);
@@ -706,6 +719,8 @@
   .theme-mdro-oxa48{--t-solid:#6a4a9e;--t-soft:#ece5f7;--t-deep:#503878}
   .theme-mdro-mbl{--t-solid:#9c3f55;--t-soft:#f8e6ea;--t-deep:#772f40}
   .theme-mdro-noncarb{--t-solid:#9a4a12;--t-soft:#f7e8d8;--t-deep:#74360c}
+  .theme-mdro-pseudo{--t-solid:#565b8c;--t-soft:#e8e9f4;--t-deep:#404468}
+  .theme-mdro-mdr{--t-solid:#1f6a7a;--t-soft:#e0eff2;--t-deep:#174f5a}
   .theme-mdro-dtr{--t-solid:#565b8c;--t-soft:#e8e9f4;--t-deep:#404468}
   .theme-mdro-crab{--t-solid:#8a5f10;--t-soft:#f7ecd4;--t-deep:#68470c}
   .theme-mdro-steno{--t-solid:#74365e;--t-soft:#f3e6ef;--t-deep:#562747}
@@ -717,6 +732,8 @@
     .theme-mdro-oxa48{--t-soft:#2c2145;--t-deep:#c8b3ec}
     .theme-mdro-mbl{--t-soft:#3a1f28;--t-deep:#eda3b1}
     .theme-mdro-noncarb{--t-soft:#38220f;--t-deep:#f0c297}
+    .theme-mdro-pseudo{--t-soft:#262945;--t-deep:#bcbfe6}
+    .theme-mdro-mdr{--t-soft:#17343a;--t-deep:#a5dbe4}
     .theme-mdro-dtr{--t-soft:#262945;--t-deep:#bcbfe6}
     .theme-mdro-crab{--t-soft:#362a12;--t-deep:#e8c88a}
     .theme-mdro-steno{--t-soft:#37202f;--t-deep:#e3b3d1}
@@ -993,6 +1010,14 @@
       <p class="score-sub">Multidrug-resistant organisms (MDRO) — IDSA Gram-negative guidance</p>
     </div>
     <div class="mdro-grid" id="mdroGrid"></div>
+  </div>
+
+  <!-- ============ PSEUDOMONAS: MDR | DTR CHOICE ============ -->
+  <div id="mdroPseudoView">
+    <div class="mdro-head theme-mdro-pseudo">
+      <h2>Pseudomonas aeruginosa</h2>
+    </div>
+    <div class="pseudo-grid" id="pseudoGrid"></div>
   </div>
 
   <!-- ============ MDRO DETAIL VIEW ============ -->
@@ -2988,7 +3013,7 @@ function vancoMethodLabel(){return currentVancoMethod==="auc"?"AUC Based":"CrCl 
 var currentView="homeView";
 function showOnly(viewId){
   currentView=viewId;
-  var ids=["homeView","categoryView","mdroView","mdroDetailView","dsView","dsSystemView","dsDiseaseView","scoresView","scoreDetailView","referencesView","detailView","vancoMethodView","renalMenuView","sectionView"];
+  var ids=["homeView","categoryView","mdroView","mdroPseudoView","mdroDetailView","dsView","dsSystemView","dsDiseaseView","scoresView","scoreDetailView","referencesView","detailView","vancoMethodView","renalMenuView","sectionView"];
   for(var i=0;i<ids.length;i++){
     $(ids[i]).style.display=(ids[i]===viewId)?((viewId==="homeView"||viewId==="mdroView")?"flex":"block"):"none";
   }
@@ -3514,9 +3539,11 @@ $("cpCheckBtn").addEventListener("click",function(){
 
 
 /* ================= MDRO — PREFERRED REGIMEN =================
-   Nine boxes, each its own colour, each opening its own page.
+   Nine boxes, each its own colour, each opening its own page; the
+   Pseudomonas box opens MDR Pseudomonas beside DTR Pseudomonas.
    Content only from IDSA 2026 AMR Guidance: Preferred, then Alternative,
-   with doses from IDSA Table 1 (normal renal and hepatic function). */
+   with doses from IDSA Table 1 (normal renal and hepatic function),
+   except Pseudomonas, which lists drug names only (see below). */
 var MDRO=[
 {id:"esbl",title:"ESBL",full:"Extended-Spectrum Beta-Lactamase",abbr:"ESBL",
  preferred:[
@@ -3590,20 +3617,7 @@ var MDRO=[
  alternative:[
   "Invasive infection, not susceptible to any carbapenem:\nCefiderocol 2 g IV q8h over 3 hours (CrCl \u2265120: 2 g IV q6h)",
   "Invasive infection, not susceptible to any carbapenem, not bloodstream or urinary tract:\nEravacycline 1 mg/kg IV q12h\nor Tigecycline — First / loading dose: 200 mg IV stat dose · Then — maintenance dose: 100 mg IV q12h\nEravacycline and tigecycline have low serum and urinary concentrations, limiting their utility in bacteraemia and urinary tract infections."]},
-{id:"dtr",title:"DTR Pseudomonas",full:"Difficult-to-Treat Resistance Pseudomonas aeruginosa",abbr:"DTR Pseudomonas",
- preferred:[
-  "Outside urinary tract: Ceftolozane-tazobactam 3 g IV q8h over 3 hours (preferred for pneumonia) — or Ceftazidime-avibactam 2.5 g IV q8h over 3 hours — or Imipenem-cilastatin-relebactam 1.25 g IV q6h over 30 minutes.",
-  "cUTI:\n[[IDSA]] Ceftolozane-tazobactam 3 g IV q8h over 3 hours (IDSA 2026 Table 1: uUTI 1.5 g IV q8h over 1 hour; all other infections, including cUTI, 3 g IV q8h over 3 hours) — or Ceftazidime-avibactam 2.5 g IV q8h over 3 hours — or Imipenem-cilastatin-relebactam 1.25 g IV q6h over 30 minutes — or Cefiderocol 2 g IV q8h over 3 hours (CrCl ≥120: 2 g IV q6h). Reserve cefiderocol for other antimicrobial-resistant infections where possible.\n[[FDA]] FDA label: cUTI and complicated intra-abdominal infection (cIAI) 1.5 g IV q8h over 1 hour; 3 g IV q8h over 1 hour is the hospital-acquired / ventilator-associated pneumonia dose only.",
-  "KPC-producing P. aeruginosa — all three of the following are preferred, choice by susceptibility testing:\nCefiderocol 2 g IV q8h over 3 hours (CrCl ≥120: 2 g IV q6h).\nCeftazidime-avibactam 2.5 g IV q8h over 3 hours.\nImipenem-cilastatin-relebactam 1.25 g IV q6h over 30 minutes.\nCeftolozane-tazobactam is not suggested (tazobactam does not inhibit KPC).",
-  "Metallo-beta-lactamase (MBL)-producing P. aeruginosa (New Delhi metallo-beta-lactamase [NDM], Verona integron-encoded metallo-beta-lactamase [VIM], imipenemase [IMP]): Cefiderocol is the sole preferred agent — 2 g IV q8h over 3 hours (CrCl ≥120: 2 g IV q6h). Aztreonam-avibactam is not suggested. Ceftazidime-avibactam plus Aztreonam only if resistance precludes Cefiderocol.",
-  "uUTI (exceedingly uncommon), if susceptible: single-dose Amikacin 15 mg/kg IV x 1 or Tobramycin 5 mg/kg IV x 1 — or Cefiderocol 2 g IV q8h over 3 hours (CrCl ≥120: 2 g IV q6h) — or Ceftazidime-avibactam 2.5 g IV q8h over 3 hours — or Ceftolozane-tazobactam 1.5 g IV q8h over 1 hour — or Imipenem-cilastatin-relebactam 1.25 g IV q6h over 30 minutes — or Colistin (not Polymyxin B): First / loading dose: 300 mg CBA IV stat dose over 0.5–1 hour · Then — maintenance dose: 360 mg CBA/day divided q12h at CrCl ≥90 (numeric dose per the international polymyxin consensus, which IDSA refers to for dosing; see Colistin page for renal bands); toxicity caution: nephrotoxicity risk is approximately 30% even with short courses. Mechanism caveats apply in uUTI as elsewhere — KPC-producing: Ceftolozane-tazobactam is not suggested; Cefiderocol, Ceftazidime-avibactam and Imipenem-relebactam are preferred, choice by susceptibility. MBL-producing: Cefiderocol is the sole preferred agent; do not use Ceftolozane-tazobactam, Ceftazidime-avibactam or Imipenem-relebactam."],
- alternative:[
-  "Outside urinary tract: Cefiderocol 2 g IV q8h over 3 hours (CrCl ≥120: 2 g IV q6h).",
-  "cUTI: Amikacin 15 mg/kg IV once or Tobramycin 7 mg/kg IV once; subsequent doses and interval by pharmacokinetic evaluation."],
- avoid:[
-  "Outside the urinary tract, cefiderocol is an alternative/reserve agent, not first choice where ceftolozane-tazobactam, ceftazidime-avibactam or imipenem-relebactam are active.",
-  "Emergent resistance to newer beta-lactams occurs in about 20% on treatment — repeat susceptibility testing if infection persists or relapses.",
-  "Routine combination therapy is not recommended for DTR P. aeruginosa."]},
+{id:"pseudo",title:"Pseudomonas aeruginosa",full:"Pseudomonas aeruginosa",abbr:"Pseudomonas"},
 {id:"crab",title:"CRAB",full:"Carbapenem-Resistant Acinetobacter baumannii",abbr:"CRAB",
  preferred:[
   "Sulbactam-Durlobactam plus Meropenem or Imipenem-Cilastatin"],
@@ -3625,23 +3639,85 @@ var MDRO=[
   "Step-down to monotherapy may be considered only after sustained clinical improvement; do not start with an unproven single agent for invasive infection outside the preferred cefiderocol pathway.",
   "Cefiderocol preference is based on in vitro and animal data, with very little clinical data."]}
 ];
+/* Pseudomonas opens as its own choice page: MDR Pseudomonas beside
+   DTR Pseudomonas. Drug names only — a dose is written only where it
+   differs from the drug's usual dose or sources disagree (the
+   ceftolozane-tazobactam cUTI dose, IDSA against FDA). Content from
+   IDSA 2026 AMR Guidance, Section 4 (Q4.1 MDR; Q4.2 cUTI, Q4.3
+   outside urinary tract, Q4.4 KPC/MBL, Q4.5 emergent resistance and
+   Q4.6 combination therapy for DTR). */
+var PSEUDOMONAS=[
+{id:"mdr",title:"MDR Pseudomonas",full:"Multidrug-Resistant Pseudomonas aeruginosa",abbr:"MDR Pseudomonas",
+ sections:[
+  {head:"1 — Susceptible to a traditional non-carbapenem beta-lactam and to a carbapenem",cls:"crab-a",
+   body:"Traditional non-carbapenem beta-lactam preferred over a carbapenem:\nAztreonam\nor Cefepime\nor Ceftazidime\nor Piperacillin-Tazobactam"},
+  {head:"2 — Not susceptible to any carbapenem, but susceptible to a traditional beta-lactam",cls:"crab-a",
+   body:"High-dose, prolonged-infusion traditional non-carbapenem beta-lactam"},
+  {head:"3 — Critically ill or poor source control; carbapenem-resistant but susceptible to a traditional beta-lactam",cls:"crab-b",
+   body:"A newer beta-lactam that tests susceptible is also reasonable:\nCefiderocol\nor Ceftazidime-Avibactam\nor Ceftolozane-Tazobactam\nor Imipenem-Cilastatin-Relebactam"}]},
+{id:"dtr",title:"DTR Pseudomonas",full:"Difficult-to-Treat Resistance Pseudomonas aeruginosa",abbr:"DTR Pseudomonas",
+ sections:[
+  {head:"Outside urinary tract",cls:"crab-a",
+   body:"Preferred:\nCeftazidime-Avibactam\nor Ceftolozane-Tazobactam\nor Imipenem-Cilastatin-Relebactam\nPneumonia: Ceftolozane-Tazobactam preferred\nAlternative:\nCefiderocol"},
+  {head:"Complicated urinary tract infection (cUTI)",cls:"crab-a",
+   body:"Preferred:\nCefiderocol\nor Ceftazidime-Avibactam\nor Ceftolozane-Tazobactam\n[[IDSA]] Ceftolozane-Tazobactam 3 g IV q8h over 3 hours\n[[FDA]] Ceftolozane-Tazobactam 1.5 g IV q8h over 1 hour\nor Imipenem-Cilastatin-Relebactam\nReserve Cefiderocol for other antimicrobial-resistant infections where possible.\nAlternative:\nAmikacin once daily\nor Tobramycin once daily\nSubsequent doses and interval by pharmacokinetic evaluation."},
+  {head:"Uncomplicated urinary tract infection (uUTI)",cls:"crab-b",
+   body:"Exceedingly uncommon.\nAmikacin single dose\nor Tobramycin single dose\nor Cefiderocol\nor Ceftazidime-Avibactam\nor Ceftolozane-Tazobactam\nor Imipenem-Cilastatin-Relebactam\nor Colistin (not Polymyxin B)\nColistin caution: nephrotoxicity risk is approximately 30%, even with short courses.\nKPC and metallo-beta-lactamase (MBL) caveats below apply in uUTI as elsewhere."},
+  {head:"KPC-producing P. aeruginosa",cls:"crab-a",
+   body:"Preferred:\nCefiderocol\nor Ceftazidime-Avibactam\nor Imipenem-Cilastatin-Relebactam\nChoice by susceptibility testing.\nCeftolozane-Tazobactam is not suggested."},
+  {head:"MBL-producing P. aeruginosa",cls:"crab-a",
+   body:"Metallo-beta-lactamase (MBL): New Delhi metallo-beta-lactamase (NDM), Verona integron-encoded metallo-beta-lactamase (VIM), imipenemase (IMP).\nPreferred:\nCefiderocol — sole preferred agent\nAztreonam-Avibactam is not suggested.\nCeftazidime-Avibactam plus Aztreonam only if resistance precludes Cefiderocol."},
+  {head:"Avoid",cls:"mdro-avoid",
+   body:"Treatment-emergent resistance to newer beta-lactams occurs in approximately 20% of isolates — repeat susceptibility testing if infection persists or relapses, or the patient re-presents.\nRoutine combination therapy is not suggested when susceptibility to an active newer beta-lactam has been confirmed."}]}
+];
+var currentMdroParent=null;
 function openMdro(){
   var grid=$("mdroGrid");grid.innerHTML="";
   for(var i=0;i<MDRO.length;i++){
     var btn=document.createElement("button");
     btn.className="choice-box mdro-box theme-mdro-"+MDRO[i].id;btn.type="button";
     btn.setAttribute("data-mdro",MDRO[i].id);
-    btn.innerHTML='<span class="mdro-abbr"></span><span class="mdro-full"></span>';
-    btn.querySelector(".mdro-abbr").textContent=MDRO[i].abbr;
-    btn.querySelector(".mdro-full").textContent=MDRO[i].full;
-    btn.addEventListener("click",function(){openMdroDetail(this.getAttribute("data-mdro"));});
+    if(MDRO[i].id==="pseudo"){
+      btn.innerHTML='<span class="mdro-pair"><span>Difficult-to-Treat Pseudomonas</span>'
+        +'<span>MDR Pseudomonas</span></span>';
+      btn.setAttribute("aria-label","Difficult-to-Treat Pseudomonas and MDR Pseudomonas");
+    }else{
+      btn.innerHTML='<span class="mdro-abbr"></span><span class="mdro-full"></span>';
+      btn.querySelector(".mdro-abbr").textContent=MDRO[i].abbr;
+      btn.querySelector(".mdro-full").textContent=MDRO[i].full;
+    }
+    btn.addEventListener("click",function(){
+      var id=this.getAttribute("data-mdro");
+      if(id==="pseudo")openPseudoChooser();
+      else openMdroDetail(id);
+    });
     grid.appendChild(btn);
   }
   showOnly("mdroView");
 }
+function openPseudoChooser(){
+  var grid=$("pseudoGrid");grid.innerHTML="";
+  for(var i=0;i<PSEUDOMONAS.length;i++){
+    var btn=document.createElement("button");
+    btn.className="choice-box pseudo-box theme-mdro-"+PSEUDOMONAS[i].id;btn.type="button";
+    btn.setAttribute("data-pseudo",PSEUDOMONAS[i].id);
+    btn.innerHTML='<span class="mdro-abbr"></span><span class="mdro-full"></span>';
+    btn.querySelector(".mdro-abbr").textContent=PSEUDOMONAS[i].abbr;
+    btn.querySelector(".mdro-full").textContent=PSEUDOMONAS[i].full;
+    btn.addEventListener("click",function(){openMdroDetail(this.getAttribute("data-pseudo"));});
+    grid.appendChild(btn);
+  }
+  showOnly("mdroPseudoView");
+}
 function openMdroDetail(id){
   var m=null;
+  currentMdroParent=null;
   for(var i=0;i<MDRO.length;i++){if(MDRO[i].id===id)m=MDRO[i];}
+  if(!m){
+    for(var j=0;j<PSEUDOMONAS.length;j++){
+      if(PSEUDOMONAS[j].id===id){m=PSEUDOMONAS[j];currentMdroParent="pseudo";}
+    }
+  }
   if(!m)return;
   $("mdroDetailView").className="theme-mdro-"+m.id;
   $("mdroTitle").textContent=m.full+" ("+m.abbr+")";
@@ -3649,7 +3725,16 @@ function openMdroDetail(id){
   if(m.id==="kpc"||m.id==="oxa48"||m.id==="mbl"){
     html+='<p class="mdro-note">'+linesHTML("Scope: carbapenemase-producing CRE (KPC, OXA-48 and MBL/NDM) and non-carbapenemase-producing CRE each have their own box — do not extrapolate a carbapenemase regimen to non-carbapenemase CRE.","maintenance dose")+'</p>';
   }
-  if(m.id==="crab"){
+  if(m.sections){
+    for(var s=0;s<m.sections.length;s++){
+      var secBody=linesHTML(m.sections[s].body,"maintenance dose")
+        .replace(/<span class="dline">(Preferred:|Alternative:)<\/span>/g,
+          '<span class="pseudo-subhead">$1</span>');
+      html+='<section class="crab-section '+m.sections[s].cls+'"><h3>'
+        +escHtml(m.sections[s].head)+'</h3><div class="crab-body">'
+        +secBody+"</div></section>";
+    }
+  }else if(m.id==="crab"){
     html+='<section class="crab-section crab-a"><h3>A — Preferred</h3>'
       +'<div class="crab-body"><p>'+escHtml(m.preferred[0])+'</p></div></section>';
     html+='<section class="crab-section crab-b"><h3>B — Alternative</h3>'
@@ -5265,6 +5350,9 @@ $("referencesOpenBtn").addEventListener("click",function(){showOnly("referencesV
    page from anywhere, so there is no need to press Back repeatedly. */
 $("navBackBtn").addEventListener("click",function(){
   if(currentView==="mdroDetailView"){
+    if(currentMdroParent==="pseudo")openPseudoChooser();
+    else openMdro();
+  }else if(currentView==="mdroPseudoView"){
     openMdro();
   }else if(currentView==="scoreDetailView"){
     openScores();
