@@ -568,28 +568,40 @@
      Developed by line, the three category boxes, MDRO and
      Disease-Specific, Scores, References, and the Disclaimer strip with
      the Install / Later card over it — always fits exactly one screen.
-     The brand image and every row scale with the viewport height
-     (dvh), and the rows share the leftover height between them, so
-     nothing is cut off or overlapped on a tall phone or a short one.
+     The brand image and every row scale with the small viewport height
+     (svh: the height actually visible with the browser bars showing,
+     never the taller height underneath them), and the rows share the
+     leftover height between them, so nothing — the Disclaimer least of
+     all — is ever pushed below the fold on a tall phone or a short one.
      Only the home page is locked to the screen height; every other
      page keeps its normal scrolling. Short and landscape screens
      scale everything down further and stay on one screen too. */
-  body.home-active{padding-bottom:0}
-  body.home-active main{height:100vh;height:100dvh;display:flex;flex-direction:column;
-    padding:max(10px,env(safe-area-inset-top,0px)) 16px
-      max(10px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  /* svh is the height visible with the browser bars showing — the
+     smallest height the phone ever shows — and it wins over vh/dvh,
+     so the whole home page, Disclaimer included, is always inside
+     the visible screen and can never be pushed below the fold or
+     under a browser toolbar, on any phone or in-app browser. */
+  body.home-active{padding-bottom:0;overflow:hidden;
+    height:100vh;height:100dvh;height:100svh}
+  body.home-active main{height:100%;display:flex;flex-direction:column;
+    padding:max(8px,env(safe-area-inset-top,0px)) 16px
+      max(8px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
   #homeView{display:flex;flex-direction:column;justify-content:space-between;
-    gap:clamp(6px,1.3dvh,11px);flex:1 1 auto;min-height:0}
-  .brand{position:relative;flex:none;--brand-w:min(340px,52vw,26dvh)}
+    gap:clamp(5px,1svh,9px);flex:1 1 auto;min-height:0}
+  /* The artwork is capped by height first (21svh), so the brand block
+     can never push the Disclaimer below the fold on a shorter phone
+     browser viewport (address bar showing, in-app browser, split
+     screen): every row below keeps its place on the same screen. */
+  .brand{position:relative;flex:none;--brand-w:min(300px,46vw,19svh)}
   .brand-img{width:min(340px,52vw);width:var(--brand-w)}
-  .developed-by{margin-top:clamp(4px,1dvh,10px);
-    font-size:clamp(.76rem,2dvh,.85rem)}
+  .developed-by{margin-top:clamp(4px,1svh,10px);
+    font-size:clamp(.76rem,2svh,.85rem)}
   /* Offline copy and Feedback together as one centred pair directly
      under the Developed by line, above the category boxes — Offline
      copy (left) downloads one self-contained HTML copy that works
      without internet; Feedback (right) opens WhatsApp. */
   .home-actions{display:flex;justify-content:center;gap:8px;
-    margin-top:clamp(6px,1.1dvh,10px)}
+    margin-top:clamp(6px,1.1svh,10px)}
   #offlineBtn,#contactBtn{
     display:inline-flex;align-items:center;justify-content:center;
     flex:0 1 118px;min-height:2.25rem;padding:5px 14px;border-radius:999px;cursor:pointer;
@@ -613,43 +625,69 @@
      the Disclaimer shows in full. */
   html[data-offline-copy="1"] #installCard,
   html[data-offline-copy="1"] #offlineBtn{display:none !important}
-  #homeView .cat-grid{margin:0;flex:1 1 0;min-height:54px;max-height:132px}
-  #homeView .home-pair{margin:0;flex:1.1 1 0;min-height:54px;max-height:132px}
+  #homeView .cat-grid{margin:0;flex:1 1 0;min-height:40px;max-height:118px}
+  #homeView .home-pair{margin:0;flex:1.1 1 0;min-height:40px;max-height:118px}
   /* Scores and References are deliberately compact — a much smaller
      share of the leftover height and a lower cap than the rows above —
      so the whole home page, Disclaimer included, shows on one screen
      with no scrolling, even in a shorter phone browser viewport. */
-  #homeView .home-wide{margin:0;flex:.4 1 0;min-height:40px;max-height:50px;
-    padding-top:6px;padding-bottom:6px}
-  #homeView #disclaimerWrap{margin:0;flex:1.35 1 0;min-height:62px;max-height:118px;
+  #homeView .home-wide{margin:0;flex:.4 1 0;min-height:36px;max-height:46px;
+    padding-top:5px;padding-bottom:5px}
+  /* The Disclaimer never shrinks and never leaves the screen: the
+     rows above it give up height first. */
+  #homeView #disclaimerWrap{margin:0;flex:1.35 0 auto;min-height:54px;max-height:104px;
     display:flex}
   #homeView .cat-box{min-height:0;height:100%;padding:8px 6px}
   #homeView .home-wide{padding-top:6px;padding-bottom:6px}
   #homeView .cat-grid .cat-name{font-size:clamp(.78rem,4.05vw,1.44rem);
-    font-size:min(clamp(.78rem,4.05vw,1.44rem),3.6dvh)}
-  #homeView .home-pair .cat-name{font-size:clamp(.86rem,3.9vw,1.35rem);
-    font-size:min(clamp(.86rem,3.9vw,1.35rem),3.4dvh)}
+    font-size:min(clamp(.78rem,4.05vw,1.44rem),3.6svh)}
+  #homeView .home-pair .cat-name{font-size:clamp(.84rem,3.8vw,1.3rem);
+    font-size:min(clamp(.84rem,3.8vw,1.3rem),3.2svh)}
   #homeView .home-wide .cat-name{font-size:clamp(.9rem,4vw,1.18rem);
-    font-size:min(clamp(.9rem,4vw,1.18rem),2.9dvh)}
+    font-size:min(clamp(.9rem,4vw,1.18rem),2.9svh)}
   #homeView #disclaimerStrip{flex:1 1 auto;min-height:0;padding:8px 12px;
-    font-size:clamp(.7rem,1.85dvh,.86rem);line-height:1.4}
+    font-size:clamp(.7rem,1.85svh,.86rem);line-height:1.4}
+  /* Shorter viewports (browser bars showing, in-app browser): the home
+     page stays on one screen by shrinking the artwork, gaps and rows
+     step by step — the Disclaimer is never pushed below the fold. */
+  @media (max-height:720px){
+    .brand{--brand-w:min(260px,44vw,17svh)}
+    .developed-by{margin-top:4px}
+    .home-actions{margin-top:5px}
+    #offlineBtn,#contactBtn{min-height:2.1rem}
+    #homeView .cat-grid,#homeView .home-pair{min-height:42px}
+    #homeView .home-wide{min-height:34px;max-height:42px}
+    #homeView #disclaimerWrap{min-height:50px}
+  }
+  @media (max-height:600px){
+    #homeView{gap:4px}
+    .brand{--brand-w:min(220px,42vw,16svh)}
+    .developed-by{margin-top:3px;font-size:.72rem}
+    .home-actions{margin-top:4px}
+    #offlineBtn,#contactBtn{min-height:2rem;font-size:.78rem}
+    #homeView .cat-grid,#homeView .home-pair{min-height:38px}
+    #homeView .home-wide{min-height:32px;max-height:38px}
+    #homeView #disclaimerWrap{min-height:46px}
+    #homeView #disclaimerStrip{padding:6px 10px;
+      font-size:clamp(.66rem,2.2svh,.78rem);line-height:1.35}
+  }
   /* Short screens (a short portrait phone, or landscape): the home page
      stays locked to one screen and everything scales down further —
      smaller artwork, tighter gaps, shorter rows — instead of scrolling. */
   @media (max-height:479px){
     body.home-active main{padding-top:8px;
       padding-bottom:max(8px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-    #homeView{gap:5px}
-    .brand{--brand-w:min(220px,52vw,20dvh)}
+    #homeView{gap:4px}
+    .brand{--brand-w:min(220px,52vw,20svh)}
     .developed-by{margin-top:3px;font-size:.72rem}
     .home-actions{margin-top:5px}
     #offlineBtn,#contactBtn{min-height:2rem;font-size:.78rem}
-    #homeView .cat-grid{min-height:42px}
-    #homeView .home-pair{min-height:46px}
-    #homeView .home-wide{min-height:34px;max-height:44px}
-    #homeView #disclaimerWrap{min-height:64px}
+    #homeView .cat-grid{min-height:34px}
+    #homeView .home-pair{min-height:38px}
+    #homeView .home-wide{min-height:28px;max-height:34px}
+    #homeView #disclaimerWrap{min-height:42px}
     #homeView #disclaimerStrip{padding:6px 10px;
-      font-size:clamp(.68rem,2.6dvh,.8rem);line-height:1.35}
+      font-size:clamp(.68rem,2.6svh,.8rem);line-height:1.35}
     #installCard{padding:6px 10px}
     .install-top img{width:30px;height:30px;border-radius:8px}
     #installTitle{font-size:.9rem}
@@ -659,7 +697,8 @@
      rows would have to shrink past readable and tappable, so the home
      page returns to normal flow there rather than clipping content. */
   @media (max-height:359px){
-    body.home-active{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+    body.home-active{height:auto;overflow:visible;
+      padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
     body.home-active main{height:auto;display:block;padding:14px 16px 28px}
     #homeView{justify-content:flex-start}
     .brand{--brand-w:min(220px,52vw)}
@@ -703,7 +742,8 @@
   .pseudo-subhead:first-child{margin-top:0}
   @media (max-width:759px){
     body.mdro-active{padding-bottom:0}
-    body.mdro-active main{height:calc(100vh - 96px);height:calc(100dvh - 96px);
+    body.mdro-active main{height:calc(100vh - 96px);height:calc(100svh - 96px);
+      height:calc(100dvh - 96px);
       display:flex;flex-direction:column;
       padding:max(10px,env(safe-area-inset-top,0px)) 16px
         max(10px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
