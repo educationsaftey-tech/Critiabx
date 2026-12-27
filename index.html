@@ -644,37 +644,40 @@
     #homeView .home-wide{min-height:4rem}
     #homeView #disclaimerWrap{min-height:4.3rem}
   }
-  /* ---------- MDRO page: exactly 8 boxes, each its own colour ---------- */
+  /* ---------- MDRO page: 9 boxes, each its own colour ---------- */
   #mdroView,#mdroDetailView{display:none}
   /* showOnly() displays the MDRO page as flex at every width, so the
      head always stacks above the grid, desktop included. */
   #mdroView{flex-direction:column}
   .mdro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;grid-auto-rows:1fr}
-  @media (min-width:760px){.mdro-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
-  /* MDRO landing head, slightly tighter so all 8 boxes fit one phone screen */
+  @media (min-width:760px){.mdro-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+  /* MDRO landing head, slightly tighter so all 9 boxes fit one phone screen */
   #mdroView .mdro-head{padding:10px 14px;margin-bottom:8px}
   #mdroView .mdro-head h2{font-size:1.22rem}
   #mdroView .mdro-head .score-sub{font-size:.86rem}
   /* MDRO boxes: abbreviation large on top, full spelled-out name small
      under it. On a phone the whole MDRO page is locked to one screen
      height, exactly like the home page: the head takes what it needs
-     and the four rows of boxes share the height that is left, so all
-     eight boxes are always fully visible with no scrolling and none
+     and the five rows of boxes share the height that is left, so all
+     nine boxes are always fully visible with no scrolling and none
      cut off below the fold. */
   .mdro-box{flex-direction:column;gap:4px;min-height:6.9rem;padding:8px 7px;height:100%;min-width:0}
   @media (min-width:760px){.mdro-box{min-height:6.75rem}}
-  .mdro-abbr{font-size:clamp(.9rem,4vw,1.12rem);font-weight:700;line-height:1.18;overflow-wrap:break-word}
-  .mdro-full{font-size:.7rem;font-weight:600;line-height:1.25;letter-spacing:.01em;opacity:.9;overflow-wrap:break-word}
+  .mdro-abbr{font-size:clamp(.85rem,3.7vw,1.12rem);font-weight:700;line-height:1.18;overflow-wrap:break-word}
+  .mdro-full{font-size:.66rem;font-weight:600;line-height:1.25;letter-spacing:.01em;opacity:.9;overflow-wrap:break-word}
   @media (max-width:759px){
     body.mdro-active{padding-bottom:0}
-    body.mdro-active main{height:100vh;height:100dvh;display:flex;flex-direction:column;
+    body.mdro-active main{height:calc(100vh - 96px);height:calc(100dvh - 96px);
+      display:flex;flex-direction:column;
       padding:max(10px,env(safe-area-inset-top,0px)) 16px
         max(10px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
     #mdroView{flex-direction:column;flex:1 1 auto;min-height:0}
     #mdroView .mdro-head{flex:none}
     #mdroView .mdro-grid{flex:1 1 auto;min-height:0;gap:7px;
       grid-auto-rows:minmax(0,1fr)}
-    #mdroView .mdro-box{min-height:0}
+    #mdroView .mdro-box{min-height:0;padding:6px 6px;gap:3px}
+    #mdroView .mdro-abbr{font-size:.92rem}
+    #mdroView .mdro-full{font-size:.64rem;line-height:1.22}
   }
   /* Shorter phone screens: slightly smaller type and head, so the
      spelled-out names still fit inside their rows. */
@@ -702,6 +705,7 @@
   .theme-mdro-kpc{--t-solid:#14735c;--t-soft:#e0f1ea;--t-deep:#0f5745}
   .theme-mdro-oxa48{--t-solid:#6a4a9e;--t-soft:#ece5f7;--t-deep:#503878}
   .theme-mdro-mbl{--t-solid:#9c3f55;--t-soft:#f8e6ea;--t-deep:#772f40}
+  .theme-mdro-noncarb{--t-solid:#9a4a12;--t-soft:#f7e8d8;--t-deep:#74360c}
   .theme-mdro-dtr{--t-solid:#565b8c;--t-soft:#e8e9f4;--t-deep:#404468}
   .theme-mdro-crab{--t-solid:#8a5f10;--t-soft:#f7ecd4;--t-deep:#68470c}
   .theme-mdro-steno{--t-solid:#74365e;--t-soft:#f3e6ef;--t-deep:#562747}
@@ -712,6 +716,7 @@
     .theme-mdro-kpc{--t-soft:#14362c;--t-deep:#8fd8bf}
     .theme-mdro-oxa48{--t-soft:#2c2145;--t-deep:#c8b3ec}
     .theme-mdro-mbl{--t-soft:#3a1f28;--t-deep:#eda3b1}
+    .theme-mdro-noncarb{--t-soft:#38220f;--t-deep:#f0c297}
     .theme-mdro-dtr{--t-soft:#262945;--t-deep:#bcbfe6}
     .theme-mdro-crab{--t-soft:#362a12;--t-deep:#e8c88a}
     .theme-mdro-steno{--t-soft:#37202f;--t-deep:#e3b3d1}
@@ -724,7 +729,7 @@
   .mdro-note{font-size:.9rem;color:var(--muted);margin:0 0 14px}
   /* Every MDRO page: A Preferred (green), B Alternative (blue) and
      C Bridging (rose, where it exists) are clearly separate colour
-     boxes in that order, the same on all eight pages; Avoid, where a
+     boxes in that order, the same on all nine pages; Avoid, where a
      page has one, is its own amber box after them. Numbered options
      inside a box are divided by a line between 1 and 2, 2 and 3… */
   .crab-section{border:2px solid;border-radius:14px;overflow:hidden;
@@ -981,7 +986,7 @@
     <p class="empty" id="emptyMsg" style="display:none">No drug matches that search.</p>
   </div>
 
-  <!-- ============ MDRO VIEW (exactly 8 boxes) ============ -->
+  <!-- ============ MDRO VIEW (9 boxes) ============ -->
   <div id="mdroView">
     <div class="mdro-head theme-mdro">
       <h2>MDRO — Preferred regimen</h2>
@@ -2988,7 +2993,7 @@ function showOnly(viewId){
     $(ids[i]).style.display=(ids[i]===viewId)?((viewId==="homeView"||viewId==="mdroView")?"flex":"block"):"none";
   }
   /* The home page and the MDRO page are locked to one screen height
-     with no scrolling, so all eight MDRO boxes are always fully
+     with no scrolling, so all nine MDRO boxes are always fully
      visible; every other page scrolls normally. */
   document.body.classList.toggle("home-active",viewId==="homeView");
   document.body.classList.toggle("mdro-active",viewId==="mdroView");
@@ -3509,7 +3514,7 @@ $("cpCheckBtn").addEventListener("click",function(){
 
 
 /* ================= MDRO — PREFERRED REGIMEN =================
-   Exactly 8 boxes, each its own colour, each opening its own page.
+   Nine boxes, each its own colour, each opening its own page.
    Content only from IDSA 2026 AMR Guidance: Preferred, then Alternative,
    with doses from IDSA Table 1 (normal renal and hepatic function). */
 var MDRO=[
@@ -3577,6 +3582,14 @@ var MDRO=[
   "uUTI alternative: Colistin: First / loading dose: 300 mg colistin base activity (CBA) IV stat dose over 0.5–1 hour · Then — maintenance dose: 360 mg CBA/day divided q12h at CrCl ≥90 (numeric dose per the international polymyxin consensus, which IDSA refers to for dosing; see Colistin page for renal bands); alternative only because of toxicity: nephrotoxicity risk is approximately 30% even with short courses; no Clinical and Laboratory Standards Institute (CLSI) susceptible breakpoint (MIC ≤2 mcg/mL is intermediate), activity anticipated only from high urinary concentrations — preserve newer agents for when other options are precluded — or oral Fosfomycin 3 g PO as a single dose (E. coli only) — or Gepotidacin 1.5 g PO q12h — or Pivmecillinam 370 mg PO q8h only if KPC co-production is excluded (KPC hydrolyses mecillinam). For uUTI, preserve new IV agents active against MBL producers (aztreonam-avibactam, cefiderocol, IV fosfomycin) for when other options are precluded."],
  avoid:[
   "Meropenem-vaborbactam, Imipenem-relebactam, and Ceftazidime-avibactam alone are not active."]},
+{id:"noncarb",title:"CRE — Non-carbapenemase",full:"Carbapenem-Resistant Enterobacterales — Non-Carbapenemase-Producing",abbr:"CRE — Non-carbapenemase",
+ preferred:[
+  "Invasive infection, ertapenem non-susceptible (MIC \u22651 mcg/mL) but meropenem and imipenem both susceptible (MIC \u22641 mcg/mL):\nExtended-infusion Meropenem 1–2 g IV q8h over 3 hours\nor Extended-infusion Imipenem-cilastatin 500 mg IV q6h over 3 hours\nClose clinical monitoring is warranted during extended-infusion carbapenem therapy.\nUncomplicated urinary tract infection (uUTI) with this phenotype: standard-infusion imipenem or meropenem may be a reasonable alternative.",
+  "Invasive infection, ertapenem non-susceptible and only one of meropenem or imipenem susceptible:\nThe active carbapenem by extended infusion may be considered only if the patient is not critically ill and adequate source control has been achieved.\nIf meropenem is the active agent: Extended-infusion Meropenem 1–2 g IV q8h over 3 hours\nIf imipenem is the active agent: Extended-infusion Imipenem-cilastatin 500 mg IV q6h over 3 hours\nIf critically ill or the infection source is ongoing, consider a newer beta-lactam / beta-lactamase inhibitor combination instead (see point 3 below).",
+  "Invasive infection, not susceptible to any carbapenem, agent selection guided by susceptibility testing:\nAztreonam-avibactam — First / loading dose: 2.67 g IV stat dose over 3 hours · Then — maintenance dose: 2 g IV q6h over 3 hours\nor Ceftazidime-avibactam 2.5 g IV q8h over 3 hours\nor Imipenem-cilastatin-relebactam 1.25 g IV q6h over 30 minutes\nor Meropenem-vaborbactam 4 g IV q8h over 3 hours\nModest panel preference for ceftazidime-avibactam and imipenem-cilastatin-relebactam over meropenem-vaborbactam."],
+ alternative:[
+  "Invasive infection, not susceptible to any carbapenem:\nCefiderocol 2 g IV q8h over 3 hours (CrCl \u2265120: 2 g IV q6h)",
+  "Invasive infection, not susceptible to any carbapenem, not bloodstream or urinary tract:\nEravacycline 1 mg/kg IV q12h\nor Tigecycline — First / loading dose: 200 mg IV stat dose · Then — maintenance dose: 100 mg IV q12h\nEravacycline and tigecycline have low serum and urinary concentrations, limiting their utility in bacteraemia and urinary tract infections."]},
 {id:"dtr",title:"DTR Pseudomonas",full:"Difficult-to-Treat Resistance Pseudomonas aeruginosa",abbr:"DTR Pseudomonas",
  preferred:[
   "Outside urinary tract: Ceftolozane-tazobactam 3 g IV q8h over 3 hours (preferred for pneumonia) — or Ceftazidime-avibactam 2.5 g IV q8h over 3 hours — or Imipenem-cilastatin-relebactam 1.25 g IV q6h over 30 minutes.",
@@ -3634,7 +3647,7 @@ function openMdroDetail(id){
   $("mdroTitle").textContent=m.full+" ("+m.abbr+")";
   var html='';
   if(m.id==="kpc"||m.id==="oxa48"||m.id==="mbl"){
-    html+='<p class="mdro-note">'+linesHTML("Scope: the CRE boxes cover carbapenemase-producing CRE only (KPC, OXA-48 and MBL/NDM). Non-carbapenemase CRE has no separate box here — manage by susceptibility testing and Infectious Diseases advice, not by extrapolating a carbapenemase regimen.","maintenance dose")+'</p>';
+    html+='<p class="mdro-note">'+linesHTML("Scope: carbapenemase-producing CRE (KPC, OXA-48 and MBL/NDM) and non-carbapenemase-producing CRE each have their own box — do not extrapolate a carbapenemase regimen to non-carbapenemase CRE.","maintenance dose")+'</p>';
   }
   if(m.id==="crab"){
     html+='<section class="crab-section crab-a"><h3>A — Preferred</h3>'
