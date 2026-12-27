@@ -749,6 +749,10 @@
   #mdroDetailView .panel ul{margin:0 0 4px;padding-left:20px;line-height:1.6}
   #mdroDetailView .panel li{margin-bottom:7px}
   .mdro-note{font-size:.9rem;color:var(--muted);margin:0 0 14px}
+  /* Small scope line at the top of an MDRO page, above the A box:
+     quieter than the regimen boxes, same size as the Note under them. */
+  .mdro-scope-note{font-size:.82rem;line-height:1.45;color:var(--t-deep);
+    margin:0 2px 12px}
   /* Small note under the MDRO boxes (ESBL / AmpC / CRE — KPC): deliberately
      smaller and quieter than the regimen boxes, so it does not compete
      with Preferred / Alternative / Avoid. */
@@ -803,6 +807,7 @@
   }
   .crab-alt-note{margin-top:11px;padding-top:11px;
     border-top:1px solid rgba(127,127,127,.4)}
+  .crab-alt-note .crab-line+.crab-line{margin-top:8px}
   /* CRAB Alternative: each numbered option is its own clearly
      different colour panel, drug names written directly, with no
      tags and no intermingling between options. */
@@ -819,6 +824,8 @@
     background:#e9e2fb;border-color:#7a5fd0;color:#3d2a7a}
   #mdroDetailView .crab-body ol.crab-alt-list li.crab-alt-4{
     background:#fbe0e6;border-color:#c94f6d;color:#6e1f33}
+  #mdroDetailView .crab-body ol.crab-alt-list li.crab-alt-5{
+    background:#dbeafe;border-color:#2456a6;color:#16365f}
   @media (prefers-color-scheme:dark){
     #mdroDetailView .crab-body ol.crab-alt-list li.crab-alt-1{
       background:#3d2f0e;border-color:#c99a2e;color:#f5dd9a}
@@ -828,6 +835,8 @@
       background:#2b2150;border-color:#8f76e0;color:#d3c6ff}
     #mdroDetailView .crab-body ol.crab-alt-list li.crab-alt-4{
       background:#421c28;border-color:#d96a86;color:#ffb9c9}
+    #mdroDetailView .crab-body ol.crab-alt-list li.crab-alt-5{
+      background:#16283f;border-color:#7ea6e8;color:#cfe2ff}
   }
   @media (prefers-color-scheme:dark){
     .crab-a .crab-body{background:#14362c;color:#c9f0df}
@@ -3663,7 +3672,8 @@ var MDRO=[
   "Meropenem-vaborbactam and Imipenem-cilastatin-relebactam are not suggested for OXA-48 producers, even if susceptible."],
  note:[
   "Combination therapy is not routinely suggested for CRE infections once an active beta-lactam agent has been identified. Tetracycline derivatives are not suggested for CRE urinary tract or bloodstream infections.\nUse Minocycline or Omadacycline with caution for CRE infections."]},
-{id:"mbl",title:"CRE — MBL / NDM",full:"Carbapenem-Resistant Enterobacterales — Metallo-Beta-Lactamase",abbr:"CRE — MBL / NDM",
+{id:"mbl",title:"CRE — NDM (MBL)",full:"Carbapenem-Resistant Enterobacterales — New Delhi Metallo-Beta-Lactamase (NDM)",abbr:"CRE — NDM (MBL)",
+ scopeNote:"IDSA Q3.5 addresses NDM-producing Enterobacterales specifically — not all MBL types (e.g. VIM, IMP).",
  preferred:[
   "Invasive infection: Aztreonam-avibactam — First / loading dose: 2.67 g IV stat dose (aztreonam 2 g, avibactam 0.67 g) over 3 hours · Then — maintenance dose: 2 g IV q6h (aztreonam 1.5 g, avibactam 0.5 g) over 3 hours\nor Cefiderocol 2 g IV q8h over 3 hours (CrCl ≥120: 2 g IV q6h).",
   "Complicated urinary tract infection (cUTI), if susceptible: Ciprofloxacin 400 mg IV q8h or Ciprofloxacin 750 mg PO q12h, Levofloxacin 750 mg IV/PO q24h, or TMP-SMX 8–15 mg/kg/day (TMP component) IV/PO divided q8–12h; Aztreonam-avibactam and Cefiderocol are also preferred for cUTI, particularly when the patient is clinically unstable.",
@@ -3672,7 +3682,7 @@ var MDRO=[
   "If Aztreonam-avibactam is not available: Ceftazidime-avibactam 2.5 g IV q8h over 3 hours PLUS Aztreonam 2 g IV q8h over 3 hours, administered simultaneously via Y-site (invasive infection and cUTI).",
   "Not bloodstream or urinary tract: Eravacycline 1 mg/kg IV q12h\nor Tigecycline — First / loading dose: 200 mg IV stat dose · Then — maintenance dose: 100 mg IV q12h.",
   "cUTI: Fosfomycin 6 g IV q8h over 1 hour (preferentially E. coli; confirm susceptibility)\nor once-daily aminoglycoside (Amikacin 15 mg/kg IV once, Gentamicin 7 mg/kg IV once, Tobramycin 7 mg/kg IV once, or Plazomicin 15 mg/kg IV once; subsequent doses by pharmacokinetic evaluation).",
-  "uUTI alternative:\nColistin — First / loading dose: 300 mg colistin base activity (CBA) IV stat dose over 0.5–1 hour \nThen — maintenance dose: 360 mg CBA/day divided q12h at CrCl ≥90\nNumeric dose: international polymyxin consensus, which IDSA refers to for dosing; see Colistin page for renal bands.\nAlternative only because of toxicity: nephrotoxicity risk is approximately 30% even with short courses; no Clinical and Laboratory Standards Institute (CLSI) susceptible breakpoint (MIC ≤2 mcg/mL is intermediate), activity anticipated only from high urinary concentrations — preserve newer agents for when other options are precluded\nor oral Fosfomycin 3 g PO as a single dose (E. coli only)\nor Gepotidacin 1.5 g PO q12h\nor Pivmecillinam 370 mg PO q8h only if KPC co-production is excluded (KPC hydrolyses mecillinam)\nFor uUTI, preserve new IV agents active against MBL producers (Aztreonam-avibactam, Cefiderocol, IV Fosfomycin) for when other options are precluded."],
+  "uUTI alternative:\nColistin — First / loading dose: 300 mg colistin base activity (CBA) IV stat dose over 0.5–1 hour \nThen — maintenance dose: 360 mg CBA/day divided q12h at CrCl ≥90\nNumeric dose: international polymyxin consensus, which IDSA refers to for dosing; see Colistin page for renal bands.\nAlternative only because of toxicity: nephrotoxicity risk is approximately 30% even with short courses; no Clinical and Laboratory Standards Institute (CLSI) susceptible breakpoint (MIC ≤2 mcg/mL is intermediate), activity anticipated only from high urinary concentrations — preserve newer agents for when other options are precluded\nor oral Fosfomycin 3 g PO as a single dose (E. coli only)\nor Gepotidacin 1.5 g PO q12h\nor Pivmecillinam 370 mg PO q8h only if KPC co-production is excluded (KPC hydrolyses mecillinam)\nFor uUTI, preserve new IV agents active against NDM producers (Aztreonam-avibactam, Cefiderocol, IV Fosfomycin) for when other options are precluded."],
  avoid:[
   "Meropenem-vaborbactam, Imipenem-cilastatin-relebactam, Ceftazidime-avibactam alone, and Ceftolozane-tazobactam are not active."],
  note:[
@@ -3695,13 +3705,14 @@ var MDRO=[
 {id:"crab",title:"CRAB",full:"Carbapenem-Resistant Acinetobacter baumannii",abbr:"CRAB",
  preferred:[
   "Invasive infection: Sulbactam-durlobactam 2 g IV q6h over 3 hours (CrCl ≥130: q4h) PLUS Meropenem or Imipenem-cilastatin"],
- alternativeIntro:"Use if Sulbactam-durlobactam resistance is present.\nIf resistance or an MBL gene is present, prefer option 1 (with Minocycline or Polymyxin B) or option 2 below.",
+ alternativeIntro:"Use if Sulbactam-durlobactam resistance or an MBL gene is present.\nSulbactam-durlobactam resistance (MIC ≥16/4 mcg/mL) or an MBL gene (e.g. NDM): prefer non-sulbactam combinations — option 1 with Minocycline or Polymyxin B, option 2, or option 5.\nSulbactam-based therapy is unlikely to provide meaningful additional benefit in that setting.",
  alternative:[
   "Cefiderocol PLUS at least one of:\nHigh-dose Ampicillin-sulbactam\nMinocycline\nPolymyxin B",
   "Minocycline PLUS Polymyxin B",
   "Minocycline PLUS Ampicillin-sulbactam",
-  "Polymyxin B PLUS Ampicillin-sulbactam"],
- alternativeNote:"Nebulised antibiotics for pneumonia: not suggested routinely; selective adjunct only if Sulbactam-durlobactam resistance is present or response to systemic therapy is inadequate.",
+  "Polymyxin B PLUS Ampicillin-sulbactam",
+  "Tigecycline PLUS Cefiderocol, Minocycline or Polymyxin B"],
+ alternativeNote:"Tigecycline: Minocycline is preferred if a tetracycline derivative is selected — no Clinical and Laboratory Standards Institute (CLSI) or FDA breakpoints for Tigecycline against A. baumannii.\nOmadacycline: not suggested unless neither Minocycline nor Tigecycline is available — limited pharmacokinetic/pharmacodynamic and clinical data; no CLSI or FDA breakpoints.\nNebulised antibiotics for pneumonia: not suggested routinely; selective adjunct only if Sulbactam-durlobactam resistance is present or response to systemic therapy is inadequate.",
  bridging:[
   "If Sulbactam-durlobactam is not immediately available, High-dose Ampicillin-sulbactam PLUS at least one of Cefiderocol, Minocycline or Polymyxin B, as temporary bridging only until Sulbactam-durlobactam PLUS a carbapenem can be started",
   "Ampicillin-sulbactam dose (combined product):\nIntermittent: 9 g IV q8h over 4 hours (6 g ampicillin plus 3 g sulbactam per dose; total sulbactam 9 g/day)\nContinuous: 27 g IV over 24 hours (18 g ampicillin plus 9 g sulbactam/day)"]},
@@ -3715,7 +3726,8 @@ var MDRO=[
   "Ceftazidime is not suggested.",
   "Eravacycline and Omadacycline are not suggested for Stenotrophomonas maltophilia."],
  note:[
-  "Cefiderocol preference is based on in vitro and animal data, with very little clinical data."]}
+  "Cefiderocol preference is based on in vitro and animal data, with very little clinical data.",
+  "Transition to monotherapy (Aztreonam-avibactam, Levofloxacin, Minocycline or TMP-SMX) only after clear and sustained clinical improvement; for Aztreonam-avibactam and Levofloxacin, susceptibility must also be confirmed."]}
 ];
 /* Pseudomonas opens as its own choice page: MDR Pseudomonas beside
    DTR Pseudomonas. Drug names only — a dose is written only where it
@@ -3800,7 +3812,7 @@ function openMdroDetail(id){
   }
   if(!m)return;
   $("mdroDetailView").className="theme-mdro-"+m.id;
-  $("mdroTitle").textContent=m.full+" ("+m.abbr+")";
+  $("mdroTitle").textContent=m.full.indexOf("(")>-1?m.full:m.full+" ("+m.abbr+")";
   var html='';
   if(m.sections){
     for(var s=0;s<m.sections.length;s++){
@@ -3836,7 +3848,12 @@ function openMdroDetail(id){
     }
     html+="</ol>";
     if(m.alternativeNote){
-      html+='<div class="crab-alt-note">'+escHtml(m.alternativeNote)+"</div>";
+      var noteLines=m.alternativeNote.split("\n");
+      html+='<div class="crab-alt-note">';
+      for(var nl=0;nl<noteLines.length;nl++){
+        html+='<span class="crab-line">'+escHtml(noteLines[nl])+"</span>";
+      }
+      html+="</div>";
     }
     html+="</div></section>";
     var doseLines=m.bridging[1].split("\n");
@@ -3874,6 +3891,9 @@ function openMdroDetail(id){
       }
       return h+"</div></section>";
     };
+    if(m.scopeNote){
+      html+='<p class="mdro-scope-note">'+escHtml(m.scopeNote)+"</p>";
+    }
     html+=mdroBox("A — Preferred","crab-a",m.preferred);
     html+=mdroBox("B — Alternative","crab-b",m.alternative);
     if(m.bridging&&m.bridging.length){
