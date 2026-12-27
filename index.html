@@ -201,17 +201,15 @@
   @media (min-width:640px){.choice-grid{gap:12px}}
   .choice-box{background:var(--surface);border:2px solid var(--line);border-radius:16px;
     box-shadow:var(--shadow);padding:14px 8px;text-align:center;font:inherit;color:var(--ink);
-    cursor:pointer;width:100%;min-width:0;min-height:7rem;display:flex;align-items:center;justify-content:center}
+    cursor:pointer;width:100%;min-width:0;min-height:6.1rem;display:flex;align-items:center;justify-content:center}
   .choice-box .choice-title{font-size:clamp(.95rem,3.8vw,1.25rem);font-weight:700;line-height:1.2;overflow-wrap:break-word}
   .choice-box:active{border-color:var(--teal);background:var(--teal-soft)}
+  /* Drug page boxes always sit in pairs, at every width:
+     Standard dose | Modified renal dose, then
+     Haemodialysis dose | CRRT dose, then any other modification
+     boxes in pairs, with Other modification full width underneath. */
   .choice-grid.count-1{grid-template-columns:1fr;max-width:560px}
-  .choice-grid.count-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .choice-grid.count-5>.choice-box:last-child{grid-column:1/-1}
-  @media (min-width:760px){
-    .choice-grid.count-4{grid-template-columns:repeat(4,minmax(0,1fr))}
-    .choice-grid.count-5{grid-template-columns:repeat(5,minmax(0,1fr))}
-    .choice-grid.count-5>.choice-box:last-child{grid-column:auto}
-  }
+  .choice-box.wide{grid-column:1/-1;min-height:5.25rem}
   .seq-label{font-weight:700;color:var(--teal-dark)}
   @media (prefers-color-scheme: dark){.seq-label{color:var(--teal)}}
   .result .dose .seq-label{display:block;font-size:.78rem;text-transform:uppercase;
@@ -237,7 +235,8 @@
   .theme-antibiotic{--t-solid:#2456a6;--t-soft:#e3ebf8;--t-deep:#1b417c}
   .theme-antifungal{--t-solid:#14735c;--t-soft:#e0f1ea;--t-deep:#0f5745}
   .theme-antiviral{--t-solid:#6a4a9e;--t-soft:#ece5f7;--t-deep:#503878}
-  .theme-mode-none{--t-solid:#17785f;--t-soft:#e1f2ec;--t-deep:#115c49}
+  /* Modified renal dose box and the page it opens share one teal. */
+  .theme-mode-none{--t-solid:#1f6a6a;--t-soft:#e0efef;--t-deep:#175050}
   .theme-mode-ihd{--t-solid:#2d5fa3;--t-soft:#e4ecf8;--t-deep:#21487c}
   .theme-mode-crrt{--t-solid:#9c3f55;--t-soft:#f8e6ea;--t-deep:#772f40}
   .theme-sec-standard{--t-solid:#315f7d;--t-soft:#e4eef5;--t-deep:#24485f}
@@ -258,7 +257,7 @@
     .theme-antibiotic{--t-soft:#1d2f4d;--t-deep:#a9c6f2}
     .theme-antifungal{--t-soft:#14362c;--t-deep:#8fd8bf}
     .theme-antiviral{--t-soft:#2c2145;--t-deep:#c8b3ec}
-    .theme-mode-none{--t-soft:#14382e;--t-deep:#93dcc4}
+    .theme-mode-none{--t-soft:#173636;--t-deep:#9fd4d4}
     .theme-mode-ihd{--t-soft:#1c3050;--t-deep:#aac8f0}
     .theme-mode-crrt{--t-soft:#3a1f28;--t-deep:#eda3b1}
     .theme-sec-standard{--t-soft:#1a3040;--t-deep:#a5cbe0}
@@ -1270,17 +1269,6 @@
       <div class="section-title" id="vmTitle"></div>
     </div>
     <div class="choice-grid vanco-grid" id="vancoChoiceGrid"></div>
-  </div>
-
-  <!-- ============ MODIFIED RENAL MENU (three boxes, each its own page) ============ -->
-  <div id="renalMenuView">
-    <div class="detail-head">
-      <span class="tag" id="rmTag"></span>
-      <h2 id="rmName"></h2>
-      <div class="rt" id="rmRoute"></div>
-      <div class="section-title" id="rmTitle">Modified renal dose</div>
-    </div>
-    <div class="choice-grid renal-grid" id="renalChoiceGrid"></div>
   </div>
 
   <!-- ============ SECTION VIEW (one box = one page) ============ -->
@@ -2988,9 +2976,10 @@ $("search").addEventListener("input",renderGrid);
 /* ================= DRUG MENU + SECTION PAGES =================
    Opening a drug shows ONLY the boxes that have real content for that drug:
    - Standard dose: always.
-   - Modified renal dose: only when the dose actually changes with renal
-     function. A drug with no renal modification (e.g. caspofungin) gets NO
-     renal box and no calculator.
+   - Modified renal dose, Haemodialysis dose and CRRT dose: only when
+     the dose actually changes with renal function. A drug with no renal
+     modification (e.g. caspofungin) gets none of those boxes and no
+     calculator.
    - Modified hepatic dose: only when a hepatic dose is stated
      (e.g. meropenem has none, so no hepatic box).
    - Other modification: only when there is a real note left after removing
@@ -3074,12 +3063,21 @@ var EXTENDED_INTERVAL={
     level:"Divide the amikacin level by 2, then plot the result on the Hartford nomogram."}
 };
 function sectionsFor(d){
+  /* Paired rows on the drug page, in this order:
+     Standard dose | Modified renal dose
+     Haemodialysis dose | CRRT dose
+     then any Extended-interval / Modified hepatic / TDM boxes in
+     pairs, and Other modification full width underneath.
+     A drug with no renal modification gets no renal, haemodialysis
+     or CRRT box — only boxes with real content are shown. */
   var s=[{id:"standard",title:"Standard dose"}];
-  if(EXTENDED_INTERVAL[d.id]){
-    s.push({id:"extended",title:"Extended-interval dose"});
-  }
   if(!isNoRenal(d)){
     s.push({id:"renal",title:"Modified renal dose"});
+    s.push({id:"ihd",title:"Haemodialysis dose"});
+    s.push({id:"crrt",title:"CRRT dose"});
+  }
+  if(EXTENDED_INTERVAL[d.id]){
+    s.push({id:"extended",title:"Extended-interval dose"});
   }
   if(d.hep){
     s.push({id:"hepatic",title:"Modified hepatic dose"});
@@ -3111,7 +3109,7 @@ function vancoMethodLabel(){return currentVancoMethod==="auc"?"AUC Based":"CrCl 
 var currentView="homeView";
 function showOnly(viewId){
   currentView=viewId;
-  var ids=["homeView","categoryView","mdroView","mdroPseudoView","mdroDetailView","dsView","dsSystemView","dsDiseaseView","scoresView","scoreDetailView","referencesView","detailView","vancoMethodView","renalMenuView","sectionView"];
+  var ids=["homeView","categoryView","mdroView","mdroPseudoView","mdroDetailView","dsView","dsSystemView","dsDiseaseView","scoresView","scoreDetailView","referencesView","detailView","vancoMethodView","sectionView"];
   for(var i=0;i<ids.length;i++){
     $(ids[i]).style.display=(ids[i]===viewId)?((viewId==="homeView"||viewId==="mdroView")?"flex":"block"):"none";
   }
@@ -3158,7 +3156,9 @@ function openDrug(id,returnView){
     grid.className="choice-grid count-"+secs.length;
     for(var i=0;i<secs.length;i++){
       var btn=document.createElement("button");
-      btn.className="choice-box theme-sec-"+secs[i].id;btn.type="button";
+      btn.className="choice-box "+((secs[i].id==="ihd"||secs[i].id==="crrt")
+        ?"theme-mode-"+secs[i].id:"theme-sec-"+secs[i].id)
+        +(secs[i].id==="other"?" wide":"");btn.type="button";
       btn.setAttribute("data-section",secs[i].id);
       btn.innerHTML='<span class="choice-title"></span>';
       btn.querySelector(".choice-title").textContent=secs[i].title;
@@ -3169,20 +3169,18 @@ function openDrug(id,returnView){
   showOnly("detailView");
 }
 var SECTION_TITLES={standard:"Standard dose",extended:"Extended-interval dose",
-  renal:"Modified renal dose",hepatic:"Modified hepatic dose",tdm:"Therapeutic drug monitoring (TDM)",
+  renal:"Modified renal dose",ihd:"Haemodialysis dose",crrt:"CRRT dose",
+  hepatic:"Modified hepatic dose",tdm:"Therapeutic drug monitoring (TDM)",
   other:"Other modification"};
-/* Modified renal dose opens a page with exactly three boxes. Each box
-   opens its own page:
-   - No dialysis: the ONLY page with the creatinine clearance calculator
-     (age, weight, sex, creatinine, Check Dose).
-   - Intermittent haemodialysis: the dose directly, no calculation.
-   - CRRT: the dose directly, no calculation.
+/* Modified renal dose, Haemodialysis dose and CRRT dose are three
+   separate boxes on the drug page itself, each opening its own page:
+   - Modified renal dose: the ONLY page with the creatinine clearance
+     calculator (age, weight, sex, creatinine, Check Dose) and the
+     no-haemodialysis reference bands.
+   - Haemodialysis dose: the intermittent haemodialysis dose directly,
+     no calculation.
+   - CRRT dose: the CRRT dose directly, no calculation.
    This applies to every drug that has a Modified renal dose. */
-var RENAL_MODES=[
-  {id:"none",title:"No haemodialysis"},
-  {id:"ihd",title:"Intermittent haemodialysis"},
-  {id:"crrt",title:"CRRT (continuous renal replacement therapy)"}
-];
 
 /* Vancomycin AUC Based content — Stanford 2026. Where the 2026 guide
    states two different figures for intermittent haemodialysis loading,
@@ -3264,14 +3262,13 @@ function vancoAucRenalHTML(mode){
       VANCO_AUC_MAINTENANCE+"\nCrCl <10 mL/min or acute kidney injury, dose by level: if no loading dose has been given, 15 mg/kg stat dose once, then dose according to the vancomycin level — this is not an additional stat dose to give immediately after a loading dose. Random level target: approximately 15 mg/L, range 10–20 mg/L.")
     +vancoRefNote("auc");
 }
-/* Inside each Vancomycin method: Standard dose — Intermittent doses |
-   Standard dose — Continuous infusion | Modified renal dose |
-   Therapeutic drug monitoring (TDM) — title-only boxes side by side,
+/* Inside each Vancomycin method, paired rows like every other drug:
+   Standard dose — Intermittent doses | Standard dose — Continuous
+   infusion, then Modified renal dose | Haemodialysis dose, then
+   CRRT dose | Therapeutic drug monitoring (TDM) — title-only boxes,
    each opening its own page. The two Standard dose boxes are separate
    because the loading dose differs between the routes; each page
-   shows only that route's loading and maintenance. Modified renal
-   dose then opens No haemodialysis | Intermittent haemodialysis |
-   CRRT, exactly as for every other drug. */
+   shows only that route's loading and maintenance. */
 function openVancoMethodMenu(method){
   currentVancoMethod=method;
   currentVancoRoute=null;
@@ -3285,9 +3282,11 @@ function openVancoMethodMenu(method){
   var secs=[{id:"standard-a",title:"Standard dose — Intermittent doses",theme:"route-a"},
             {id:"standard-b",title:"Standard dose — Continuous infusion",theme:"route-b"},
             {id:"renal",title:"Modified renal dose"},
+            {id:"ihd",title:"Haemodialysis dose",theme:"mode-ihd"},
+            {id:"crrt",title:"CRRT dose",theme:"mode-crrt"},
             {id:"tdm",title:"Therapeutic drug monitoring (TDM)"}];
   var grid=$("vancoChoiceGrid");
-  grid.className="choice-grid vanco-grid count-4";
+  grid.className="choice-grid vanco-grid count-6";
   grid.innerHTML="";
   for(var i=0;i<secs.length;i++){
     var btn=document.createElement("button");
@@ -3317,44 +3316,20 @@ function openVancoStandard(route){
   renderPanel();
   showOnly("sectionView");
 }
-function openRenalMenu(){
-  currentSection="renal";
-  currentRenalMode=null;
-  var d=currentDrug;
-  $("renalMenuView").className=isVanco(d)?"theme-vanco-"+currentVancoMethod:"theme-sec-renal";
-  $("rmTitle").textContent=isVanco(d)?"Modified renal dose — "+vancoMethodLabel():"Modified renal dose";
-  $("rmTag").textContent=CAT_SINGULAR[d.c];
-  $("rmName").textContent=d.n;
-  $("rmRoute").innerHTML=linesHTML(d.r,"maintenance dose");
-  var grid=$("renalChoiceGrid");
-  grid.innerHTML="";
-  for(var i=0;i<RENAL_MODES.length;i++){
-    var btn=document.createElement("button");
-    btn.className="choice-box theme-mode-"+RENAL_MODES[i].id;btn.type="button";
-    btn.setAttribute("data-renal-mode",RENAL_MODES[i].id);
-    btn.innerHTML='<span class="choice-title"></span>';
-    btn.querySelector(".choice-title").textContent=RENAL_MODES[i].title;
-    btn.addEventListener("click",function(){openRenalMode(this.getAttribute("data-renal-mode"));});
-    grid.appendChild(btn);
-  }
-  showOnly("renalMenuView");
-}
 function openRenalMode(mode){
   currentSection="renal";
   currentRenalMode=mode;
   renalStatus="none";
   var d=currentDrug;
   var titles={none:"Modified renal dose — No haemodialysis",
-    ihd:"Modified renal dose — Intermittent haemodialysis",
-    crrt:"Modified renal dose — CRRT (continuous renal replacement therapy)"};
+    ihd:"Haemodialysis dose",
+    crrt:"CRRT dose"};
   $("sectionView").className="theme-mode-"+mode;
   $("sTag").textContent=CAT_SINGULAR[d.c];
   $("sName").textContent=d.n;
   $("sRoute").innerHTML=linesHTML(d.r,"maintenance dose");
-  var modeTitles={none:"No haemodialysis",ihd:"Intermittent haemodialysis",
-    crrt:"CRRT (continuous renal replacement therapy)"};
   $("sTitle").textContent=isVanco(d)
-    ?"Modified renal dose — "+vancoMethodLabel()+" — "+modeTitles[mode]
+    ?titles[mode]+" — "+vancoMethodLabel()
     :titles[mode];
   $("result").style.display="none";
   $("calcError").style.display="none";
@@ -3375,13 +3350,17 @@ function openSection(section){
     if(!currentVancoMethod)currentVancoMethod="crcl";
     if(section==="standard"||section==="standard-a"){openVancoStandard("a");return;}
     if(section==="standard-b"){openVancoStandard("b");return;}
-    if(section==="renal"){openRenalMenu();return;}
+    if(section==="renal"){openRenalMode("none");return;}
+    if(section==="ihd"){openRenalMode("ihd");return;}
+    if(section==="crrt"){openRenalMode("crrt");return;}
     /* TDM keeps the method it was opened from, so Back returns to
        that method's boxes and the title names the method. */
   }else{
     currentVancoMethod=null;
   }
-  if(section==="renal"){openRenalMenu();return;}
+  if(section==="renal"){openRenalMode("none");return;}
+  if(section==="ihd"){openRenalMode("ihd");return;}
+  if(section==="crrt"){openRenalMode("crrt");return;}
   currentSection=section;
   currentRenalMode=null;
   var d=currentDrug;
@@ -5624,13 +5603,6 @@ $("navBackBtn").addEventListener("click",function(){
     if(currentView==="dsSystemView"){openDs();}
     else{showOnly("homeView");}
   }else if(currentView==="sectionView"){
-    if(currentDrug&&currentSection==="renal"&&currentRenalMode){openRenalMenu();}
-    else if(isVanco(currentDrug)&&currentVancoMethod){
-      openVancoMethodMenu(currentVancoMethod);
-    }
-    else if(currentDrug){openDrug(currentDrug.id);}
-    else{showOnly("homeView");}
-  }else if(currentView==="renalMenuView"){
     if(isVanco(currentDrug)&&currentVancoMethod){
       openVancoMethodMenu(currentVancoMethod);
     }
@@ -5825,7 +5797,7 @@ $("offlineBtn").addEventListener("click",function(){
        text are carried into the downloaded file. */
     var cloneBody=clone.querySelector("body");
     if(cloneBody){cloneBody.className="home-active";}
-    var viewIds=["homeView","categoryView","mdroView","mdroPseudoView","mdroDetailView","dsView","dsSystemView","dsDiseaseView","scoresView","scoreDetailView","referencesView","detailView","vancoMethodView","renalMenuView","sectionView"];
+    var viewIds=["homeView","categoryView","mdroView","mdroPseudoView","mdroDetailView","dsView","dsSystemView","dsDiseaseView","scoresView","scoreDetailView","referencesView","detailView","vancoMethodView","sectionView"];
     for(var vi2=0;vi2<viewIds.length;vi2++){
       var vv=clone.querySelector("#"+viewIds[vi2]);
       if(vv)vv.style.display=(viewIds[vi2]==="homeView")?"flex":"none";
