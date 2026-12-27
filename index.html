@@ -3872,6 +3872,66 @@ $("mdroOpenBtn").addEventListener("click",openMdro);
    catheter-related infection, candidiasis, MRSA, vertebral
    osteomyelitis, prosthetic joint infection and febrile neutropenia. */
 function g(id,t){return [id,t];}
+/* Shared Disease-Specific content: one source, clear differences.
+   HAP and VAP keep separate outer boxes; Pyelonephritis and
+   Complicated UTI share the IDSA 2025 complicated-UTI framework. */
+function hapVapBase(isHap){
+  var lines=[
+   ["One of: ",g("piptazo","Piperacillin / Tazobactam")],
+   ["or ",g("cefepime","Cefepime")],
+   ["or ",g("levofloxacin","Levofloxacin")],
+   ["or ",g("imipenem","Imipenem / Cilastatin")],
+   ["or ",g("meropenem","Meropenem")]
+  ];
+  if(isHap){
+    lines.push(["If ",g("vancomycin-iv","Vancomycin")," or ",g("linezolid","Linezolid")," is added for MRSA cover, the base may instead be ",g("ceftazidime","Ceftazidime"),", ",g("aztreonam","Aztreonam")," or ",g("ciprofloxacin","Ciprofloxacin")]);
+  }else{
+    lines.push(["If ",g("vancomycin-iv","Vancomycin")," or ",g("linezolid","Linezolid")," is added for MRSA cover, the base may instead be ",g("ceftazidime","Ceftazidime")," or ",g("aztreonam","Aztreonam")]);
+  }
+  return [["Empiric base — cover S. aureus, Pseudomonas and other Gram-negatives"],lines];
+}
+function hapVapSecond(isVap){
+  var lines=[
+   ["From a different class than the base, e.g. ",g("ciprofloxacin","Ciprofloxacin")," or ",g("levofloxacin","Levofloxacin")," (if base is not a fluoroquinolone)"],
+   ["or ",g("gentamicin","Gentamicin")],
+   ["or ",g("gentamicin","Tobramycin")],
+   ["or ",g("amikacin","Amikacin")]
+  ];
+  if(isVap){
+    lines.push(["or, only with high local resistance and local expertise: ",g("colistin","Colistin")," or ",g("polymyxinb","Polymyxin B")]);
+  }
+  lines.push(["Never an aminoglycoside as the sole anti-pseudomonal agent"]);
+  lines.push(["Avoid 2 beta-lactams; ",g("aztreonam","Aztreonam")," only if no other option"]);
+  return [["Second anti-pseudomonal agent"],lines];
+}
+var HAP_VAP_DURATION=[["Duration and de-escalation"],[
+   ["7-day course for most HAP/VAP, guided by clinical response"],
+   ["De-escalate on culture results and clinical improvement rather than continuing fixed broad therapy"],
+   ["Procalcitonin plus clinical criteria may guide discontinuation"],
+   ["Do not use the Clinical Pulmonary Infection Score (CPIS) alone to decide discontinuation"]
+]];
+var UTI_SHARED=[
+  [["Sepsis, initial IV classes preferred (IDSA 2025)"],[
+   ["Third- or fourth-generation cephalosporin (",g("ceftriaxone","Ceftriaxone")," or ",g("cefepime","Cefepime"),")"],
+   ["or carbapenem (",g("meropenem","Meropenem"),")"],
+   ["or ",g("piptazo","Piperacillin / Tazobactam")],
+   ["or fluoroquinolone (",g("ciprofloxacin","Ciprofloxacin")," or ",g("levofloxacin","Levofloxacin"),")"],
+   ["Rather than newer agents or older aminoglycosides first; by the four-step assessment"]
+  ]],
+  [["No sepsis, IV"],[
+   ["Cephalosporin, ",g("piptazo","Piperacillin / Tazobactam")," or fluoroquinolone preferred"],
+   ["Rather than carbapenem, newer agents or aminoglycoside first"]
+  ]],
+  [["No sepsis, oral"],[
+   ["Fluoroquinolone or ",g("tmpsmx","Trimethoprim / Sulfamethoxazole")," preferred, if susceptible"],
+   ["Alternative: ",g("amoxclav","Amoxicillin / Clavulanate")," or an oral cephalosporin"]
+  ]],
+  [["Switch and duration if improving"],[
+   ["Switch IV to oral when improving, able to take oral therapy, and an effective oral option is available"],
+   ["Fluoroquinolone: 5–7 days"],
+   ["Non-fluoroquinolone: 7 days"]
+  ]]
+];
 var DS_SYSTEMS=[
 {id:"cns",title:"Central nervous system (CNS)",diseases:[
  {id:"meningitis",title:"Meningitis",sections:[
@@ -4067,17 +4127,11 @@ var DS_SYSTEMS=[
    ["Initially continue standard antibacterial therapy"],
   ]],
   [["High-severity CAP in hospital — corticosteroid"],[
-   ["Consider a corticosteroid plus antibiotics for 4–7 days, or until discharge if sooner (NICE NG250)"],
-   ["Consider starting with IV hydrocortisone"],
-   ["If hydrocortisone is unsuitable, consider dexamethasone by the most appropriate route"],
-   ["Severe CAP with shock: corticosteroid suggested (ERS/ESICM/ESCMID/ALAT)"],
-   ["American Thoracic Society (ATS) focused update: systemic corticosteroids are suggested for adult inpatients with severe CAP, excluding severe influenza pneumonia; corticosteroids are recommended against in non-severe inpatient CAP"],
-   ["Avoid corticosteroid plus fluoroquinolone coadministration (UK Medicines and Healthcare products Regulatory Agency [MHRA] advice noted by NICE)"],
-   ["Evidence is cleanest for hydrocortisone in severe CAP; CAPE COD excluded influenza and septic shock at enrolment"],
-   ["Do not use for non-severe CAP"],
-   ["Exclude or seek specialist advice in influenza or other viral CAP, uncontrolled diabetes, and immunocompromise not covered by the recommendation"],
-   ["Monitor glucose; hyperglycaemia is common"],
-   ["Methylprednisolone (ESCAPe) was negative and is not presented as equivalent to hydrocortisone"],
+   ["Consider a corticosteroid plus antibiotics for 4–7 days, or until discharge if sooner (NICE NG250); ATS: suggested in severe inpatient CAP, not in non-severe CAP"],
+   ["Start with IV hydrocortisone; if unsuitable, dexamethasone by the most appropriate route"],
+   ["Severe CAP with shock: corticosteroid suggested"],
+   ["Avoid or seek specialist advice: influenza or other viral CAP, uncontrolled diabetes, immunocompromise not covered by the recommendation"],
+   ["Avoid corticosteroid plus fluoroquinolone coadministration (MHRA advice noted by NICE); monitor glucose"],
   ]],
   [["Duration / de-escalation"],[
    ["Reassess extended-spectrum cover at 48 hours"],
@@ -4087,14 +4141,7 @@ var DS_SYSTEMS=[
   ]],
  ]},
  {id:"hap",title:"Hospital-acquired pneumonia (HAP)",sections:[
-  [["Empiric base — cover S. aureus, Pseudomonas and other Gram-negatives"],[
-   ["One of: ",g("piptazo","Piperacillin / Tazobactam")],
-   ["or ",g("cefepime","Cefepime")],
-   ["or ",g("levofloxacin","Levofloxacin")],
-   ["or ",g("imipenem","Imipenem / Cilastatin")],
-   ["or ",g("meropenem","Meropenem")],
-   ["If ",g("vancomycin-iv","Vancomycin")," or ",g("linezolid","Linezolid")," is added for MRSA cover, the base may instead be ",g("ceftazidime","Ceftazidime"),", ",g("aztreonam","Aztreonam")," or ",g("ciprofloxacin","Ciprofloxacin")],
-  ]],
+  hapVapBase(true),
   [["Add MRSA cover only if"],[
    ["IV antibiotics within 90 days"],
    ["or unit MRSA prevalence >20% or unknown"],
@@ -4106,30 +4153,11 @@ var DS_SYSTEMS=[
    ["or structural lung disease (bronchiectasis / cystic fibrosis)"],
    ["or high mortality risk"],
   ]],
-  [["Second anti-pseudomonal agent"],[
-   ["From a different class than the base, e.g. ",g("ciprofloxacin","Ciprofloxacin")," or ",g("levofloxacin","Levofloxacin")," (if base is not a fluoroquinolone)"],
-   ["or ",g("gentamicin","Gentamicin")],
-   ["or ",g("gentamicin","Tobramycin")],
-   ["or ",g("amikacin","Amikacin")],
-   ["Never an aminoglycoside as the sole anti-pseudomonal agent"],
-   ["Avoid 2 beta-lactams; ",g("aztreonam","Aztreonam")," only if no other option"],
-  ]],
-  [["Duration and de-escalation"],[
-   ["7-day course for most HAP/VAP, guided by clinical response"],
-   ["De-escalate on culture results and clinical improvement rather than continuing fixed broad therapy"],
-   ["Procalcitonin plus clinical criteria may guide discontinuation"],
-   ["Do not use the Clinical Pulmonary Infection Score (CPIS) alone to decide discontinuation"],
-  ]],
+  hapVapSecond(false),
+  HAP_VAP_DURATION,
  ]},
  {id:"vap",title:"Ventilator-associated pneumonia (VAP)",sections:[
-  [["Empiric base — cover S. aureus, Pseudomonas and other Gram-negatives"],[
-   ["One of: ",g("piptazo","Piperacillin / Tazobactam")],
-   ["or ",g("cefepime","Cefepime")],
-   ["or ",g("levofloxacin","Levofloxacin")],
-   ["or ",g("imipenem","Imipenem / Cilastatin")],
-   ["or ",g("meropenem","Meropenem")],
-   ["If ",g("vancomycin-iv","Vancomycin")," or ",g("linezolid","Linezolid")," is added for MRSA cover, the base may instead be ",g("ceftazidime","Ceftazidime")," or ",g("aztreonam","Aztreonam")],
-  ]],
+  hapVapBase(false),
   [["Add MRSA cover only if"],[
    ["IV antibiotics within 90 days"],
    ["or unit MRSA prevalence above the unit-chosen threshold within 10–20%, or unknown"],
@@ -4144,21 +4172,8 @@ var DS_SYSTEMS=[
    ["or ≥10% of Gram-negative isolates resistant to the base agent"],
    ["or unit where local susceptibility data are unavailable"],
   ]],
-  [["Second anti-pseudomonal agent"],[
-   ["From a different class than the base, e.g. ",g("ciprofloxacin","Ciprofloxacin")," or ",g("levofloxacin","Levofloxacin")," (if base is not a fluoroquinolone)"],
-   ["or ",g("gentamicin","Gentamicin")],
-   ["or ",g("gentamicin","Tobramycin")],
-   ["or ",g("amikacin","Amikacin")],
-   ["or, only with high local resistance and local expertise: ",g("colistin","Colistin")," or ",g("polymyxinb","Polymyxin B")],
-   ["Never an aminoglycoside as the sole anti-pseudomonal agent"],
-   ["Avoid 2 beta-lactams; ",g("aztreonam","Aztreonam")," only if no other option"],
-  ]],
-  [["Duration and de-escalation"],[
-   ["7-day course for most HAP/VAP, guided by clinical response"],
-   ["De-escalate on culture results and clinical improvement rather than continuing fixed broad therapy"],
-   ["Procalcitonin plus clinical criteria may guide discontinuation"],
-   ["Do not use the Clinical Pulmonary Infection Score (CPIS) alone to decide discontinuation"],
-  ]],
+  hapVapSecond(true),
+  HAP_VAP_DURATION,
  ]},
  {id:"aspiration",title:"Aspiration pneumonia",sections:[
   [["Preferred"],[
@@ -4361,27 +4376,7 @@ var DS_SYSTEMS=[
    ["Pyelonephritis is assessed within the complicated UTI framework"],
    ["Four-step assessment: severity/sepsis, resistance risk, patient-specific factors, local antibiogram for sepsis"],
   ]],
-  [["Sepsis, initial IV classes preferred"],[
-   ["Third- or fourth-generation cephalosporin (",g("ceftriaxone","Ceftriaxone")," or ",g("cefepime","Cefepime"),")"],
-   ["or carbapenem (",g("meropenem","Meropenem"),")"],
-   ["or ",g("piptazo","Piperacillin / Tazobactam")],
-   ["or fluoroquinolone (",g("ciprofloxacin","Ciprofloxacin")," or ",g("levofloxacin","Levofloxacin"),")"],
-   ["Rather than newer agents or older aminoglycosides first"],
-  ]],
-  [["No sepsis, IV"],[
-   ["Cephalosporin, ",g("piptazo","Piperacillin / Tazobactam")," or fluoroquinolone preferred"],
-   ["Rather than carbapenem, newer agents or aminoglycoside first"],
-  ]],
-  [["No sepsis, oral"],[
-   ["Fluoroquinolone or ",g("tmpsmx","Trimethoprim / Sulfamethoxazole")," preferred, if susceptible"],
-   ["Alternative: ",g("amoxclav","Amoxicillin / Clavulanate")," or an oral cephalosporin"],
-  ]],
-  [["Switch and duration if improving"],[
-   ["Switch IV to oral when improving, able to take oral therapy, and an effective oral option is available"],
-   ["Fluoroquinolone: 5–7 days"],
-   ["Non-fluoroquinolone: 7 days"],
-  ]],
- ]},
+ ].concat(UTI_SHARED)},
  {id:"cuti",title:"Complicated urinary tract infection (UTI) / Urosepsis",sections:[
   [["Four-step assessment"],[
    ["(1) Severity of illness / sepsis"],
@@ -4389,33 +4384,14 @@ var DS_SYSTEMS=[
    ["(3) Patient-specific considerations (allergy, prior cultures and antibiotics, comorbidity)"],
    ["(4) Local antibiogram — applied for patients with sepsis"],
   ]],
-  [["Sepsis, initial IV classes preferred (IDSA 2025)"],[
-   ["Third- / fourth-generation cephalosporin (",g("ceftriaxone","Ceftriaxone")," or ",g("cefepime","Cefepime"),")"],
-   ["or carbapenem (",g("meropenem","Meropenem"),")"],
-   ["or ",g("piptazo","Piperacillin / Tazobactam")],
-   ["or fluoroquinolone (",g("ciprofloxacin","Ciprofloxacin")," or ",g("levofloxacin","Levofloxacin"),")"],
-   ["Rather than newer agents or older aminoglycosides first; by the four-step assessment"],
-  ]],
-  [["No sepsis, IV"],[
-   ["Cephalosporin, ",g("piptazo","Piperacillin / Tazobactam")," or fluoroquinolone preferred"],
-   ["Rather than carbapenem, newer agents or aminoglycoside first"],
-  ]],
-  [["No sepsis, oral"],[
-   ["Fluoroquinolone or ",g("tmpsmx","Trimethoprim / Sulfamethoxazole")," preferred, if susceptible"],
-   ["Alternative: ",g("amoxclav","Amoxicillin / Clavulanate")," or an oral cephalosporin"],
-  ]],
-  [["Switch and duration if improving"],[
-   ["Switch IV to oral when improving, able to take oral therapy, and an effective oral option is available"],
-   ["Fluoroquinolone: 5–7 days"],
-   ["Non-fluoroquinolone: 7 days"],
-  ]],
+ ].concat(UTI_SHARED).concat([
   [["After antimicrobial susceptibility testing (AST)"],[
    ["Review empiric ",g("cefepime","Cefepime")," / ",g("piptazo","Piperacillin / Tazobactam")],
    ["If ESBL is confirmed, avoid ",g("cefepime","Cefepime")],
    [g("piptazo","Piperacillin / Tazobactam")," is not therapy for invasive or outside-urinary-tract ESBL infection, even if susceptible"],
    ["Complicated urinary tract infection only: ",g("piptazo","Piperacillin / Tazobactam")," may be an alternative only if the patient is not critically ill and has no concomitant bacteraemia (see MDRO — ESBL)"],
   ]],
- ]},
+ ])},
  {id:"cauti",title:"Catheter-associated urinary tract infection (UTI)",sections:[
   [["Guideline position"],[
    ["IDSA catheter-associated UTI guideline names no empiric regimen"],
@@ -4572,19 +4548,14 @@ var DS_SYSTEMS=[
    ["Low risk: do not add empiric antifungal therapy"],
   ]],
   [["Bundle cores (Surviving Sepsis Campaign 2026)"],[
-   ["Screen acutely ill or high-risk patients with NEWS, NEWS2, MEWS or SIRS rather than qSOFA alone"],
-   ["Measure lactate; remeasure within 2–4 hours if initial lactate is >2 mmol/L"],
+   ["Screen with NEWS, NEWS2, MEWS or SIRS, not qSOFA alone; measure lactate, remeasure within 2–4 hours if >2 mmol/L"],
    ["Blood cultures before antibiotics if this does not substantially delay therapy"],
-   ["Broad-spectrum antibiotics within 1 hour for septic shock or probable/definite sepsis"],
-   ["Within 3 hours for possible sepsis without shock if concern persists after rapid assessment"],
-   ["For sepsis-induced hypoperfusion or septic shock: at least 30 mL/kg IV crystalloid within the first 3 hours; calculate by actual body weight, or adjusted/ideal body weight if body mass index (BMI) >30 kg/m²"],
-   ["Balanced crystalloids are suggested over 0.9% saline"],
-   ["Initial mean arterial pressure (MAP) target: 65 mmHg"],
-   ["Age 65 years or older with septic shock: initial MAP range 60–65 mmHg is suggested over higher ranges"],
-   ["Norepinephrine is first-line vasopressor; do not delay starting it peripherally while awaiting central access"],
-   ["Prolonged beta-lactam infusion for maintenance, after an initial loading dose, is recommended over bolus administration"],
-   ["Avoid routine empiric anaerobic or antifungal cover when risk is low; use patient-specific risk factors"],
-   ["Source control as soon as medically and logistically practical, ideally within 6 hours"],
+   ["Broad-spectrum antibiotics within 1 hour for septic shock or probable/definite sepsis; within 3 hours for possible sepsis without shock if concern persists"],
+   ["Sepsis-induced hypoperfusion or septic shock: at least 30 mL/kg IV crystalloid within 3 hours (actual body weight; adjusted/ideal if body mass index (BMI) >30 kg/m²); balanced crystalloids suggested over 0.9% saline"],
+   ["Initial mean arterial pressure (MAP) target 65 mmHg; age 65 years or older with septic shock: 60–65 mmHg suggested"],
+   ["Norepinephrine first-line; do not delay starting it peripherally while awaiting central access"],
+   ["Prolonged beta-lactam infusion for maintenance, after an initial loading dose"],
+   ["Source control as soon as practical, ideally within 6 hours; no routine empiric anaerobic or antifungal cover when risk is low"],
   ]],
  ]},
  {id:"clabsi",title:"Central line-associated bloodstream infection (CLABSI)",sections:[
@@ -4630,37 +4601,25 @@ var DS_SYSTEMS=[
    ["No preference among them"],
   ]],
   [["Alternative"],[
-   [g("fluconazole","Fluconazole")," only if:"],
-   ["Not critically ill and fluconazole resistance unlikely (non-neutropenic)"],
-   ["or not critically ill with no prior azole exposure (neutropenic)"],
+   [g("fluconazole","Fluconazole")," only if not critically ill and fluconazole resistance unlikely (non-neutropenic), or no prior azole exposure (neutropenic)"],
   ]],
-  [["Step-down controls"],[
-   ["To ",g("fluconazole","Fluconazole")," only if all of:"],
-   ["Clinically stable"],
-   ["and isolate susceptible"],
-   ["and repeat blood cultures negative"],
-   ["[[IDSA]] IDSA: transition usually within 5–7 days if all controls above are met"],
-   ["ECMM/ISHAM/ASM global candidiasis guideline 2025: oral step-down after at least 5 days of echinocandin only if haemodynamically stable, blood cultures have cleared, the patient is non-neutropenic, the source is controlled, oral therapy is tolerated, and the isolate is azole-susceptible"],
-   ["[[ESCMID]] ESCMID 2012: oral switch after 10 days of IV therapy in a stable non-neutropenic patient with a susceptible species"],
-   ["Persistent neutropenia: ",g("fluconazole","Fluconazole")," step-down only if stable, isolate susceptible, and bloodstream clearance documented"],
+  [["Step-down to fluconazole — only if all of"],[
+   ["Clinically stable, isolate susceptible, repeat blood cultures negative, source controlled, and oral therapy tolerated"],
+   ["[[IDSA]] IDSA: transition usually within 5–7 days"],
+   ["[[ESCMID]] ESCMID: oral switch after 10 days of IV therapy — later than IDSA, so source choice changes timing"],
+   ["Persistent neutropenia: only if stable, susceptible, and bloodstream clearance documented"],
   ]],
   [["Catheter removal"],[
-   ["[[IDSA]] IDSA: remove the indwelling central venous catheter as early as possible when it is the presumed source and removal is safe"],
-   ["ECMM/ISHAM/ASM global candidiasis guideline 2025: remove the central venous catheter as early as possible, within 48–72 hours, when it is the presumed source and removal is safe"],
-   ["[[ESCMID]] ESCMID 2012: removal of indwelling catheters is strongly recommended"],
-   ["If the catheter cannot be removed: ",g("amphotericin","lipid-based amphotericin B")," or an echinocandin preferred over an azole"],
+   ["Remove the central venous catheter as early as possible (global guideline: within 48–72 hours) when it is the presumed source and removal is safe"],
+   ["If it cannot be removed: ",g("amphotericin","lipid-based amphotericin B")," or an echinocandin preferred over an azole"],
   ]],
   [["Eye examination"],[
-   ["[[IDSA]] IDSA 2016: dilated retinal examination in candidaemia"],
-   ["ECMM/ISHAM/ASM global candidiasis guideline 2025: targeted dilated fundoscopy for ocular symptoms, persistent candidaemia, immunosuppression, or a patient unable to report visual symptoms"],
+   ["[[IDSA]] IDSA: dilated retinal examination in candidaemia"],
+   ["Global guideline: targeted dilated fundoscopy only for ocular symptoms, persistent candidaemia, immunosuppression, or inability to report visual symptoms"],
   ]],
   [["Cultures and duration"],[
-   ["[[IDSA]] Follow-up blood cultures daily or every other day until clearance (IDSA)"],
-   ["ECMM/ISHAM/ASM global candidiasis guideline 2025: daily blood cultures; if cultures remain positive on day 5, search again for an uncontrolled source or metastatic focus"],
-   ["[[ESCMID]] ESCMID 2012: one blood culture per day until negativity"],
-   ["[[IDSA]] Without metastatic complications: treat for at least 14 days after the first negative blood culture / documented clearance (IDSA)"],
-   ["ECMM/ISHAM/ASM global candidiasis guideline 2025: without metastatic complications, treat for 14 days after the first negative blood culture"],
-   ["and until symptoms attributable to candidaemia have resolved"],
+   ["Follow-up blood cultures daily or every other day until clearance; if still positive on day 5, search again for an uncontrolled source or metastatic focus"],
+   ["Without metastatic complications: at least 14 days after the first negative blood culture, and until symptoms have resolved"],
   ]],
  ]},
  {id:"sab",title:"S. aureus bacteraemia",sections:[
