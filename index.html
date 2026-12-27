@@ -744,6 +744,13 @@
   #mdroDetailView .panel ul{margin:0 0 4px;padding-left:20px;line-height:1.6}
   #mdroDetailView .panel li{margin-bottom:7px}
   .mdro-note{font-size:.9rem;color:var(--muted);margin:0 0 14px}
+  /* Small reserve note under the MDRO boxes (ESBL / AmpC): deliberately
+     smaller and quieter than the regimen boxes, so it does not compete
+     with Preferred / Alternative / Avoid. */
+  .mdro-reserve-note{font-size:.82rem;line-height:1.45;color:var(--muted);
+    margin:12px 2px 0}
+  .mdro-reserve-note .mdro-reserve-item{margin-top:7px}
+  .mdro-reserve-note .mdro-reserve-item:first-of-type{margin-top:3px}
   /* Every MDRO page: A Preferred (green), B Alternative (blue) and
      C Bridging (rose, where it exists) are clearly separate colour
      boxes in that order, the same on all nine pages; Avoid, where a
@@ -3560,7 +3567,9 @@ var MDRO=[
   "Piperacillin-tazobactam for invasive infection, even if susceptible — cUTI alternative only.",
   "uUTI: doxycycline and amoxicillin-clavulanate.",
   "Bacteraemia oral step-down: nitrofurantoin, fosfomycin, amoxicillin-clavulanate, doxycycline and omadacycline.",
-  "Cephamycins (cefoxitin, cefotetan) are not suggested for ESBL-E infection; cefmetazole data are encouraging but it is not available for clinical use in the United States and is under trial comparison with meropenem for ESBL-producing Enterobacterales (ESBL-E) bacteraemia."]},
+  "Cephamycins (cefoxitin, cefotetan) are not suggested for ESBL-E infection; cefmetazole data are encouraging but it is not available for clinical use in the United States and is under trial comparison with meropenem for ESBL-producing Enterobacterales (ESBL-E) bacteraemia."],
+ note:[
+  "Preferentially reserve for carbapenem-resistant organisms or polymicrobial infections with carbapenem-resistant organisms:\nAztreonam-avibactam\nCeftazidime-avibactam\nMeropenem-vaborbactam\nImipenem-cilastatin-relebactam\nCeftolozane-tazobactam\nCefiderocol\nExample: Ceftolozane-tazobactam for coinfection with difficult-to-treat resistance (DTR) Pseudomonas aeruginosa and ESBL-producing Enterobacterales."]},
 {id:"ampc",title:"AmpC",full:"AmpC Beta-Lactamase",abbr:"AmpC",
  preferred:[
   "Invasive infection — moderate-risk AmpC species (E. cloacae complex, K. aerogenes, C. freundii, H. alvei):\n[[IDSA]] Cefepime is preferred for moderate-risk AmpC producers if the cefepime MIC is ≤8 mcg/mL (susceptible or susceptible dose-dependent range), provided an extended-spectrum beta-lactamase (ESBL) or its gene have not been identified (IDSA 2026; earlier guidance restricted cefepime to MIC ≤2 mcg/mL). If an ESBL or its gene is identified, use a carbapenem instead — see Alternative below. First / loading dose: 2 g IV stat dose over 30 minutes · Then — maintenance dose: 2 g IV q8h over 3 hours.\n[[STANFORD]] Stanford maintenance infusion: 2 g IV q8h over 3–4 hours.",
@@ -3574,7 +3583,12 @@ var MDRO=[
  avoid:[
   "Ceftriaxone, cefotaxime and ceftazidime for invasive moderate-risk AmpC infection, even if susceptible (~20% resistance emergence on treatment).",
   "Exception — not a reason to start ceftriaxone: if ceftriaxone was already started empirically for a non-severe infection and the patient is improving with adequate source control, continuing ceftriaxone to complete the course may be reasonable (IDSA 2026).",
-  "Piperacillin-tazobactam is not suggested for invasive moderate-risk AmpC infection."]},
+  "Piperacillin-tazobactam is not suggested for invasive moderate-risk AmpC infection."],
+ note:[
+  "Preferentially reserve for carbapenem-resistant organisms:\nAztreonam-avibactam\nCeftazidime-avibactam\nImipenem-cilastatin-relebactam\nMeropenem-vaborbactam\nCefiderocol",
+  "Cefepime-enmetazobactam: preferentially reserve for ESBL-producing Enterobacterales or organisms co-producing AmpC and ESBL enzymes.",
+  "Ceftolozane-tazobactam is not suggested for AmpC-producing Enterobacterales infection. Polymicrobial difficult-to-treat resistance (DTR) Pseudomonas aeruginosa plus AmpC-producing Enterobacterales: it may be considered to minimise exposure to multiple agents, with close clinical monitoring.",
+  "Gepotidacin is not suggested for uUTI caused by AmpC-producing Enterobacterales in the absence of confirmed susceptibility testing — susceptibility data are sparse and elevated MICs have been reported among common AmpC-producing Enterobacterales isolates."]},
 {id:"kpc",title:"CRE — KPC",full:"Carbapenem-Resistant Enterobacterales — Klebsiella pneumoniae Carbapenemase",abbr:"CRE — KPC",
  preferred:[
   "Invasive infection: Meropenem-vaborbactam 4 g IV q8h over 3 hours — or Ceftazidime-avibactam 2.5 g IV q8h over 3 hours — or Imipenem-cilastatin-relebactam 1.25 g IV q6h over 30 minutes. On-treatment resistance: ceftazidime-avibactam ~10%, vs <3% for meropenem-vaborbactam and imipenem-relebactam.",
@@ -3784,6 +3798,14 @@ function openMdroDetail(id){
     }
     if(m.avoid&&m.avoid.length){
       html+=mdroBox("Avoid","mdro-avoid",m.avoid);
+    }
+    if(m.note&&m.note.length){
+      html+='<div class="mdro-reserve-note"><b>Note:</b>';
+      for(var n=0;n<m.note.length;n++){
+        html+='<div class="mdro-reserve-item">'
+          +linesHTML(m.note[n],"maintenance dose")+"</div>";
+      }
+      html+="</div>";
     }
   }
   if(html.indexOf("src-line")>-1||html.indexOf("src-inline")>-1){
