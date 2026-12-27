@@ -1636,14 +1636,22 @@ var DRUGS = [
  std:"200 mg IV/PO q24h.",
  bands:[[0,9999,"200 mg IV/PO q24h — no renal dose adjustment"]],
  ihd:"No change", crrt:"No change", hep:null, other:""},
-{id:"gentamicin",n:"Gentamicin / Tobramycin",c:"antibiotic",r:"IV — Conventional dosing. Use adjusted body weight in obesity (body mass index (BMI) ≥30)",special:"amino-gt",
+{id:"gentamicin",n:"Gentamicin",c:"antibiotic",r:"IV — Conventional dosing. Use adjusted body weight in obesity (body mass index (BMI) ≥30)",special:"amino-gt",
  std:"Conventional (traditional) dosing for Gram-negative infections: CrCl >60 → 1.7 mg/kg IV q8h. Levels: peak drawn 30 minutes after the end of infusion, trough before the next dose.",
  bands:[[61,9999,"1.7 mg/kg IV q8h — peak 30 min after the end of infusion of 3rd dose, trough before 4th dose"],[40,60,"1.7 mg/kg IV q12h — peak 30 min after the end of infusion of 2nd dose, trough before 3rd dose"],[30,39,"1.7 mg/kg IV q24h — peak 30 min after the end of infusion of 2nd dose, trough before 3rd dose"],[20,29,"1.7 mg/kg IV q24h — peak 30 min after the end of infusion of 2nd dose, trough before 3rd dose"],[0,19,"2 mg/kg IV load stat dose, then dose by level — redose when level <1 mcg/mL (non-dialysis CrCl <20 / AKI). Peak 30 min after the end of infusion of 1st dose, trough before 2nd dose"]],
  ihd:"First / loading dose: 2 mg/kg IV stat dose · Then — modified renal (maintenance) dose: 1.5 mg/kg post-HD. Redose when the 4-hour post-HD level is <1 mcg/mL — or by pre-HD level: level <1 mcg/mL (mild urinary tract infection [UTI]), level <2–3 mcg/mL (moderate–severe UTI), level <3–5 mcg/mL (severe Gram-negative infection). Peak 30 min after the end of infusion of 1st dose",
  crrt:"3 mg/kg IV loading dose stat dose, then 1.5–2.5 mg/kg IV q24–48h. Adjust dose based on the indication and the targeted peak and trough level. Peak 30 min after the end of infusion of 2nd dose, trough before 3rd dose",
  bandNote:"AKI: use the load-then-dose-by-level approach (lowest band) in acute kidney injury even if the calculated CrCl is \u226520 mL/min — in non-dialysis CrCl <20 / AKI, redose when level <1 mcg/mL. That redose threshold is separate from the IHD thresholds (4-hour post-HD level <1 mcg/mL, or pre-HD levels by indication — see the IHD page). CrCl exactly 60: conventional Appendix B writes >60 and 40–59, so 60 itself is not named; this app assigns exactly 60 to the 40–60 conventional band. Extended-interval Appendix A1 writes \u226560, so exactly 60 is q24h in that separate regimen — do not combine the two regimens.",
  timing:"IHD: give post-HD. Peak 30 min after the end of infusion of the 1st dose; check levels before redosing (see dose).",
- hep:null, other:"[[STANFORD]] Endocarditis synergy dosing (Stanford Appendix C; not Gram-negative conventional dosing): CrCl >60: 1 mg/kg IV q8h (peak 30 min after end of infusion of 3rd dose, trough before 4th) · 40–59: 1 mg/kg IV q12h (peak after 2nd, trough before 3rd) · 30–39: 1 mg/kg IV q24h (peak after 1st, trough before 2nd) · 20–29: 1 mg/kg IV q24h (peak after 1st, trough before 2nd) · <20/AKI: 1 mg/kg IV stat dose then dose by level · IHD: 1 mg/kg IV q48–72h, redose when pre/post-HD level <1 mcg/mL · CRRT: 1 mg/kg IV q24h then by level. CrCl exactly 60 mL/min is not named in the synergy bands above (they state >60 and 40–59) — confirm the interval with Infectious Diseases / pharmacy; do not borrow the conventional-dosing assignment for exactly 60. Target peak 3–4 mcg/mL, trough <1 mcg/mL; consult Infectious Diseases / cardiology. [[IDSA]] Once-daily regimens (IDSA AMR): uncomplicated urinary tract infection (uUTI) single dose gentamicin/tobramycin 5 mg/kg IV once; complicated urinary tract infection (cUTI) gentamicin/tobramycin 7 mg/kg IV once, subsequent doses by pharmacokinetic evaluation.",doseTable:true},
+ hep:null, other:"[[STANFORD]] Endocarditis synergy dosing (Stanford Appendix C; not Gram-negative conventional dosing): CrCl >60: 1 mg/kg IV q8h (peak 30 min after end of infusion of 3rd dose, trough before 4th) · 40–59: 1 mg/kg IV q12h (peak after 2nd, trough before 3rd) · 30–39: 1 mg/kg IV q24h (peak after 1st, trough before 2nd) · 20–29: 1 mg/kg IV q24h (peak after 1st, trough before 2nd) · <20/AKI: 1 mg/kg IV stat dose then dose by level · IHD: 1 mg/kg IV q48–72h, redose when pre/post-HD level <1 mcg/mL · CRRT: 1 mg/kg IV q24h then by level. CrCl exactly 60 mL/min is not named in the synergy bands above (they state >60 and 40–59) — confirm the interval with Infectious Diseases / pharmacy; do not borrow the conventional-dosing assignment for exactly 60. Target peak 3–4 mcg/mL, trough <1 mcg/mL; consult Infectious Diseases / cardiology. [[IDSA]] Once-daily regimens (IDSA AMR): uncomplicated urinary tract infection (uUTI) single dose gentamicin 5 mg/kg IV once; complicated urinary tract infection (cUTI) gentamicin 7 mg/kg IV once, subsequent doses by pharmacokinetic evaluation. [[STANFORD]] Difference from tobramycin: cystic fibrosis exacerbation dosing in Stanford is tobramycin 7\u201310 mg/kg IV q24h \u2014 see Tobramycin; endocarditis synergy above is gentamicin in the Stanford Gram-positive endocarditis pathway.",doseTable:true},
+{id:"tobramycin",n:"Tobramycin",c:"antibiotic",r:"IV — Conventional dosing. Use adjusted body weight in obesity (body mass index (BMI) ≥30)",special:"amino-gt",
+ std:"Conventional (traditional) dosing for Gram-negative infections: CrCl >60 → 1.7 mg/kg IV q8h. Levels: peak drawn 30 minutes after the end of infusion, trough before the next dose.",
+ bands:[[61,9999,"1.7 mg/kg IV q8h — peak 30 min after the end of infusion of 3rd dose, trough before 4th dose"],[40,60,"1.7 mg/kg IV q12h — peak 30 min after the end of infusion of 2nd dose, trough before 3rd dose"],[30,39,"1.7 mg/kg IV q24h — peak 30 min after the end of infusion of 2nd dose, trough before 3rd dose"],[20,29,"1.7 mg/kg IV q24h — peak 30 min after the end of infusion of 2nd dose, trough before 3rd dose"],[0,19,"2 mg/kg IV load stat dose, then dose by level — redose when level <1 mcg/mL (non-dialysis CrCl <20 / AKI). Peak 30 min after the end of infusion of 1st dose, trough before 2nd dose"]],
+ ihd:"First / loading dose: 2 mg/kg IV stat dose · Then — modified renal (maintenance) dose: 1.5 mg/kg post-HD. Redose when the 4-hour post-HD level is <1 mcg/mL — or by pre-HD level: level <1 mcg/mL (mild urinary tract infection [UTI]), level <2–3 mcg/mL (moderate–severe UTI), level <3–5 mcg/mL (severe Gram-negative infection). Peak 30 min after the end of infusion of 1st dose",
+ crrt:"3 mg/kg IV loading dose stat dose, then 1.5–2.5 mg/kg IV q24–48h. Adjust dose based on the indication and the targeted peak and trough level. Peak 30 min after the end of infusion of 2nd dose, trough before 3rd dose",
+ bandNote:"AKI: use the load-then-dose-by-level approach (lowest band) in acute kidney injury even if the calculated CrCl is \u226520 mL/min — in non-dialysis CrCl <20 / AKI, redose when level <1 mcg/mL. That redose threshold is separate from the IHD thresholds (4-hour post-HD level <1 mcg/mL, or pre-HD levels by indication — see the IHD page). CrCl exactly 60: conventional Appendix B writes >60 and 40–59, so 60 itself is not named; this app assigns exactly 60 to the 40–60 conventional band. Extended-interval Appendix A1 writes \u226560, so exactly 60 is q24h in that separate regimen — do not combine the two regimens.",
+ timing:"IHD: give post-HD. Peak 30 min after the end of infusion of the 1st dose; check levels before redosing (see dose).",
+ hep:null, other:"[[IDSA]] Once-daily regimens (IDSA AMR): uncomplicated urinary tract infection (uUTI) single dose tobramycin 5 mg/kg IV once; complicated urinary tract infection (cUTI) tobramycin 7 mg/kg IV once, subsequent doses by pharmacokinetic evaluation. [[IDSA]] Difference from gentamicin: difficult-to-treat resistance Pseudomonas aeruginosa (DTR-P. aeruginosa) \u2014 IDSA names tobramycin once daily as the aminoglycoside alternative (cUTI, and outside the urinary tract only with a newer beta-lactam if no beta-lactam is active); gentamicin is not named there. [[STANFORD]] Cystic fibrosis exacerbation: tobramycin 7\u201310 mg/kg IV q24h (Stanford). Endocarditis synergy: Stanford Appendix C heading reads Gentamicin/Tobramycin, but its Gram-positive endocarditis pathway names gentamicin only \u2014 see Gentamicin; do not substitute tobramycin mg-per-mg without Infectious Diseases / pharmacy.",doseTable:true},
 {id:"amikacin",n:"Amikacin",c:"antibiotic",r:"IV — Conventional dosing. Use adjusted body weight in obesity (body mass index (BMI) ≥30)",special:"amino-ak",
  std:"Conventional (traditional) dosing for Gram-negative infections: CrCl >60 → 7.5 mg/kg IV q12h or 5 mg/kg IV q8h.",
  bands:[[61,9999,"7.5 mg/kg IV q12h or 5 mg/kg IV q8h — peak 30 min after the end of infusion of 3rd dose, trough before 4th dose"],[40,60,"5–7.5 mg/kg IV q12h — peak 30 min after the end of infusion of 2nd dose, trough before 3rd dose"],[30,39,"5–7.5 mg/kg IV q24h — peak 30 min after the end of infusion of 2nd dose, trough before 3rd dose"],[20,29,"5–7.5 mg/kg IV q24h — peak 30 min after the end of infusion of 2nd dose, trough before 3rd dose"],[0,19,"5 mg/kg IV load stat dose, then dose by level — peak 30 min after the end of infusion of 1st dose, trough before 2nd dose"]],
@@ -2599,6 +2607,7 @@ var STD_BELOW_OVERRIDE={
   "fidaxomicin":"",
   "tedizolid":"",
   "gentamicin":"Conventional (traditional) dosing for Gram-negative infections.",
+  "tobramycin":"Conventional (traditional) dosing for Gram-negative infections.",
   "amikacin":"Conventional (traditional) dosing for Gram-negative infections.",
   "eravacycline":"",
   "imipenem-relebactam":"",
@@ -2726,6 +2735,8 @@ var ALT_RENAL={
     [0,9,"Prophylaxis (both groups): 200 mg PO once daily"]]},
   "gentamicin":{main:"Conventional dosing",bands:[
     [0,9999,"If acute kidney injury (AKI): 2 mg/kg IV load stat dose, then dose by level — redose when level <1 mcg/mL"]]},
+  "tobramycin":{main:"Conventional dosing",bands:[
+    [0,9999,"If acute kidney injury (AKI): 2 mg/kg IV load stat dose, then dose by level — redose when level <1 mcg/mL"]]},
   "amikacin":{main:"Conventional dosing",bands:[
     [0,9999,"If acute kidney injury (AKI): 5 mg/kg IV load stat dose, then dose by level"]]},
   "fosfomycin":{bands:[
@@ -2761,7 +2772,7 @@ var NO_RENAL_EXTRA={
 
 /* ================= CALCULATOR ================= */
 var sex=null;
-var WEIGHT_BASIS={"gentamicin":1,"amikacin":1,"acyclovir-iv":1,"foscarnet":1,"ganciclovir":1,"daptomycin":1,"tmpsmx":1};
+var WEIGHT_BASIS={"gentamicin":1,"tobramycin":1,"amikacin":1,"acyclovir-iv":1,"foscarnet":1,"ganciclovir":1,"daptomycin":1,"tmpsmx":1};
 /* The calculator exists ONLY on the "No dialysis" page. Intermittent
    haemodialysis and CRRT have their own pages that show the dose directly,
    with no age / weight / creatinine fields and no calculation. */
@@ -3099,7 +3110,7 @@ function renderGrid(){
   var q=$("search").value.trim().toLowerCase();
   var grid=$("grid");grid.innerHTML="";var shown=0;
   var list=sortedDrugs(activeCat);
-  var ALIASES={"piptazo":"pip-tazo piperacillin tazobactam zosyn tazocin","tmpsmx":"tmp-smx tmp/smx co-trimoxazole cotrimoxazole trimethoprim sulfamethoxazole bactrim septrin","amoxclav":"amoxicillin clavulanate co-amoxiclav augmentin","ampsulb":"ampicillin sulbactam unasyn","peng":"penicillin g","vancomycin-iv":"vanco vancomycin iv","vancomycin-po":"vanco vancomycin oral po","ceftazavi":"ceftazidime avibactam","gentamicin":"gentamicin tobramycin","amphotericin":"amphotericin b liposomal ambisome","metronidazole":"flagyl","ceftazavi":"ceftazidime avibactam avycaz","ceftolozane":"ceftolozane tazobactam zerbaxa","meropenem-vaborbactam":"vabomere","imipenem-relebactam":"recarbrio","sulbactam-durlobactam":"xacduro","aztreonam-avibactam":"emblaveo","cefepime-enmetazobactam":"exblifep","plazomicin":"zemdri","eravacycline":"xerava","colistin":"colistimethate","cefiderocol":"fetroja"};
+  var ALIASES={"piptazo":"pip-tazo piperacillin tazobactam zosyn tazocin","tmpsmx":"tmp-smx tmp/smx co-trimoxazole cotrimoxazole trimethoprim sulfamethoxazole bactrim septrin","amoxclav":"amoxicillin clavulanate co-amoxiclav augmentin","ampsulb":"ampicillin sulbactam unasyn","peng":"penicillin g","vancomycin-iv":"vanco vancomycin iv","vancomycin-po":"vanco vancomycin oral po","ceftazavi":"ceftazidime avibactam","gentamicin":"gentamicin","tobramycin":"tobramycin","amphotericin":"amphotericin b liposomal ambisome","metronidazole":"flagyl","ceftazavi":"ceftazidime avibactam avycaz","ceftolozane":"ceftolozane tazobactam zerbaxa","meropenem-vaborbactam":"vabomere","imipenem-relebactam":"recarbrio","sulbactam-durlobactam":"xacduro","aztreonam-avibactam":"emblaveo","cefepime-enmetazobactam":"exblifep","plazomicin":"zemdri","eravacycline":"xerava","colistin":"colistimethate","cefiderocol":"fetroja"};
   for(var i=0;i<list.length;i++){var d=list[i];
     if(q&&d.n.toLowerCase().indexOf(q)===-1
         &&(ALIASES[d.id]||"").indexOf(q)===-1)continue;
@@ -3185,6 +3196,9 @@ var TDM={
   "gentamicin":{
     target:"Peak by indication (Gram-negative conventional dosing) — life-threatening: 8–10 mcg/mL · serious: 6–8 mcg/mL · urinary tract infection: 4–6 mcg/mL. Trough: <1–2 mcg/mL. Exception — endocarditis synergy dosing: target peak 3–4 mcg/mL, trough <1 mcg/mL (not the Gram-negative peaks above).",
     timing:"Conventional dosing: peak 30 minutes after the end of infusion, trough immediately before the next dose. Which dose to sample around depends on the CrCl band, IHD or CRRT — see the Modified renal dose page."},
+  "tobramycin":{
+    target:"Peak by indication (Gram-negative conventional dosing) — life-threatening: 8–10 mcg/mL · serious: 6–8 mcg/mL · urinary tract infection: 4–6 mcg/mL. Trough: <1–2 mcg/mL.",
+    timing:"Conventional dosing: peak 30 minutes after the end of infusion, trough immediately before the next dose. Which dose to sample around depends on the CrCl band, IHD or CRRT — see the Modified renal dose page."},
   "amikacin":{
     target:"Peak by indication — life-threatening: 25–30 mcg/mL · serious: 20–25 mcg/mL · urinary tract infection: 15–20 mcg/mL. Trough: <4–8 mcg/mL.",
     timing:"Conventional dosing: peak 30 minutes after the end of infusion, trough immediately before the next dose. Which dose to sample around depends on the CrCl band, IHD or CRRT — see the Modified renal dose page."},
@@ -3215,7 +3229,10 @@ var TDM={
 var EXTENDED_INTERVAL={
   "gentamicin":{
     dose:"7 mg/kg IV over 30 minutes",
-    level:"Plot the gentamicin / tobramycin level directly on the Hartford nomogram."},
+    level:"Plot the gentamicin level directly on the Hartford nomogram."},
+  "tobramycin":{
+    dose:"7 mg/kg IV over 30 minutes",
+    level:"Plot the tobramycin level directly on the Hartford nomogram."},
   "amikacin":{
     dose:"15 mg/kg IV over 30 minutes",
     level:"Divide the amikacin level by 2, then plot the result on the Hartford nomogram."}
@@ -4118,7 +4135,7 @@ function hapVapSecond(isVap){
   var lines=[
    ["From a different class than the base, e.g. ",g("ciprofloxacin","Ciprofloxacin")," or ",g("levofloxacin","Levofloxacin")," (if base is not a fluoroquinolone)"],
    ["or ",g("gentamicin","Gentamicin")],
-   ["or ",g("gentamicin","Tobramycin")],
+   ["or ",g("tobramycin","Tobramycin")],
    ["or ",g("amikacin","Amikacin")]
   ];
   if(isVap){
