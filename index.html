@@ -597,33 +597,46 @@
   .brand-img{width:min(340px,52vw);width:var(--brand-w)}
   .developed-by{margin-top:clamp(4px,1svh,10px);
     font-size:clamp(.76rem,2svh,.85rem)}
-  /* Offline copy and Feedback together as one centred pair directly
-     under the Developed by line, above the category boxes — Offline
-     copy (left) downloads one self-contained HTML copy that works
-     without internet; Feedback (right) opens WhatsApp. */
+  /* Offline copy, Share app and Feedback together as one centred trio
+     directly under the Developed by line, above the category boxes —
+     Offline copy (left) downloads one self-contained HTML copy that
+     works without internet; Share app (centre) opens the phone's own
+     share sheet for the app link, or copies the link where there is
+     no share sheet; Feedback (right) opens WhatsApp. */
   .home-actions{display:flex;justify-content:center;gap:8px;
     margin-top:clamp(6px,1.1svh,10px)}
-  #offlineBtn,#contactBtn{
-    display:inline-flex;align-items:center;justify-content:center;
-    flex:0 1 118px;min-height:2.25rem;padding:5px 14px;border-radius:999px;cursor:pointer;
+  #offlineBtn,#shareBtn,#contactBtn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    flex:1 1 0;max-width:148px;min-width:0;min-height:2.25rem;padding:5px 10px;border-radius:999px;cursor:pointer;
     background:var(--surface);border:1.5px solid var(--line);color:var(--teal-dark);
     font:inherit;font-size:.84rem;font-weight:800;line-height:1.2;
     white-space:nowrap;text-decoration:none;box-shadow:var(--shadow)}
   /* Feedback wears its own crimson — completely different from every
      other home box (blue Antibiotics, green Antifungals, purple
      Antivirals, navy MDRO, brown Disease-Specific, teal Scores,
-     slate References, white Offline copy). */
+     slate References, white Offline copy, gold Share app). */
   #contactBtn{background:#b42318;border-color:#b42318;color:#fff}
+  /* Share app wears its own bright gold with dark text — a colour no
+     other home box uses, so the three pills are each a different
+     colour: white Offline copy, gold Share app, crimson Feedback. */
+  #shareBtn{background:#f2b705;border-color:#f2b705;color:#17263d}
+  #shareBtn svg{width:15px;height:15px;flex:none}
+  @media (max-width:430px){
+    #offlineBtn,#shareBtn,#contactBtn{padding:5px 7px;font-size:.79rem;gap:5px}
+    #shareBtn svg{width:14px;height:14px}
+  }
   @media (max-width:359px){
-    #offlineBtn,#contactBtn{padding:5px 10px;font-size:.8rem}
+    #offlineBtn,#shareBtn,#contactBtn{padding:5px 5px;font-size:.74rem;gap:4px}
+    #shareBtn svg{width:13px;height:13px}
   }
   @media (prefers-color-scheme:dark){#offlineBtn{color:var(--teal)}}
-  #offlineBtn:active,#contactBtn:active{filter:brightness(.94)}
-  #offlineBtn:focus-visible,#contactBtn:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+  #offlineBtn:active,#shareBtn:active,#contactBtn:active{filter:brightness(.94)}
+  #offlineBtn:focus-visible,#shareBtn:focus-visible,#contactBtn:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
   #offlineBtn[disabled]{opacity:.55;cursor:default}
   /* Inside the downloaded offline copy there is nothing to install and
      nothing left to download, so both controls stay hidden there and
-     the Disclaimer shows in full. */
+     the Disclaimer shows in full. Share app stays: it shares the
+     online app link, which is exactly what a colleague needs. */
   html[data-offline-copy="1"] #installCard,
   html[data-offline-copy="1"] #offlineBtn{display:none !important}
   #homeView .cat-grid{margin:0;flex:1 1 0;min-height:40px;max-height:118px}
@@ -655,7 +668,7 @@
     .brand{--brand-w:min(260px,44vw,17svh)}
     .developed-by{margin-top:4px}
     .home-actions{margin-top:5px}
-    #offlineBtn,#contactBtn{min-height:2.1rem}
+    #offlineBtn,#shareBtn,#contactBtn{min-height:2.1rem}
     #homeView .cat-grid,#homeView .home-pair{min-height:42px}
     #homeView .home-wide{min-height:34px;max-height:42px}
     #homeView #disclaimerWrap{min-height:50px}
@@ -665,7 +678,7 @@
     .brand{--brand-w:min(220px,42vw,16svh)}
     .developed-by{margin-top:3px;font-size:.72rem}
     .home-actions{margin-top:4px}
-    #offlineBtn,#contactBtn{min-height:2rem;font-size:.78rem}
+    #offlineBtn,#shareBtn,#contactBtn{min-height:2rem;font-size:.78rem}
     #homeView .cat-grid,#homeView .home-pair{min-height:38px}
     #homeView .home-wide{min-height:32px;max-height:38px}
     #homeView #disclaimerWrap{min-height:46px}
@@ -682,7 +695,7 @@
     .brand{--brand-w:min(220px,52vw,20svh)}
     .developed-by{margin-top:3px;font-size:.72rem}
     .home-actions{margin-top:5px}
-    #offlineBtn,#contactBtn{min-height:2rem;font-size:.78rem}
+    #offlineBtn,#shareBtn,#contactBtn{min-height:2rem;font-size:.78rem}
     #homeView .cat-grid{min-height:34px}
     #homeView .home-pair{min-height:38px}
     #homeView .home-wide{min-height:28px;max-height:34px}
@@ -1060,9 +1073,11 @@
       <p class="developed-by">Developed by: <b>Ashraf Heikal</b></p>
       <div class="home-actions">
         <button id="offlineBtn" type="button" title="Download an offline copy of CritiABX" aria-label="Download an offline copy of CritiABX">Offline copy</button>
+        <button id="shareBtn" type="button" title="Share CritiABX" aria-label="Share CritiABX"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.7 6.8-4.2M8.6 13.3l6.8 4.2"/></svg>Share app</button>
         <a id="contactBtn" href="https://wa.me/966565052932" target="_blank" rel="noopener noreferrer" title="Feedback on WhatsApp" aria-label="Feedback on WhatsApp">Feedback</a>
       </div>
       <p id="offlineMsg" role="alert" hidden style="margin:6px auto 0;max-width:92%;background:var(--amber-soft);color:var(--amber);border-radius:9px;padding:8px 11px;font-size:.85rem;font-weight:700;line-height:1.45"></p>
+      <p id="shareMsg" role="status" hidden style="margin:6px auto 0;max-width:92%;background:var(--teal-soft);color:var(--teal-dark);border-radius:9px;padding:8px 11px;font-size:.85rem;font-weight:700;line-height:1.45;overflow-wrap:anywhere"></p>
     </header>
     <div class="cat-grid">
       <button class="cat-box theme-antibiotic" type="button" data-open-cat="antibiotic">
@@ -5898,8 +5913,65 @@ $("installLater").addEventListener("click",function(){
 });
 setTimeout(function(){installReady=true;updateInstallCard();},900);
 
+/* Share app button, centred under the Developed by line between
+   Offline copy and Feedback: it opens the phone's own share sheet
+   (WhatsApp, Telegram, Gmail, Copy link, ...) carrying the app name,
+   slogan, Developed by line and the public app link. Where the
+   browser has no share sheet, the link is copied instead and a short
+   confirmation shows under the pills; if copying is blocked too, the
+   link itself is shown so it can be copied by hand. Cancelling the
+   share sheet does nothing. The link shared is always the public
+   CritiABX link below, never the address of the page it was tapped
+   on, so it works the same from the installed app, the offline copy
+   and any browser. */
+var SHARE_URL="https://educationsaftey-tech.github.io/Critiabx/";
+var SHARE_TEXT="CritiABX \u2014 Critical Care Antimicrobial Intelligence\nDeveloped by: Ashraf Heikal";
+var shareMsgTimer=null;
+function showShareMsg(text){
+  var m=$("shareMsg");
+  m.textContent=text;m.hidden=false;
+  if(shareMsgTimer)clearTimeout(shareMsgTimer);
+  shareMsgTimer=setTimeout(function(){m.hidden=true;m.textContent="";},5000);
+}
+function copyShareLink(){
+  function done(){showShareMsg("Link copied \u2014 paste it anywhere to share CritiABX.");}
+  function fail(){showShareMsg("Copy this link to share CritiABX: "+SHARE_URL);}
+  function legacyCopy(){
+    try{
+      var ta=document.createElement("textarea");
+      ta.value=SHARE_URL;ta.setAttribute("readonly","");
+      ta.style.position="fixed";ta.style.opacity="0";
+      document.body.appendChild(ta);ta.select();
+      var ok=document.execCommand("copy");
+      ta.remove();
+      if(ok)done();else fail();
+    }catch(e){fail();}
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(SHARE_URL).then(done,legacyCopy);
+  }else{
+    legacyCopy();
+  }
+}
+$("shareBtn").addEventListener("click",function(){
+  if(navigator.share){
+    navigator.share({
+      title:"CritiABX \u2014 Critical Care Antimicrobial Intelligence",
+      text:SHARE_TEXT,
+      url:SHARE_URL
+    }).catch(function(e){
+      /* The reader closed the share sheet: nothing to do. Any other
+         failure falls back to copying the link. */
+      if(e&&e.name==="AbortError")return;
+      copyShareLink();
+    });
+  }else{
+    copyShareLink();
+  }
+});
+
 /* Offline copy button, centred under the Developed by line beside
-   Feedback: it downloads ONE self-contained HTML file holding the
+   Share app and Feedback: it downloads ONE self-contained HTML file holding the
    whole app —
    every drug, section, calculator, the divided lines and the
    Disclaimer — with both images embedded in the file itself, so the
@@ -5995,10 +6067,10 @@ $("offlineBtn").addEventListener("click",function(){
       var pid=clonePressed[pi2].getAttribute("data-unit")||clonePressed[pi2].getAttribute("data-cp-bili-unit")||clonePressed[pi2].getAttribute("data-cp-alb-unit");
       clonePressed[pi2].setAttribute("aria-pressed",(pid==="mgdl"||pid==="gdl")?"true":"false");
     }
-    var clearIds=["result","calcError","scoreResult","scoreError","scoreWarn","cpResult","cpError","offlineMsg"];
+    var clearIds=["result","calcError","scoreResult","scoreError","scoreWarn","cpResult","cpError","offlineMsg","shareMsg"];
     for(var ci2=0;ci2<clearIds.length;ci2++){
       var cc=clone.querySelector("#"+clearIds[ci2]);
-      if(cc){cc.style.display="none";cc.textContent="";if(clearIds[ci2]==="offlineMsg"){cc.hidden=true;}}
+      if(cc){cc.style.display="none";cc.textContent="";if(clearIds[ci2]==="offlineMsg"||clearIds[ci2]==="shareMsg"){cc.hidden=true;}}
     }
     var card=clone.querySelector("#installCard");
     if(card)card.setAttribute("hidden","");
