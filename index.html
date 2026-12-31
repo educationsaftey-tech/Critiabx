@@ -3114,17 +3114,18 @@ var BMI_FIXED_DOSE={
   "amoxclav":{dose:"875/125 mg PO q8h\nor 2000/125 mg extended-release (XR) PO twice daily",
     note:"Do not double 875 mg tablets — clavulanate would be excessive. If creatinine clearance (CrCl) is low, the Modified renal dose applies."},
   "caspofungin":{dose:"70 mg IV stat dose, then 50–70 mg IV q24h",
-    note:"70 mg/day: serious infection, or body weight >80 kg in critical illness. Child-Pugh B: 35 mg IV q24h — see Modified hepatic dose."},
-  "cefepime":{dose:"Up to 2 g IV q8h, extended infusion",
+    note:"70 mg/day may be considered in serious infection. One pharmacokinetic study suggests 70 mg/day if body weight >80 kg in critical illness. Child-Pugh B: 35 mg IV q24h — see Modified hepatic dose."},
+  "cefepime":{dose:"Up to 2 g IV q8h over 3–4 hours (extended infusion)",
     note:"Ceiling dose — critically ill or high creatinine clearance (CrCl). If CrCl is low, the Modified renal dose applies."},
-  "ceftazidime":{dose:"Up to 2 g IV q8h, extended infusion",
-    note:"Ceiling dose. If creatinine clearance (CrCl) is low, the Modified renal dose applies."},
+  "ceftazidime":{dose:"Up to 2 g IV q8h over 3–4 hours (extended infusion)",
+    note:"Ceiling dose — extended infusion preferred if critically ill or creatinine clearance (CrCl) is high. If CrCl is low, the Modified renal dose applies."},
   "ceftriaxone":{dose:"2 g IV q12–24h",
-    note:"If albumin ≤2.5 and response is poor, consider an alternative."},
+    note:"If severe hypoalbuminaemia (albumin ≤2.5 g/dL) and response is poor, consider alternative therapy."},
   "clindamycin":{dose:"IV: 600 mg q6h or 900 mg q8h\nPO: 450–600 mg q6h or 600–900 mg q8h"},
-  "meropenem":{dose:"Up to 2 g IV q8h, extended infusion"},
-  "piptazo":{dose:"Up to 4.5 g IV q8h, extended infusion\nor 4.5 g IV q6h",
-    note:"Ceiling dose. If creatinine clearance (CrCl) is low, the Modified renal dose applies."}
+  "meropenem":{dose:"Up to 2 g IV q8h over 3 hours (extended infusion)",
+    note:"Ceiling dose — particularly if critically ill. If creatinine clearance (CrCl) is low, the Modified renal dose applies."},
+  "piptazo":{dose:"Up to 4.5 g IV q8h over 4 hours (extended infusion)\nor 4.5 g IV q6h over 30 minutes\nCreatinine clearance (CrCl) 100–<150 mL/min: up to 4.5 g IV q6h over 4 hours (extended infusion)",
+    note:"Ceiling dose. If creatinine clearance (CrCl) is low, the Modified renal dose applies. Caution: at minimum inhibitory concentration (MIC) 16 mg/L and CrCl 150 mL/min, these regimens may be insufficient."}
 };
 function hasBmiStandardBox(d){
   return !!d&&(isObesityDrug(d)||!!BMI_FIXED_DOSE[d.id]);
