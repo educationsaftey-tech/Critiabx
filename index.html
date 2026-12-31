@@ -406,6 +406,66 @@
   .std-special p:last-child{margin-bottom:0}
   .std-special .if-label{font-weight:800;color:var(--t-deep)}
   .std-note{margin:11px 0 0;font-size:.94rem;line-height:1.55;color:var(--muted)}
+  /* The 25 obesity drugs: the small BMI ≥30 box sits FIRST on the
+     Standard dose page, solid orange so it cannot be missed. For
+     the 15 calculated drugs, tapping it opens the dose calculator
+     directly underneath it; the Standard dose for BMI <30 follows
+     below, unchanged, while the calculator is closed, opening the
+     calculator hides it so only the BMI ≥30 calculation is shown,
+     and closing the calculator brings it back. */
+  .bmi-obesity-btn{display:grid;grid-template-columns:1fr auto;column-gap:8px;
+    width:100%;text-align:left;font:inherit;color:#fff;background:#c2410c;
+    border:2px solid #9a3412;border-radius:10px;padding:9px 12px;margin:0 0 10px;
+    cursor:pointer;box-shadow:var(--shadow)}
+  .bmi-obesity-btn:active{filter:brightness(.94)}
+  .bmi-obesity-btn:focus-visible{outline:3px solid #9a3412;outline-offset:2px}
+  .bmi-obesity-main{display:block;grid-column:1;font-size:1.18rem;font-weight:800;line-height:1.1}
+  /* The Tap to calculate / adjusted body weight / interval-by-CrCl
+     line and the scope line under it are a very small note, so the
+     BMI ≥30 box and the Standard dose (BMI <30) box below it both
+     fit on the page without scrolling. Wording unchanged. */
+  .bmi-obesity-sub{display:block;grid-column:1;font-size:.78rem;font-weight:600;line-height:1.3;margin-top:2px}
+  .bmi-obesity-scope{display:block;grid-column:1;font-size:.78rem;font-weight:600;line-height:1.3;margin-top:2px}
+  .bmi-obesity-chev{grid-column:2;grid-row:1/span 3;align-self:center;font-size:1.35rem;font-weight:700;
+    line-height:1;transition:transform .15s ease}
+  /* The fixed-dose drugs: the same small orange BMI ≥30 box, but as
+     a plain dose box (no calculator — the dose is fixed), first on
+     the Standard dose page (Ciprofloxacin: on the CRRT page only),
+     with the Standard dose (BMI <30) box below it unchanged. The
+     condition under the dose is a very small note, like the
+     calculator box's scope line. */
+  .bmi-obesity-box{color:#fff;background:#c2410c;border:2px solid #9a3412;
+    border-radius:10px;padding:9px 12px;margin:0 0 10px;box-shadow:var(--shadow)}
+  .bmi-obesity-box .bmi-obesity-main{font-size:1.18rem}
+  .bmi-obesity-dose{display:block;font-size:1.05rem;font-weight:700;line-height:1.3;margin-top:2px}
+  .bmi-obesity-note{display:block;font-size:.78rem;font-weight:600;line-height:1.3;margin-top:3px}
+  /* Labels inside the orange box stay white on orange. */
+  #sectionView .panel .bmi-obesity-box .seq-label,#sectionView .panel .bmi-obesity-box .case-label{color:#fff}
+  /* The Standard dose (BMI <30) box under the orange box is
+     compacted the same way — tighter padding, slightly smaller
+     title and dose — so both boxes show without scrolling where
+     the dose text allows. No other drug's Standard dose box
+     changes, and no wording, dose or number changes. */
+  .non-bmi-dose .std-condition{border-radius:10px;padding:9px 12px;margin:0 0 8px}
+  .non-bmi-dose .std-condition .cond-title{font-size:1rem;margin:0 0 4px;line-height:1.25}
+  .non-bmi-dose .std-condition .cond-dose{font-size:.98rem;line-height:1.35}
+  .non-bmi-dose>p{font-size:.85rem;line-height:1.35;margin:0}
+  .bmi-obesity-btn[aria-expanded="true"] .bmi-obesity-chev{transform:rotate(90deg)}
+  @media (prefers-reduced-motion:reduce){.bmi-obesity-chev{transition:none}}
+  /* The calculator opened from the orange box: white panel with an
+     orange frame, so it reads as part of that box, not as the renal
+     page. Its Check Dose and selected sex / unit buttons are orange
+     for the same reason. */
+  #bmiCalcSlot .calc{background:var(--surface);border:2px solid #c2410c;
+    box-shadow:none;margin:0 0 14px;scroll-margin-top:76px}
+  #bmiCalcSlot .calc h2{color:#9a3412}
+  @media (prefers-color-scheme:dark){
+    #bmiCalcSlot .calc h2{color:#fdba74}}
+  #sectionView #bmiCalcSlot .check-btn{background:#c2410c}
+  #sectionView #bmiCalcSlot .seg button[aria-pressed="true"]{background:#c2410c}
+  #sectionView #bmiCalcSlot input:focus,
+  #sectionView #bmiCalcSlot select:focus{
+    outline-color:#c2410c;border-color:#c2410c}
   /* ---------- Administration-route division ----------
      Two ways to give a dose, divided by whether the loading dose is
      the same for both ways:
@@ -1283,7 +1343,7 @@
     filter:brightness(1.06) saturate(1.05);opacity:1;
     box-shadow:0 0 0 3px var(--surface),0 0 0 6px var(--t-solid),var(--shadow)}
 </style>
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0b1f4d"></head>
+</head>
 <body class="home-active">
 <main>
   <!-- ============ BACK / HOME (every page except home) ============ -->
@@ -2988,6 +3048,105 @@ var STD_BELOW_OVERRIDE={
   "valganciclovir":"Induction duration 14–21 days. Take with food; tablets should not be broken or crushed. Boxed warning: haematologic toxicity, impairment of fertility, fetal toxicity, mutagenesis and carcinogenesis. Avoid if absolute neutrophil count (ANC) <500 cells/mcL, platelets <25,000 cells/mcL, or haemoglobin <8 g/dL. Frequent complete blood count (CBC) with differential and platelet counts."
 };
 
+/* ================= BMI ≥30 BOX — THE 25 OBESITY DRUGS =================
+   Small orange box FIRST on the Standard dose page, then the
+   Standard dose (BMI <30) box below it unchanged.
+   - The 15 calculated drugs (OBESITY_BASIS, Stanford SHC
+     Antimicrobial Dosing Guide for Obesity, last approval
+     15 May 2025): tapping the box opens the same dose calculator
+     as the Modified renal dose page directly underneath it and
+     hides the BMI <30 dose while it is open; tapping again closes
+     it and brings the BMI <30 dose back. No dose, weight basis,
+     CrCl band or number changes — only where the calculator can
+     be opened from. Vancomycin's box sits on the CrCl Based
+     Standard dose — Intermittent doses page only: the AUC Based
+     pathway has no CrCl calculator (Bayesian AUC-guided, settled)
+     and the Continuous infusion page keeps its own loading dose;
+     both keep their existing obesity loading boxes unchanged.
+   - The 9 fixed-dose drugs below plus Ciprofloxacin on the CRRT
+     page only (no general obesity dose — critically ill on CRRT
+     only): the box states the fixed / ceiling dose, each
+     alternative on its own line, with its condition as a small
+     note. Where the renal dose governs, the note says so, so the
+     ceiling is never read as overriding a low CrCl. Caspofungin
+     has no Modified renal, Haemodialysis or CRRT box; its
+     Child-Pugh B dose stays in Modified hepatic dose.
+   Sources are the adopted ones only — Stanford Obesity Guide for
+   the obesity doses, IDSA AMR / Stanford General Guide where the
+   existing Standard dose text already names them. Nothing new is
+   invented and no reference is added: the Obesity Guide is
+   already in References. */
+var BMI_CALC_BOX={
+  "acyclovir-iv":{sub:"Tap to calculate the dose — adjusted body weight (or ideal body weight), interval by creatinine clearance (CrCl)",
+    scope:"Without haemodialysis or CRRT"},
+  "amikacin":{sub:"Tap to calculate the dose — adjusted body weight, interval by creatinine clearance (CrCl)",
+    scope:"Conventional Gram-negative dosing, without haemodialysis or CRRT"},
+  "gentamicin":{sub:"Tap to calculate the dose — adjusted body weight, interval by creatinine clearance (CrCl)",
+    scope:"Conventional Gram-negative dosing, without haemodialysis or CRRT"},
+  "tobramycin":{sub:"Tap to calculate the dose — adjusted body weight, interval by creatinine clearance (CrCl)",
+    scope:"Conventional Gram-negative dosing, without haemodialysis or CRRT"},
+  "amphotericin":{sub:"Tap to calculate the dose — adjusted body weight; total body weight if life-threatening / critically ill",
+    scope:"Caution at doses >5 mg/kg/day. No renal dose adjustment"},
+  "colistin":{sub:"Tap to calculate the dose — fixed dose by creatinine clearance (CrCl), maximum 360 mg/day",
+    scope:"Without haemodialysis or CRRT"},
+  "daptomycin":{sub:"Tap to calculate the dose — adjusted body weight, interval by creatinine clearance (CrCl)",
+    scope:"Without haemodialysis or CRRT"},
+  "fluconazole":{sub:"Tap to calculate the dose — candidiasis on total body weight, dose by creatinine clearance (CrCl)",
+    scope:"Without haemodialysis or CRRT"},
+  "flucytosine":{sub:"Tap to calculate the dose — ideal body weight, interval by creatinine clearance (CrCl)",
+    scope:"No haemodialysis or CRRT dose is stated"},
+  "foscarnet":{sub:"Tap to calculate the dose — adjusted body weight, dose by adjusted creatinine clearance (CrCl) in mL/min/kg",
+    scope:"Without haemodialysis or CRRT"},
+  "ganciclovir":{sub:"Tap to calculate the dose — adjusted body weight, interval by creatinine clearance (CrCl)",
+    scope:"Without haemodialysis or CRRT"},
+  "polymyxinb":{sub:"Tap to calculate the dose — consider adjusted body weight, especially at the upper end of the dosing range",
+    scope:"No renal dose adjustment — CRRT: no change"},
+  "tmpsmx":{sub:"Tap to calculate the dose — consider adjusted body weight only at doses above 8 mg/kg/day (trimethoprim component)",
+    scope:"Without haemodialysis or CRRT"},
+  "vancomycin-iv":{sub:"Tap to calculate the dose — loading dose on total body weight, maintenance by creatinine clearance (CrCl) / area under the curve (AUC)",
+    scope:"CrCl Based — intermittent doses, without haemodialysis or CRRT"},
+  "voriconazole":{sub:"Tap to calculate the dose — adjusted body weight, with therapeutic drug monitoring (TDM)",
+    scope:"No renal dose adjustment — IV vehicle caution if CrCl <50 mL/min"}
+};
+var BMI_FIXED_DOSE={
+  "amoxicillin":{dose:"1 g PO q8h",
+    note:"Not for mild urinary tract infection or prophylaxis. If creatinine clearance (CrCl) is low, the Modified renal dose applies."},
+  "amoxclav":{dose:"875/125 mg PO q8h\nor 2000/125 mg extended-release (XR) PO twice daily",
+    note:"Do not double 875 mg tablets — clavulanate would be excessive. If creatinine clearance (CrCl) is low, the Modified renal dose applies."},
+  "caspofungin":{dose:"70 mg IV stat dose, then 50–70 mg IV q24h",
+    note:"70 mg/day: serious infection, or body weight >80 kg in critical illness. Child-Pugh B: 35 mg IV q24h — see Modified hepatic dose."},
+  "cefepime":{dose:"Up to 2 g IV q8h, extended infusion",
+    note:"Ceiling dose — critically ill or high creatinine clearance (CrCl). If CrCl is low, the Modified renal dose applies."},
+  "ceftazidime":{dose:"Up to 2 g IV q8h, extended infusion",
+    note:"Ceiling dose. If creatinine clearance (CrCl) is low, the Modified renal dose applies."},
+  "ceftriaxone":{dose:"2 g IV q12–24h",
+    note:"If albumin ≤2.5 and response is poor, consider an alternative."},
+  "clindamycin":{dose:"IV: 600 mg q6h or 900 mg q8h\nPO: 450–600 mg q6h or 600–900 mg q8h"},
+  "meropenem":{dose:"Up to 2 g IV q8h, extended infusion"},
+  "piptazo":{dose:"Up to 4.5 g IV q8h, extended infusion\nor 4.5 g IV q6h",
+    note:"Ceiling dose. If creatinine clearance (CrCl) is low, the Modified renal dose applies."}
+};
+function hasBmiStandardBox(d){
+  return !!d&&(isObesityDrug(d)||!!BMI_FIXED_DOSE[d.id]);
+}
+function bmiCalcBoxHTML(d){
+  var b=BMI_CALC_BOX[d.id]||{};
+  return '<button type="button" class="bmi-obesity-btn" id="bmiCalcBtn"'
+    +' aria-expanded="false" aria-controls="renalCalcSection">'
+    +'<span class="bmi-obesity-main">BMI ≥30</span>'
+    +'<span class="bmi-obesity-sub">'+escHtml(b.sub||"Tap to calculate the dose")+'</span>'
+    +(b.scope?'<span class="bmi-obesity-scope">'+escHtml(b.scope)+'</span>':"")
+    +'<span class="bmi-obesity-chev" aria-hidden="true">›</span>'
+    +"</button>"
+    +'<div id="bmiCalcSlot"></div>';
+}
+function bmiFixedBoxHTML(dose,note){
+  return '<div class="bmi-obesity-box">'
+    +'<span class="bmi-obesity-main">BMI ≥30</span>'
+    +'<span class="bmi-obesity-dose">'+linesHTML(dose,"maintenance dose")+'</span>'
+    +(note?'<span class="bmi-obesity-note">'+escHtml(note)+'</span>':"")
+    +"</div>";
+}
 function cleanStdDose(text){
   return (text||"")
     .replace(/\s*[—-]\s*no renal dose adjustment.*$/i,"")
@@ -3015,6 +3174,18 @@ function standardConditionHTML(d){
   }
   if(!cond){
     cond=isNoRenal(d)?"No renal dose adjustment:":"Standard dose:";
+  }
+  /* The 25 obesity drugs: the small orange BMI ≥30 box sits above
+     this box, so this box names who it is for — BMI <30 — and keeps
+     its own CrCl condition with the dose, so neither condition is
+     lost. The dose text itself is unchanged; special situations
+     (for example Meropenem CNS infection) stay on their own lines
+     below. Ciprofloxacin is the one exception: it has no general
+     obesity dose, so its box sits on the CRRT page only and its
+     Standard dose page is unchanged. */
+  if(hasBmiStandardBox(d)){
+    if(cond!=="Standard dose:")dose=cond.replace(/:$/,"")+": "+dose;
+    cond="Standard dose (BMI <30):";
   }
   /* The condition heading is divided like everything else: a heading
      carrying two facts ("No renal / haemodialysis dose adjustment —
@@ -3151,8 +3322,11 @@ var sex=null;
    height — never entered by hand. */
 var OBESITY_BASIS={"acyclovir-iv":"adjusted","amikacin":"adjusted","gentamicin":"adjusted","tobramycin":"adjusted","amphotericin":"adjusted","colistin":"ideal","daptomycin":"adjusted","fluconazole":"total","flucytosine":"ideal","foscarnet":"adjusted","ganciclovir":"adjusted","polymyxinb":"adjusted","tmpsmx":"adjusted","vancomycin-iv":"total","voriconazole":"adjusted"};
 function isObesityDrug(d){return !!d&&Object.prototype.hasOwnProperty.call(OBESITY_BASIS,d.id);}
-/* Three of the 15 have no renal dose modification, so their obesity
-   calculator sits on the Standard dose page instead of a renal page. */
+/* Three of the 15 have no renal dose modification, so they have no
+   Modified renal dose page: their obesity calculator sits behind
+   the orange BMI ≥30 box on the Standard dose page, and its result
+   is the no-renal-adjustment dose calculated on the obesity weight
+   basis. The other 12 keep the same calculator on both pages. */
 function isObesityStandardCalc(d){return !!d&&(d.id==="amphotericin"||d.id==="polymyxinb"||d.id==="voriconazole");}
 /* The calculator exists ONLY on the "No dialysis" page. Intermittent
    haemodialysis and CRRT have their own pages that show the dose directly,
@@ -3192,12 +3366,23 @@ function updateCalcForDrug(){
   $("calcError").style.display="none";
   $("result").style.display="none";
   var notice=$("noRenalNotice");
-  $("calcH").textContent=obesityStd?"Modified dose in obesity calculator":(noRenal?"Modified renal dose":"Modified renal dose calculator");
+  /* The same calculator, opened from the orange BMI ≥30 box on the
+     Standard dose page of one of the 15 calculated drugs, is titled
+     for that box. On the Modified renal dose page its title is
+     unchanged. */
+  var bmiStandardCalc=obesity&&currentSection==="standard";
+  $("calcH").textContent=bmiStandardCalc?"BMI ≥30 — calculate the dose"
+    :(noRenal?"Modified renal dose":"Modified renal dose calculator");
   var pre=$("calcPreWarn"),preTxt="";
   if(!noRenal&&d){
     if(d.egfrBands)preTxt="FDA label bands for "+d.n+" are by estimated glomerular filtration rate (eGFR) (mL/min/1.73 m², Modification of Diet in Renal Disease [MDRD] formula), not creatinine clearance (CrCl). This calculator estimates eGFR by MDRD from age, sex and creatinine (weight is not used) and bands on that eGFR.";
     else if(d.id==="plazomicin")preTxt="Plazomicin needs two weights — enter total body weight in Weight and ideal body weight (from height) in the ideal-body-weight field. If total body weight is ≥25% above ideal body weight, the calculator doses on adjusted body weight (IBW + 0.4 x (total − IBW)) and estimates CrCl with ideal body weight, as the FDA label requires; otherwise it uses total body weight for both.";
     else if(d.id==="pyrazinamide"||d.id==="ethambutol")preTxt=d.n+" is dosed by LEAN body weight with a maximum cap ("+(d.id==="pyrazinamide"?"2,000":"1,600")+" mg per dose). Enter lean body weight, not total body weight. Note: the entered lean weight is also the weight used in the Cockcroft–Gault CrCl estimate shown, so if total or adjusted weight would give a materially different CrCl, confirm the CrCl band with pharmacy before prescribing.";
+    else if(bmiStandardCalc&&(d.special==="amino-gt"||d.special==="amino-ak"))preTxt="Conventional dosing without haemodialysis or CRRT. For haemodialysis or CRRT, use the Haemodialysis dose / CRRT dose box instead.";
+    else if(bmiStandardCalc&&d.id==="amphotericin")preTxt="No renal dose adjustment. Adjusted body weight in obesity; total body weight in life-threatening infection and/or critical illness, with caution at doses >5 mg/kg/day.";
+    else if(bmiStandardCalc&&d.id==="polymyxinb")preTxt="No renal dose adjustment. No intermittent haemodialysis dose is given; CRRT: no change.";
+    else if(bmiStandardCalc&&d.id==="voriconazole")preTxt="No renal dose adjustment. The IV vehicle (cyclodextrin) accumulates if creatinine clearance (CrCl) <50 mL/min — consider PO below that level unless the benefits of IV use justify the risk.";
+    else if(bmiStandardCalc)preTxt="Without haemodialysis or CRRT. For haemodialysis or CRRT, use the Haemodialysis dose / CRRT dose box instead.";
     else if(obesity)preTxt="";
   }
   pre.innerHTML=linesHTML(preTxt,"maintenance dose");pre.style.display=preTxt?"block":"none";
@@ -3294,6 +3479,12 @@ $("checkBtn").addEventListener("click",function(){
   var d=currentDrug;
   var obesity=isObesityDrug(d);
   var obesityStd=isObesityStandardCalc(d)&&currentSection==="standard";
+  /* Calculated from the orange BMI ≥30 box on the Standard dose
+     page of one of the 15. The dose, weights and CrCl band are
+     exactly the Modified renal dose calculator's; only the result
+     lines that name the BMI and, for the aminoglycosides, the level
+     timing are added, below. */
+  var bmiStandardCalc=obesity&&currentSection==="standard";
   if(isNoRenal(d)&&!obesityStd){updateCalcForDrug();return;}
   var w=parseFloat($("fWeight").value), age=parseFloat($("fAge").value), scrRaw=parseFloat($("fScr").value);
   var ibw=parseFloat($("fIbw").value);
@@ -3331,6 +3522,20 @@ $("checkBtn").addEventListener("click",function(){
      no weight-used line; Check Dose shows the dose directly. */
   if(obesity&&obese&&w>0&&ibw>0&&adjBw>0){
     weightsTxt="Ideal body weight: "+fmtDose(ibw)+" kg\nAdjusted body weight: "+fmtDose(adjBw)+" kg";
+  }
+  /* A result from the orange box names the BMI first, so the reader
+     can see the box applies to this patient. If the entered weight
+     and height give BMI <30, it says so plainly and states the
+     weight the dose was actually calculated on — the obesity rule
+     is never applied silently, and never skipped silently.
+     Colistin is the exception in wording only: its dose is fixed
+     by CrCl, not calculated on a body weight. */
+  if(bmiStandardCalc&&bmi>0){
+    weightsTxt="BMI: "+fmtDose(bmi)+" kg/m²"
+      +(obese?(weightsTxt?"\n"+weightsTxt:"")
+        :(d.id==="colistin"
+          ?" — below 30, so the BMI ≥30 rule is not used. Fixed dose by creatinine clearance (CrCl)."
+          :" — below 30, so the BMI ≥30 rule is not used. Dose calculated on total body weight."));
   }
   if(d&&d.id==="plazomicin"&&w>0&&ibw>0&&w>=1.25*ibw){
     crclWeight=ibw;
@@ -3399,7 +3604,8 @@ $("checkBtn").addEventListener("click",function(){
     : "Use adjusted body weight if BMI \u226530. "+(d.egfrBands?"eGFR":"CrCl")+" assumes stable creatinine.";
   var weightsEl=$("rWeights");
   if(vancoSettled&&obese){
-    weightsEl.innerHTML='<span class="weight-box weight-ideal">Ideal body weight: '+fmtDose(ibw)+' kg</span>'
+    weightsEl.innerHTML=(bmiStandardCalc?'<span class="vanco-line">BMI: '+fmtDose(bmi)+' kg/m²</span>':"")
+      +'<span class="weight-box weight-ideal">Ideal body weight: '+fmtDose(ibw)+' kg</span>'
       +'<span class="weight-box weight-adjusted">Adjusted body weight: '+fmtDose(adjBw)+' kg</span>';
   }else{
     weightsEl.textContent=weightsTxt;
@@ -3825,6 +4031,15 @@ $("checkBtn").addEventListener("click",function(){
      at CrCl ≥130 mL/min. Every other drug keeps the full result
      exactly as before. */
   var concise=obesity;
+  /* From the orange box, the aminoglycoside level timing for the
+     calculated band stays with the dose (peak after the 3rd / 2nd / 1st dose and trough
+     before the next, by band), taken from the band text itself
+     before the concise result strips it. The Modified renal dose
+     page result is unchanged. */
+  if(bmiStandardCalc&&!doseNote){
+    var levelM=dose.match(/peak 30 min[\s\S]*$/i);
+    if(levelM)doseNote="Levels: "+levelM[0];
+  }
   if(concise&&(d.special==="amino-gt"||d.special==="amino-ak")){
     dose=dose.replace(/\s*— peak 30 min[\s\S]*$/,"")
              .replace(/\.\s*Peak 30 min[\s\S]*$/,"");
@@ -4068,6 +4283,26 @@ function sectionsFor(d){
   return s;
 }
 var currentDrug=null,currentSection="standard",currentRenalMode=null;
+/* Whether the orange BMI ≥30 box on the Standard dose page has
+   its calculator open, and whether that calculator has been set
+   up for this drug on this visit (so closing and reopening it
+   keeps the entered values and result). Both reset every time a
+   section page is opened, so the Standard dose page always starts
+   with the orange box closed, then the Standard dose for BMI <30. */
+var bmiCalcOpen=false,bmiCalcReady=false;
+function resetBmiCalc(){
+  bmiCalcOpen=false;bmiCalcReady=false;
+}
+/* The renal calculator normally sits above the panel. The orange
+   BMI ≥30 box moves that same calculator under itself; before the
+   panel is re-rendered it is always moved back home first, so
+   replacing the panel can never destroy it. */
+function restoreRenalCalcHome(){
+  var calc=$("renalCalcSection"),hep=$("hepCalcSection");
+  if(calc&&hep&&calc.nextSibling!==hep){
+    hep.parentNode.insertBefore(calc,hep);
+  }
+}
 /* Vancomycin only: the drug page opens with two short boxes side by
    side, CrCl Based and AUC Based. Each method then has the usual
    CritiABX division inside it — Standard dose, Modified renal dose
@@ -4345,6 +4580,7 @@ function openVancoMethodMenu(method){
   showOnly("vancoMethodView");
 }
 function openVancoStandard(route){
+  resetBmiCalc();
   currentSection="standard";
   currentVancoRoute=(route==="b")?"b":"a";
   currentRenalMode=null;
@@ -4362,6 +4598,7 @@ function openVancoStandard(route){
   showOnly("sectionView");
 }
 function openRenalMode(mode){
+  resetBmiCalc();
   currentSection="renal";
   currentRenalMode=mode;
   renalStatus="none";
@@ -4406,6 +4643,7 @@ function openSection(section){
   if(section==="renal"){openRenalMode("none");return;}
   if(section==="ihd"){openRenalMode("ihd");return;}
   if(section==="crrt"){openRenalMode("crrt");return;}
+  resetBmiCalc();
   currentSection=section;
   currentRenalMode=null;
   var d=currentDrug;
@@ -4417,11 +4655,14 @@ function openSection(section){
     +(isVanco(d)?" — "+vancoMethodLabel():"");
   $("result").style.display="none";
   $("calcError").style.display="none";
-  /* Amphotericin B liposomal, Polymyxin B and Voriconazole have no
-     renal modification and therefore no Modified renal dose box; their
-     obesity calculator sits on the Standard dose page instead. Isoniazid
-     keeps its weight-only calculation there, unchanged. */
-  var weightDosed=(section==="standard"&&d&&(isObesityStandardCalc(d)||d.id==="isoniazid"));
+  /* The 15 calculated obesity drugs open their calculator from the
+     orange BMI ≥30 box on the Standard dose page, so it starts
+     hidden there — including Amphotericin B liposomal, Polymyxin B
+     and Voriconazole, which have no Modified renal dose box and
+     whose calculator therefore sits on the Standard dose page
+     instead of a renal page. Isoniazid keeps its weight-only
+     calculation on the Standard dose page, unchanged and visible. */
+  var weightDosed=(section==="standard"&&d&&d.id==="isoniazid");
   $("renalCalcSection").style.display=weightDosed?"block":"none";
   if(weightDosed){updateCalcForDrug();if(d.id==="isoniazid")$("calcH").textContent="Dose in mg by weight";}
   $("hepCalcSection").style.display=(section==="hepatic")?"block":"none";
@@ -4430,19 +4671,75 @@ function openSection(section){
   renderPanel();
   showOnly("sectionView");
 }
+/* Tapping the orange BMI ≥30 box opens the dose calculator
+   directly under it — total body weight, height, age, creatinine
+   and sex — and Check Dose calculates the dose at once, on the
+   drug's own obesity weight basis with the interval / band by
+   CrCl, exactly as the Modified renal dose calculator does.
+   While the calculator is open the Standard dose for BMI <30
+   below it is hidden, so the two doses are never on screen
+   together. Tapping the box again closes the calculator and
+   brings the BMI <30 dose back; the entered values stay. */
+function toggleBmiCalc(){
+  var btn=$("bmiCalcBtn"),slot=$("bmiCalcSlot");
+  var calc=$("renalCalcSection"),nonBmi=$("nonBmiDose");
+  if(!btn||!slot||!calc)return;
+  bmiCalcOpen=!bmiCalcOpen;
+  btn.setAttribute("aria-expanded",bmiCalcOpen?"true":"false");
+  if(nonBmi)nonBmi.style.display=bmiCalcOpen?"none":"";
+  if(bmiCalcOpen){
+    if(!bmiCalcReady){
+      updateCalcForDrug();
+      bmiCalcReady=true;
+    }
+    slot.appendChild(calc);
+    calc.style.display="block";
+    calc.scrollIntoView({behavior:"smooth",block:"start"});
+  }else{
+    calc.style.display="none";
+  }
+}
 function renderPanel(){
+  restoreRenalCalcHome();
   var d=currentDrug,p=$("panel"),html="";
   if(currentSection==="standard"&&isVanco(d)&&currentVancoMethod==="auc"){
     html+=vancoAucStandardHTML(currentVancoRoute);
   }else if(currentSection==="standard"&&isVanco(d)&&currentVancoMethod==="crcl"){
-    html+=vancoCrclStandardHTML(currentVancoRoute);
+    /* Vancomycin: the orange BMI ≥30 calculator box sits first on
+       the CrCl Based Standard dose — Intermittent doses page, and
+       opening it hides the Standard dose below it, exactly as for
+       the other calculated drugs. The Continuous infusion page and
+       the AUC Based pathway keep their existing obesity loading
+       boxes and no calculator, unchanged. */
+    if(currentVancoRoute!=="b"){
+      html+=bmiCalcBoxHTML(d)+'<div id="nonBmiDose" class="non-bmi-dose">';
+      html+=vancoCrclStandardHTML(currentVancoRoute);
+      html+="</div>";
+    }else{
+      html+=vancoCrclStandardHTML(currentVancoRoute);
+    }
   }else if(currentSection==="standard"){
     /* First box: "CrCl > 50:" (each drug's own threshold), then the
        loading dose / maintenance dose — or "" —
        with any special situations inside the same box underneath as
        "If <situation>: <dose>" lines. A drug with special situations
        shows that one box only, without repeating the full standard
-       paragraph below it; other drugs keep their details underneath. */
+       paragraph below it; other drugs keep their details underneath.
+       For the 25 obesity drugs the small orange BMI ≥30 box comes
+       first: tapping it opens the calculator in the slot under it
+       for the 15 calculated drugs, and the Standard dose for
+       BMI <30 follows below in its own wrapper, which the toggle
+       hides while the calculator is open and shows again when it
+       closes. The fixed-dose drugs show their dose in the box
+       itself, with the same Standard dose (BMI <30) below it.
+       Ciprofloxacin has no box here — CRRT page only. */
+    var bmiCalc=isObesityDrug(d);
+    if(bmiCalc){
+      html+=bmiCalcBoxHTML(d)+'<div id="nonBmiDose" class="non-bmi-dose">';
+    }else if(BMI_FIXED_DOSE[d.id]){
+      html+=bmiFixedBoxHTML(BMI_FIXED_DOSE[d.id].dose,BMI_FIXED_DOSE[d.id].note)
+        +'<div class="non-bmi-dose">';
+    }
     html+=standardConditionHTML(d);
     if(d.id==="fluconazole"){html+=fluconazoleSourceBoxesHTML();}
     if(!SPECIAL_SITUATIONS[d.id]
@@ -4451,6 +4748,7 @@ function renderPanel(){
         ?STD_BELOW_OVERRIDE[d.id]:d.std;
       if(below){html+="<p>"+linesHTML(below,"maintenance dose")+"</p>";}
     }
+    if(bmiCalc||BMI_FIXED_DOSE[d.id]){html+="</div>";}
   }else if(currentSection==="extended"){
     var ex=EXTENDED_INTERVAL[d.id];
     html+="<h3>Stanford Appendix A1 — Hartford nomogram</h3>";
@@ -4478,6 +4776,15 @@ function renderPanel(){
     var isIHD=currentRenalMode==="ihd";
     var src=isIHD?d.ihd:d.crrt;
     html="<h3>"+(isIHD?"Intermittent haemodialysis dose":"CRRT dose (continuous renal replacement therapy)")+"</h3>";
+    /* Ciprofloxacin: no general obesity dose — the small orange
+       BMI ≥30 box sits on the CRRT page only, for the critically
+       ill patient on CRRT, with the CRRT dose for all other
+       patients below it unchanged. Its Standard dose and Modified
+       renal dose pages are unchanged. */
+    if(d.id==="ciprofloxacin"&&!isIHD){
+      html+=bmiFixedBoxHTML("Critically ill on CRRT: 750 mg PO q12h\nor 400 mg IV q8h");
+      html+="<p><b>CRRT dose — all other patients:</b></p>";
+    }
     if(src){
       html+="<p class='dialysis-dose'>"+linesHTML(src,"modified renal (maintenance) dose")+"</p>";
     }else{
@@ -4537,6 +4844,9 @@ function renderPanel(){
     html=srcLegendHTML(html)+html;
   }
   p.innerHTML=html;
+  /* Wire the orange BMI ≥30 box to its calculator, where present. */
+  var bmiBtn=$("bmiCalcBtn");
+  if(bmiBtn)bmiBtn.addEventListener("click",toggleBmiCalc);
 }
 /* ================= CHILD-PUGH CALCULATOR (hepatic page) =================
    Five elements, each 1–3 points: bilirubin, albumin, INR, ascites,
