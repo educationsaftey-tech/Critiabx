@@ -3110,18 +3110,18 @@ var BMI_CALC_BOX={
 };
 var BMI_FIXED_DOSE={
   "amoxicillin":{dose:"1 g PO q8h",
-    note:"Not for mild urinary tract infection or prophylaxis. If creatinine clearance (CrCl) is low, the Modified renal dose applies."},
+    note:"Lower doses may be sufficient in mild infections (e.g. urinary tract infection). If creatinine clearance (CrCl) is low, the Modified renal dose applies."},
   "amoxclav":{dose:"875/125 mg PO q8h\nor 2000/125 mg extended-release (XR) PO twice daily",
-    note:"Do not double 875 mg tablets — clavulanate would be excessive. If creatinine clearance (CrCl) is low, the Modified renal dose applies."},
+    note:"If creatinine clearance (CrCl) is low, the Modified renal dose applies."},
   "caspofungin":{dose:"70 mg IV stat dose, then 50–70 mg IV q24h",
-    note:"70 mg/day may be considered in serious infection. One pharmacokinetic study suggests 70 mg/day if body weight >80 kg in critical illness. Child-Pugh B: 35 mg IV q24h — see Modified hepatic dose."},
+    note:"70 mg/day may be considered in serious infection. One pharmacokinetic study suggests 70 mg/day if body weight >80 kg in critical illness. Child-Pugh B: 70 mg IV on day 1, then 35 mg IV q24h — see Modified hepatic dose."},
   "cefepime":{dose:"Up to 2 g IV q8h over 3–4 hours (extended infusion)",
-    note:"Ceiling dose — critically ill or high creatinine clearance (CrCl). If CrCl is low, the Modified renal dose applies."},
-  "ceftazidime":{dose:"Up to 2 g IV q8h over 3–4 hours (extended infusion)",
+    note:"Ceiling dose — extended infusion preferred if critically ill or creatinine clearance (CrCl) is high. If CrCl is low, the Modified renal dose applies."},
+  "ceftazidime":{dose:"Up to 2 g IV q8h (extended infusion)",
     note:"Ceiling dose — extended infusion preferred if critically ill or creatinine clearance (CrCl) is high. If CrCl is low, the Modified renal dose applies."},
   "ceftriaxone":{dose:"2 g IV q12–24h",
     note:"If severe hypoalbuminaemia (albumin ≤2.5 g/dL) and response is poor, consider alternative therapy."},
-  "clindamycin":{dose:"IV: 600 mg q6h or 900 mg q8h\nPO: 450–600 mg q6h or 600–900 mg q8h"},
+  "clindamycin":{dose:"IV: 600 mg q6h\nor 900 mg q8h\nPO: 450–600 mg q6h\nor 600–900 mg q8h"},
   "meropenem":{dose:"Up to 2 g IV q8h over 3 hours (extended infusion)",
     note:"Ceiling dose — particularly if critically ill. If creatinine clearance (CrCl) is low, the Modified renal dose applies."},
   "piptazo":{dose:"Up to 4.5 g IV q8h over 4 hours (extended infusion)\nor 4.5 g IV q6h over 30 minutes\nCreatinine clearance (CrCl) 100–<150 mL/min: up to 4.5 g IV q6h over 4 hours (extended infusion)",
@@ -3532,7 +3532,7 @@ $("checkBtn").addEventListener("click",function(){
      Colistin is the exception in wording only: its dose is fixed
      by CrCl, not calculated on a body weight. */
   if(bmiStandardCalc&&bmi>0){
-    weightsTxt="BMI: "+fmtDose(bmi)+" kg/m²"
+    weightsTxt="BMI: "+fmtBoundary(bmi,[30])+" kg/m²"
       +(obese?(weightsTxt?"\n"+weightsTxt:"")
         :(d.id==="colistin"
           ?" — below 30, so the BMI ≥30 rule is not used. Fixed dose by creatinine clearance (CrCl)."
@@ -3605,7 +3605,7 @@ $("checkBtn").addEventListener("click",function(){
     : "Use adjusted body weight if BMI \u226530. "+(d.egfrBands?"eGFR":"CrCl")+" assumes stable creatinine.";
   var weightsEl=$("rWeights");
   if(vancoSettled&&obese){
-    weightsEl.innerHTML=(bmiStandardCalc?'<span class="vanco-line">BMI: '+fmtDose(bmi)+' kg/m²</span>':"")
+    weightsEl.innerHTML=(bmiStandardCalc?'<span class="vanco-line">BMI: '+fmtBoundary(bmi,[30])+' kg/m²</span>':"")
       +'<span class="weight-box weight-ideal">Ideal body weight: '+fmtDose(ibw)+' kg</span>'
       +'<span class="weight-box weight-adjusted">Adjusted body weight: '+fmtDose(adjBw)+' kg</span>';
   }else{
