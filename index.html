@@ -3143,9 +3143,12 @@ var sex=null;
    the Stanford SHC Antimicrobial Dosing Guide for Obesity (last approval
    15 May 2025), and no others. Value = dosing-weight basis at BMI ≥30:
    adjusted = AdjBW0.4, ideal = IBW, total = TBW. CrCl at BMI ≥30 uses
-   AdjBW0.4 for every one of the 15 (Stanford footnote). Ideal and
-   adjusted weight are calculated from sex, total weight and height —
-   never entered by hand. */
+   AdjBW0.4 for every one of the 15 (Stanford footnote). Vancomycin is
+   the one exception below BMI 30: its CrCl uses ideal body weight, or
+   actual body weight when actual is lower (Stanford Vancomycin Guide,
+   22 May 2026); every other drug keeps total body weight there. Ideal
+   and adjusted weight are calculated from sex, total weight and
+   height — never entered by hand. */
 var OBESITY_BASIS={"acyclovir-iv":"adjusted","amikacin":"adjusted","gentamicin":"adjusted","tobramycin":"adjusted","amphotericin":"adjusted","colistin":"ideal","daptomycin":"adjusted","fluconazole":"total","flucytosine":"ideal","foscarnet":"adjusted","ganciclovir":"adjusted","polymyxinb":"adjusted","tmpsmx":"adjusted","vancomycin-iv":"total","voriconazole":"adjusted"};
 function isObesityDrug(d){return !!d&&Object.prototype.hasOwnProperty.call(OBESITY_BASIS,d.id);}
 /* Three of the 15 have no renal dose modification, so their obesity
@@ -3310,6 +3313,17 @@ $("checkBtn").addEventListener("click",function(){
     crclWeight=adjBw;
     var basis=OBESITY_BASIS[d.id];
     doseWeight=(basis==="adjusted")?adjBw:(basis==="ideal"?Math.round(ibw*10)/10:w);
+  }
+  /* Vancomycin only (Stanford Vancomycin Guide, 22 May 2026): the
+     CrCl weight is ideal body weight at BMI <30 — or actual body
+     weight when actual is lower than ideal — and adjusted body
+     weight at BMI ≥30. BMI exactly 30 takes adjusted, through the
+     obese flag above. Loading and maintenance doses stay on total
+     body weight; only the CrCl estimate (and so the band and the
+     CrCl ≥130 continuous-infusion box) changes. No other drug's
+     CrCl weight changes. */
+  if(d&&d.id==="vancomycin-iv"&&w>0&&ibw>0&&adjBw>0){
+    crclWeight=obese?adjBw:Math.min(w,ibw);
   }
   /* Concise result for the obesity 15: at BMI ≥30, ideal body weight
      and adjusted body weight each on its own line, then the dose. At
