@@ -443,8 +443,11 @@
   .bmi-obesity-box .bmi-obesity-main{font-size:1.18rem}
   .bmi-obesity-dose{display:block;font-size:1.05rem;font-weight:700;line-height:1.3;margin-top:2px}
   .bmi-obesity-note{display:block;font-size:.78rem;font-weight:600;line-height:1.3;margin-top:3px}
-  /* Labels inside the orange box stay white on orange. */
+  /* Labels inside the orange box stay white on orange — except
+     inside a source-coloured line, whose light background takes the
+     source's own dark text colour (Cefepime IDSA loading dose). */
   #sectionView .panel .bmi-obesity-box .seq-label,#sectionView .panel .bmi-obesity-box .case-label{color:#fff}
+  #sectionView .panel .bmi-obesity-box .src-line .seq-label,#sectionView .panel .bmi-obesity-box .src-line .case-label{color:inherit}
   /* The Standard dose (BMI <30) box under the orange box is
      compacted the same way — tighter padding, slightly smaller
      title and dose — so both boxes show without scrolling where
@@ -1789,7 +1792,7 @@ var DRUGS = [
  bands:[[51,9999,"1 g IV q8h"],[26,50,"1 g IV q12h"],[10,25,"0.5 g IV q12h"],[0,9,"0.5 g IV q24h"]],
  bandNote:"Cystic fibrosis / CNS infections: CrCl >50 → 2 g q8h · 26–50 → 2 g q12h · 10–25 → 1 g q12h · <10 → 1 g q24h.",
  ihd:"Usual: 500 mg IV q24h\nCystic fibrosis / central nervous system (CNS): 1 g IV q24h\nInfuse over 3 hours (extended infusion).", crrt:"Usual: 1 g IV q8h\nCystic fibrosis / central nervous system (CNS): 2 g IV q12h\nInfuse over 3 hours (extended infusion).", timing:"IHD: dose daily, but give after haemodialysis on HD days.",
- hep:null, other:"Extended infusion (3 hours) for all doses."},
+ hep:null, other:"Extended infusion (3 hours), except uncomplicated urinary tract infection (uUTI) (30 minutes, IDSA)."},
 {id:"cefepime",n:"Cefepime",c:"antibiotic",r:"IV — extended infusion (Stanford over 4 hours; IDSA over 3 hours)",
  std:"General: 1 g IV q8h or 2 g IV q12h. Pulmonary / neutropenic fever / central nervous system (CNS) / confirmed pseudomonal or severe infection: [[STANFORD]] 2 g IV q8h over 4 hours (Stanford).\n[[IDSA]] First / loading dose: 2 g IV stat dose over 30 minutes · Then — maintenance dose: 2 g IV q8h over 3 hours (IDSA).\n[[IDSA]] Cystitis / uncomplicated urinary tract infection (uUTI): 1 g IV q8h infused over 30 minutes (IDSA AMR).",
  bands:[[61,9999,"1 g IV q8h or 2 g IV q12h"],[30,60,"1 g IV q12h or 2 g IV q24h"],[11,29,"1 g IV q24h"],[0,10,"500 mg IV q24h"]],
@@ -2618,7 +2621,12 @@ function splitDoseLines(text){
          share one line and a second token never stays literal. */
       if(ch==="["&&/^\[\[(STANFORD|IDSA|FDAEMA|FDAEXACT|LITEXACT|FDA|EMA|ESCMID|LIT)\]\]/.test(piece.substr(i))
           &&cur.replace(/\s/g,"")){
-        parts.push(cur);cur="";continue;
+        /* Step back one character so the token's first "[" is not
+           consumed by this split: the token starts the next line
+           whole, and linesHTML turns it into its source pill and
+           colour instead of leaving "[IDSA]]" literal (Flucytosine,
+           where the CrCl condition is written before the token). */
+        parts.push(cur);cur="";i-=1;continue;
       }
       /* An explicit newline in the data is a hard line break: whatever
          follows it (e.g. the next source in a comparison) starts its
@@ -2825,7 +2833,6 @@ var STD_CONDITION_OVERRIDE={
   "cefepime":{dose:"General: 1 g IV q8h or 2 g IV q12h\nPulmonary / neutropenic fever / central nervous system (CNS) / severe: 2 g IV q8h\n[[STANFORD]] Extended infusion over 4 hours (Stanford).\n[[IDSA]] Extended infusion over 3 hours (IDSA)."},
   "piptazo":{cond:"Standard dose:",dose:"[[A:Intermittent doses]]\nGeneral: 3.375 g IV q6h (30-min). Severe / sepsis / cystic fibrosis / nosocomial pneumonia: 4.5 g IV q6h (30-min).\n[[B:Extended infusion]]\nCrCl \u226520: general, cystic fibrosis, Pseudomonas, nosocomial pneumonia 3.375–4.5 g IV q8h over 4 hours. Susceptible-dose dependent (SDD): 4.5 g IV q8h over 4 hours."},
   "ampicillin":{dose:"[[A:Intermittent doses]]\nMild/uncomplicated: 1–2 g IV q6h. Meningitis / endovascular / prosthetic joint infection (PJI): 2 g IV q4h. If CrCl >130, consider 2 g IV q4h even for mild infection.\n[[B:Continuous infusion]]\nMeningitis / endovascular / PJI may be given by continuous infusion — no continuous-infusion dose is stated in the Stanford guide."},
-  "ceftaroline":{dose:"General: 600 mg IV q12h. Endocarditis / S. aureus bacteraemia (susceptible-dose dependent, SDD): 600 mg IV q8h over 2 hours"},
   "cefiderocol":{cond:"CrCl \u2265 60:",dose:"CrCl ≥60 to <120: 2 g IV q8h over 3 hours. CrCl \u2265 120: 2 g IV q6h over 3 hours"},
   "vancomycin-iv":{cond:"CrCl ≥ 90:",dose:"First / loading dose: 20–35 mg/kg IV stat dose (total body weight, max 3 g in normal renal function; modified load 20–25 mg/kg, maximum 2 g, if BMI \u226530, CrCl <30/AKI, IHD or CRRT).\n[[MAINT]]\n15 mg/kg IV q8–12h."},
   "voriconazole":{cond:"No renal dose adjustment — IV vehicle accumulates if CrCl <50, consider PO:",dose:"IV: First / loading doses: 6 mg/kg q12h for 2 doses · Then — maintenance dose: 4 mg/kg q12h. PO (total body weight ≥40 kg): First / loading doses: 400 mg q12h for 2 doses · Then — maintenance dose: 200 mg q12h. PO (total body weight <40 kg): First / loading doses: 200 mg q12h for 2 doses · Then — maintenance dose: 100 mg q12h"},
@@ -2874,11 +2881,16 @@ var STD_CONDITION_OVERRIDE={
    here, its standard page is this one box (usual dose + If lines + short
    note) instead of repeating the full standard paragraph underneath. */
 var SPECIAL_SITUATIONS={
+  /* Meropenem: this box is the Standard dose (BMI <30) box under the
+     orange BMI ≥30 ceiling box, so the IDSA / Stanford obesity
+     indications for 2 g are not repeated here — the orange box above
+     already states the BMI ≥30 ceiling dose. The underlying std text
+     keeps the full source wording. */
   "meropenem":{dose:"1 g IV q8h",
     ifs:[["Cystic fibrosis or central nervous system (CNS) infection","2 g IV q8h"],
          ["uncomplicated urinary tract infection (uUTI)","[[IDSA]] 1 g IV q8h over 30 minutes (IDSA AMR)"],
-         ["all other infections","[[IDSA]] 1–2 g IV q8h over 3 hours if feasible; 2 g preferred for obesity, central nervous system (CNS) infections, extracorporeal membrane oxygenation (ECMO), or creatinine clearance (CrCl) ≥130 mL/min (IDSA AMR)"],
-         ["CrCl ≥130 mL/min/1.73 m², some obese patients, or life-threatening infection with resistant organisms (minimum inhibitory concentration [MIC] 2 mg/L)","[[STANFORD]] 2 g IV q8h extended infusion may be considered (Stanford)"]],
+         ["all other infections","[[IDSA]] 1–2 g IV q8h over 3 hours if feasible; 2 g preferred for central nervous system (CNS) infections, extracorporeal membrane oxygenation (ECMO), or creatinine clearance (CrCl) ≥130 mL/min (IDSA AMR)"],
+         ["CrCl ≥130 mL/min/1.73 m², or life-threatening infection with resistant organisms (minimum inhibitory concentration [MIC] 2 mg/L)","[[STANFORD]] 2 g IV q8h extended infusion may be considered (Stanford)"]],
     note:"3-hour extended infusion, except uUTI (30 minutes, IDSA). Usual dose covers febrile neutropenia, pneumonia and Pseudomonas."},
   "cefepime":{dose:"1 g IV q8h or 2 g IV q12h",
     ifs:[["pulmonary infection / neutropenic fever / central nervous system (CNS) infection / confirmed pseudomonal or severe infection","[[STANFORD]] 2 g IV q8h over 4 hours (Stanford).\n[[IDSA]] First / loading dose: 2 g IV stat dose over 30 minutes · Then — maintenance dose: 2 g IV q8h over 3 hours (IDSA)"],
@@ -3119,7 +3131,7 @@ var BMI_FIXED_DOSE={
     note:"If creatinine clearance (CrCl) is low, the Modified renal dose applies."},
   "caspofungin":{dose:"70 mg IV stat dose, then 50–70 mg IV q24h",
     note:"70 mg/day may be considered in serious infection. One pharmacokinetic study suggests 70 mg/day if body weight >80 kg in critical illness. Child-Pugh B: 70 mg IV on day 1, then 35 mg IV q24h — see Modified hepatic dose."},
-  "cefepime":{dose:"Up to 2 g IV q8h (extended infusion)\n[[STANFORD]] Infuse over 4 hours (Stanford).\n[[IDSA]] Infuse over 3 hours (IDSA).",
+  "cefepime":{dose:"[[IDSA]] Pulmonary / neutropenic fever / central nervous system (CNS) / confirmed pseudomonal or severe infection — First / loading dose: 2 g IV stat dose over 30 minutes.\nUp to 2 g IV q8h (extended infusion)\n[[STANFORD]] Infuse over 4 hours (Stanford).\n[[IDSA]] Infuse over 3 hours (IDSA).",
     note:"Ceiling dose — extended infusion preferred if critically ill or creatinine clearance (CrCl) is high. If CrCl is low, the Modified renal dose applies."},
   "ceftazidime":{dose:"Up to 2 g IV q8h (extended infusion)",
     note:"Ceiling dose — extended infusion preferred if critically ill or creatinine clearance (CrCl) is high. If CrCl is low, the Modified renal dose applies."},
@@ -3632,15 +3644,17 @@ $("checkBtn").addEventListener("click",function(){
   $("calcAssumption").textContent=obesity
     ? "CrCl assumes stable creatinine."
     : "Use adjusted body weight if BMI \u226530. "+(d.egfrBands?"eGFR":"CrCl")+" assumes stable creatinine.";
-  /* Trimethoprim/Sulfamethoxazole at CrCl <15: the PJP dose there
-     (5–7.5 mg/kg q24h) is at or below 8 mg/kg/day, so the
-     consider-adjusted-body-weight rule does not apply and no ABW
-     label is written beside that dose (see basisLabel below). The
-     (IBW) / (ABW) definitions above the result exist only for that
-     label, so they come off in this one result too — the ideal and
-     adjusted weight lines themselves, the adjusted/total totals and
-     the dose note are unchanged. */
-  if(d.id==="tmpsmx"&&obese&&crcl<15){
+  /* Trimethoprim/Sulfamethoxazole at CrCl ≤30: every dose there is
+     at or below 8 mg/kg/day (the 50% doses at CrCl 15–30 top out at
+     7.5 mg/kg/day, and the PJP dose at CrCl <15 is 5–7.5 mg/kg
+     q24h), so the consider-adjusted-body-weight rule does not apply,
+     no ABW label is written beside those doses (see basisLabel
+     below) and the calculated totals are on total body weight only.
+     The (IBW) / (ABW) definitions above the result exist only for
+     that label, so they come off in this result too — the ideal and
+     adjusted weight lines themselves stay, because CrCl in obesity
+     is still estimated on adjusted body weight. */
+  if(d.id==="tmpsmx"&&obese&&crcl<=30){
     weightsTxt=weightsTxt.replace(" (IBW)","").replace(" (ABW)","");
   }
   var weightsEl=$("rWeights");
@@ -3873,19 +3887,18 @@ $("checkBtn").addEventListener("click",function(){
       }
     }
     if(d.id==="tmpsmx"&&crcl>=15&&crcl<=30){
-      /* 50% of the recommended weight-based dose, in mg TMP/day. */
-      kg="50% dose — "+(obese?"adjusted body weight ":"at ")+doseWeight+" kg"+(obese?"":" dosing weight")+" — S. aureus / Gram-negative bacteraemia: "
-        +fmtDose(4*doseWeight)+" – "+fmtDose(5*doseWeight)+" mg TMP/day (50% of 8–10 mg/kg/day)\nStenotrophomonas (Stanford): "
-        +fmtDose(5*doseWeight)+" – "+fmtDose(7.5*doseWeight)+" mg TMP/day divided q8–12h (50% of 10–15 mg/kg/day)\nStenotrophomonas (IDSA): "
-        +fmtDose(4*doseWeight)+" – "+fmtDose(7.5*doseWeight)+" mg TMP/day divided q8–12h (50% of 8–15 mg/kg/day)\nPJP: "
-        +fmtDose(5*doseWeight)+" – "+fmtDose(7.5*doseWeight)+" mg TMP/day divided q8h (50% of 10–15 mg/kg/day).";
-      if(obese){
-        kg+="\n50% dose — total body weight "+w+" kg — S. aureus / Gram-negative bacteraemia: "
-          +fmtDose(4*w)+" – "+fmtDose(5*w)+" mg TMP/day (50% of 8–10 mg/kg/day)\nStenotrophomonas (Stanford): "
-          +fmtDose(5*w)+" – "+fmtDose(7.5*w)+" mg TMP/day divided q8–12h (50% of 10–15 mg/kg/day)\nStenotrophomonas (IDSA): "
-          +fmtDose(4*w)+" – "+fmtDose(7.5*w)+" mg TMP/day divided q8–12h (50% of 8–15 mg/kg/day)\nPJP: "
-          +fmtDose(5*w)+" – "+fmtDose(7.5*w)+" mg TMP/day divided q8h (50% of 10–15 mg/kg/day).";
-      }
+      /* 50% of the recommended weight-based dose, in mg TMP/day.
+         Every halved dose here is at or below 7.5 mg/kg/day, under
+         the above-8 threshold for considering adjusted body weight,
+         so in obesity the totals are on total body weight only —
+         no adjusted-body-weight totals beside them. Below BMI 30
+         the dosing weight already is total body weight. */
+      var tmpHalfWeight=obese?w:doseWeight;
+      kg="50% dose — "+(obese?"total body weight ":"at ")+tmpHalfWeight+" kg"+(obese?"":" dosing weight")+" — S. aureus / Gram-negative bacteraemia: "
+        +fmtDose(4*tmpHalfWeight)+" – "+fmtDose(5*tmpHalfWeight)+" mg TMP/day (50% of 8–10 mg/kg/day)\nStenotrophomonas (Stanford): "
+        +fmtDose(5*tmpHalfWeight)+" – "+fmtDose(7.5*tmpHalfWeight)+" mg TMP/day divided q8–12h (50% of 10–15 mg/kg/day)\nStenotrophomonas (IDSA): "
+        +fmtDose(4*tmpHalfWeight)+" – "+fmtDose(7.5*tmpHalfWeight)+" mg TMP/day divided q8–12h (50% of 8–15 mg/kg/day)\nPJP: "
+        +fmtDose(5*tmpHalfWeight)+" – "+fmtDose(7.5*tmpHalfWeight)+" mg TMP/day divided q8h (50% of 10–15 mg/kg/day).";
     }
     if(d.id==="imipenem"&&crcl>=90){dose+="\nCrCl ≥90 mL/min (IDSA AMR): 1 g IV q6h, infused over 1 hour — this is the IDSA dose at this CrCl, shown separately from the band dose above; do not add the two together.";}
     if(d.id==="cefepime"){timing="[[STANFORD]] Infuse over 4 hours (Stanford).\n[[IDSA]] Infuse over 3 hours (IDSA).";}
@@ -3980,11 +3993,16 @@ $("checkBtn").addEventListener("click",function(){
     }
     if(d.id==="tmpsmx"&&obese){
       /* Obesity Guide wording kept at its own strength and threshold:
-         "consider" adjusted body weight above 8 mg/kg/day. */
-      doseNote="Consider adjusted body weight only at doses above 8 mg/kg/day. At 8 mg/kg/day or below, this obesity rule does not apply \u2014 the adjusted and total body weight totals are both shown so the choice is visible where a range crosses 8 mg/kg/day.";
+         "consider" adjusted body weight above 8 mg/kg/day. At
+         CrCl ≤30 every dose is at or below that threshold, so the
+         totals are on total body weight only and the note says so;
+         above CrCl 30 the ranges cross 8 mg/kg/day, so the adjusted
+         and total totals are both shown. */
+      doseNote=crcl<=30
+        ? "Consider adjusted body weight only at doses above 8 mg/kg/day. At this CrCl the dose is 8 mg/kg/day or below, so this obesity rule does not apply \u2014 the totals shown are on total body weight."
+        : "Consider adjusted body weight only at doses above 8 mg/kg/day. At 8 mg/kg/day or below, this obesity rule does not apply \u2014 the adjusted and total body weight totals are both shown so the choice is visible where a range crosses 8 mg/kg/day.";
       if(crcl<15){
-        kg="Adjusted body weight "+doseWeight+" kg — PJP: "+fmtDose(5*doseWeight)+" – "+fmtDose(7.5*doseWeight)+" mg TMP q24h"
-          +"\nTotal body weight "+w+" kg — PJP: "+fmtDose(5*w)+" – "+fmtDose(7.5*w)+" mg TMP q24h";
+        kg="Total body weight "+w+" kg — PJP: "+fmtDose(5*w)+" – "+fmtDose(7.5*w)+" mg TMP q24h";
       }
     }
     if(d.id==="valacyclovir"){warn="Suppressive-therapy renal doses are not stated in the bands — check the FDA label / pharmacy in renal impairment.";}
@@ -4101,16 +4119,18 @@ $("checkBtn").addEventListener("click",function(){
      "Consider" drugs (Polymyxin B, Trimethoprim/Sulfamethoxazole)
      keep their conditional wording and their total-body-weight
      totals beside the adjusted totals. The one exception is
-     Trimethoprim/Sulfamethoxazole at CrCl <15 mL/min: its PJP dose
-     there, 5–7.5 mg/kg q24h, is at or below the 8 mg/kg/day
-     threshold, so the adjusted-body-weight rule does not apply to
-     it and no ABW is written beside that dose. Amphotericin B keeps its
+     Trimethoprim/Sulfamethoxazole at CrCl ≤30 mL/min: every dose
+     there is at or below the 8 mg/kg/day threshold (the 50% doses
+     at CrCl 15–30 top out at 7.5 mg/kg/day; the PJP dose at
+     CrCl <15 is 5–7.5 mg/kg q24h), so the adjusted-body-weight
+     rule does not apply and no ABW is written beside those doses
+     or their total-body-weight totals. Amphotericin B keeps its
      total-body-weight exception warning. Thresholds and rates that
      are not doses (above 8 mg/kg/day, >5 mg/kg/day, mg/kg/min) sit
      in the dose note / warning and are never labelled. No dose,
      weight, band or number changes — only the basis is named. */
   var basisLabel=(obesity&&obese&&w>ibw&&renalStatus==="none"&&d.id!=="colistin"
-      &&!(d.id==="tmpsmx"&&crcl<15))
+      &&!(d.id==="tmpsmx"&&crcl<=30))
     ?(OBESITY_BASIS[d.id]==="adjusted"?"ABW"
       :(OBESITY_BASIS[d.id]==="ideal"?"IBW":""))
     :"";
@@ -4132,15 +4152,15 @@ $("checkBtn").addEventListener("click",function(){
       kg=labelBasis(kg);
     }
   }
-  /* Trimethoprim/Sulfamethoxazole at CrCl <15 mL/min: the PJP dose
-     line itself (5–7.5 mg/kg trimethoprim (TMP) q24h) never carries
-     the ABW label, because that dose is at or below the
-     above-8-mg/kg/day threshold for considering adjusted body
-     weight. This guard strips the label from that one dose line
-     only; every number, the dose itself, all other text, the ABW
-     labels on the Trimethoprim/Sulfamethoxazole doses above the
-     threshold, and every other drug are unchanged. */
-  if(d.id==="tmpsmx"&&crcl<15){
+  /* Trimethoprim/Sulfamethoxazole at CrCl ≤30 mL/min: no dose line
+     there ever carries the ABW label, because every dose at that
+     CrCl is at or below the above-8-mg/kg/day threshold for
+     considering adjusted body weight. This guard strips the label
+     from those dose lines only; every number, the doses
+     themselves, all other text, the ABW labels on the
+     Trimethoprim/Sulfamethoxazole doses above the threshold, and
+     every other drug are unchanged. */
+  if(d.id==="tmpsmx"&&crcl<=30){
     dose=dose.replace(/(\bmg\/kg)\s+ABW\b/g,"$1");
   }
   $("rTop").style.display=(concise&&!vancoSettled)?"none":"";
