@@ -406,6 +406,10 @@
   .std-special p:last-child{margin-bottom:0}
   .std-special .if-label{font-weight:800;color:var(--t-deep)}
   .std-note{margin:11px 0 0;font-size:.94rem;line-height:1.55;color:var(--muted)}
+  /* The 8 Stanford Obesity Guide "no change" drugs: one small line
+     last inside the Standard dose box — "Obesity does not change
+     dose." — smaller than the dose and the other notes above it. */
+  .std-note.obesity-no-change{font-size:.82rem;line-height:1.4}
   /* The 25 obesity drugs: the small BMI ≥30 box sits FIRST on the
      Standard dose page, solid orange so it cannot be missed. For
      the 15 calculated drugs, tapping it opens the dose calculator
@@ -3155,6 +3159,17 @@ function cleanStdDose(text){
     .replace(/\s*\(see Standard dose\)/i,"")
     .trim();
 }
+/* The 8 Stanford Obesity Guide "no change" drugs — Ceftaroline,
+   Ceftazidime / Avibactam, Ceftolozane / Tazobactam, Dalbavancin,
+   Ertapenem, Linezolid, Metronidazole and Moxifloxacin. They have
+   no orange BMI ≥30 box, because the usual dose already applies;
+   instead one small line sits last inside the Standard dose box:
+   "Obesity does not change dose." Nothing else changes — no dose,
+   band, condition or note above it is touched. */
+var OBESITY_NO_CHANGE={
+  "ceftaroline":1,"ceftazavi":1,"ceftolozane":1,"dalbavancin":1,
+  "ertapenem":1,"linezolid":1,"metronidazole":1,"moxifloxacin":1
+};
 function standardConditionHTML(d){
   var ov=STD_CONDITION_OVERRIDE[d.id]||{};
   var sp=SPECIAL_SITUATIONS[d.id]||null;
@@ -3205,6 +3220,11 @@ function standardConditionHTML(d){
     html+='</div>';
   }
   if(sp&&sp.note){html+='<p class="std-note">'+linesHTML(sp.note,"maintenance dose")+'</p>';}
+  /* Last line of the Standard dose box for the 8 no-change drugs,
+     in small type under the dose (and under any note above it). */
+  if(OBESITY_NO_CHANGE[d.id]){
+    html+='<p class="std-note obesity-no-change">Obesity does not change dose.</p>';
+  }
   return html+'</div>';
 }
 
