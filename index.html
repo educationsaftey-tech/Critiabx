@@ -3612,6 +3612,17 @@ $("checkBtn").addEventListener("click",function(){
   $("calcAssumption").textContent=obesity
     ? "CrCl assumes stable creatinine."
     : "Use adjusted body weight if BMI \u226530. "+(d.egfrBands?"eGFR":"CrCl")+" assumes stable creatinine.";
+  /* Trimethoprim/Sulfamethoxazole at CrCl <15: the PJP dose there
+     (5–7.5 mg/kg q24h) is at or below 8 mg/kg/day, so the
+     consider-adjusted-body-weight rule does not apply and no ABW
+     label is written beside that dose (see basisLabel below). The
+     (IBW) / (ABW) definitions above the result exist only for that
+     label, so they come off in this one result too — the ideal and
+     adjusted weight lines themselves, the adjusted/total totals and
+     the dose note are unchanged. */
+  if(d.id==="tmpsmx"&&obese&&crcl<15){
+    weightsTxt=weightsTxt.replace(" (IBW)","").replace(" (ABW)","");
+  }
   var weightsEl=$("rWeights");
   if(vancoSettled&&obese){
     weightsEl.innerHTML=(bmiStandardCalc?'<span class="vanco-line">BMI: '+fmtBoundary(bmi,[30])+' kg/m²</span>':"")
@@ -4069,12 +4080,17 @@ $("checkBtn").addEventListener("click",function(){
      total body weight below BMI 30 and on ABW / IBW only at BMI ≥30.
      "Consider" drugs (Polymyxin B, Trimethoprim/Sulfamethoxazole)
      keep their conditional wording and their total-body-weight
-     totals beside the adjusted totals; Amphotericin B keeps its
+     totals beside the adjusted totals. The one exception is
+     Trimethoprim/Sulfamethoxazole at CrCl <15 mL/min: its PJP dose
+     there, 5–7.5 mg/kg q24h, is at or below the 8 mg/kg/day
+     threshold, so the adjusted-body-weight rule does not apply to
+     it and no ABW is written beside that dose. Amphotericin B keeps its
      total-body-weight exception warning. Thresholds and rates that
      are not doses (above 8 mg/kg/day, >5 mg/kg/day, mg/kg/min) sit
      in the dose note / warning and are never labelled. No dose,
      weight, band or number changes — only the basis is named. */
-  var basisLabel=(obesity&&obese&&w>ibw&&renalStatus==="none"&&d.id!=="colistin")
+  var basisLabel=(obesity&&obese&&w>ibw&&renalStatus==="none"&&d.id!=="colistin"
+      &&!(d.id==="tmpsmx"&&crcl<15))
     ?(OBESITY_BASIS[d.id]==="adjusted"?"ABW"
       :(OBESITY_BASIS[d.id]==="ideal"?"IBW":""))
     :"";
@@ -4095,6 +4111,17 @@ $("checkBtn").addEventListener("click",function(){
     }else{
       kg=labelBasis(kg);
     }
+  }
+  /* Trimethoprim/Sulfamethoxazole at CrCl <15 mL/min: the PJP dose
+     line itself (5–7.5 mg/kg trimethoprim (TMP) q24h) never carries
+     the ABW label, because that dose is at or below the
+     above-8-mg/kg/day threshold for considering adjusted body
+     weight. This guard strips the label from that one dose line
+     only; every number, the dose itself, all other text, the ABW
+     labels on the Trimethoprim/Sulfamethoxazole doses above the
+     threshold, and every other drug are unchanged. */
+  if(d.id==="tmpsmx"&&crcl<15){
+    dose=dose.replace(/(\bmg\/kg)\s+ABW\b/g,"$1");
   }
   $("rTop").style.display=(concise&&!vancoSettled)?"none":"";
   $("rBand").textContent=bandTxt;
