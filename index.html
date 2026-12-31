@@ -98,10 +98,11 @@
   .guide-obesity{background:#f7ecd4;color:#5f4008}
   .guide-general{background:#e3ebf8;color:#173f7a}
   .guide-box .dline+.dline{border-top-color:rgba(23,38,61,.18)}
-  /* Settled Vancomycin obesity result: the two calculated weights are
-     very small, each in its own coloured box; CrCl sits under them a
-     little larger; then Intermittent and Continuous infusion each get
-     their own box with that route's loading and maintenance doses. */
+  /* Settled Vancomycin result: in obesity the two calculated weights
+     are very small, each in its own coloured box; CrCl sits under them
+     a little larger. Intermittent always gets its own box with loading
+     and maintenance; Continuous infusion gets its own differently
+     coloured box only at CrCl ≥130 mL/min. */
   .result .weight-box{display:block;border-radius:7px;padding:5px 8px;margin-top:5px;
     font-size:.72rem;font-weight:700;line-height:1.35}
   .result .weight-box:first-child{margin-top:0}
@@ -119,6 +120,9 @@
   .result .vanco-indication{display:block;font-size:.82rem;font-weight:700;margin:-2px 0 7px}
   .result .vanco-line{display:block;margin-top:8px}
   .result .vanco-box .guide-box{font-size:.94rem;border:1px solid rgba(87,27,40,.18)}
+  .result .vanco-box .case-label,.result .vanco-box .regimen-head,
+  .result .dose .vanco-box .seq-label{color:inherit}
+  .result .vanco-box .dline+.dline{border-top-color:rgba(87,27,40,.18)}
   .result .vanco-maint-total{display:block;margin-top:5px;font-size:.92rem;line-height:1.4}
   .result .vanco-warning{display:block;margin-top:8px;font-size:.9rem;font-weight:700;line-height:1.4}
   .result .dose-note{display:block;margin-top:9px;font-size:.95rem;font-weight:600;
@@ -3367,18 +3371,20 @@ $("checkBtn").addEventListener("click",function(){
   var dispThresholds=bandThresholds(d);
   if(d.id==="imipenem")dispThresholds.push(90);
   if(d.id==="meropenem")dispThresholds.push(130);
-  if(d.special==="vanco")dispThresholds.push(10,30);
-  /* Settled Vancomycin obesity layout (BMI ≥30, no dialysis): tiny
-     coloured weight boxes first, CrCl under them a little larger, then
-     one box per route. Other obesity drugs keep the concise result. */
-  var vancoSettled=d.id==="vancomycin-iv"&&obese&&renalStatus==="none";
+  if(d.special==="vanco")dispThresholds.push(10,30,130);
+  /* Settled Vancomycin layout (no dialysis, any BMI): in obesity,
+     tiny coloured weight boxes first and CrCl under them a little
+     larger; Intermittent in its own box, and Continuous infusion in
+     its own box only when CrCl is at least 130 mL/min. Other obesity
+     drugs keep the concise result. */
+  var vancoSettled=d.id==="vancomycin-iv"&&renalStatus==="none";
   $("rCrcl").textContent=(vancoSettled?"CrCl: ":"")+fmtBoundary(crcl,dispThresholds);
   $("rCrclUnit").textContent=vancoSettled?"mL/min":(d.egfrBands?"mL/min/1.73 m² estimated glomerular filtration rate (eGFR, MDRD)":"mL/min creatinine clearance (CrCl)");
   $("calcAssumption").textContent=obesity
     ? "CrCl assumes stable creatinine."
     : "Use adjusted body weight if BMI \u226530. "+(d.egfrBands?"eGFR":"CrCl")+" assumes stable creatinine.";
   var weightsEl=$("rWeights");
-  if(vancoSettled){
+  if(vancoSettled&&obese){
     weightsEl.innerHTML='<span class="weight-box weight-ideal">Ideal body weight: '+fmtDose(ibw)+' kg</span>'
       +'<span class="weight-box weight-adjusted">Adjusted body weight: '+fmtDose(adjBw)+' kg</span>';
   }else{
@@ -3546,8 +3552,7 @@ $("checkBtn").addEventListener("click",function(){
        shown with every Vancomycin result — obese or not, and whether
        or not this patient's top total reaches it. */
     warn="Infuse each 1,000 mg over 60 minutes. Target AUC 400–600 mg·h/L (Bayesian AUC preferred). Initial maximum 4.5 g/day including the loading dose."
-      +(vancoFirstDayWarning&&!vancoSettled?"\nWARNING: "+vancoFirstDayWarning:"") /* obese: the warning already sits inside the Intermittent box */
-      +(!obese&&crcl>=130?"\n[[RB:Continuous infusion]]\nIndication: creatinine clearance (CrCl) ≥130 mL/min.\nIntensive care unit (ICU) only.\n"+vancoContinuousText:"");
+      +(vancoFirstDayWarning&&!vancoSettled?"\nWARNING: "+vancoFirstDayWarning:""); /* settled result: the warning already sits inside the Intermittent box; Continuous infusion is rendered below only at CrCl ≥130 */
   }else if(d.special==="foscarnet"){
     /* Band on the UNROUNDED adjusted CrCl: rounding first could move a
        patient across the 0.4 not-recommended boundary or a dose band. */
@@ -3800,10 +3805,11 @@ $("checkBtn").addEventListener("click",function(){
      body weight and the dose, with calculated alternatives and
      warnings shown. The band, timing and thin assumption line do not
      show; the agreed guide boxes and dose notes above are part of the
-     dose and stay. Vancomycin at BMI ≥30 is the settled exception:
-     CrCl shows under the tiny weight boxes, and Intermittent and
-     Continuous infusion each show in their own box. Every other drug
-     keeps the full result exactly as before. */
+     dose and stay. Vancomycin is the settled exception: CrCl shows
+     (under the tiny weight boxes in obesity), Intermittent shows in
+     its own box, and Continuous infusion shows in its own box only
+     at CrCl ≥130 mL/min. Every other drug keeps the full result
+     exactly as before. */
   var concise=obesity;
   if(concise&&(d.special==="amino-gt"||d.special==="amino-ak")){
     dose=dose.replace(/\s*— peak 30 min[\s\S]*$/,"")
@@ -3816,25 +3822,31 @@ $("checkBtn").addEventListener("click",function(){
   $("rDoseLabel").style.display=concise?"none":"";
   var doseHTML;
   if(vancoSettled){
-    /* Each route in its own box, with its own loading and maintenance.
-       The intermittent loading keeps the two Stanford guides separate
-       (their caps differ) until that point is settled; the continuous
-       box carries its CrCl ≥130 / ICU-only indication in the box, so
-       showing the route never reads as a dose for a lower CrCl. */
+    /* Intermittent in its own box, with its loading and maintenance.
+       In obesity the intermittent loading keeps the two Stanford
+       guides separate (their caps differ) until that point is settled.
+       Continuous infusion is added in its own box only at CrCl
+       ≥130 mL/min — at 129 mL/min or below it does not appear. */
     var vancoMaint=dose.replace(/^\[\[RA:Intermittent doses\]\]\n/,"");
+    var vancoLoadingHTML=guideHTML
+      ? '<span class="vanco-line"><b>Loading:</b></span>'+guideHTML
+      : '<span class="vanco-line"><b>Loading:</b> '
+        +linesHTML(loadingDose,"loading dose",true)+'</span>';
     doseHTML='<span class="vanco-box vanco-intermittent">'
       +'<span class="vanco-box-title">Intermittent</span>'
-      +'<span class="vanco-line"><b>Loading:</b></span>'+guideHTML
+      +vancoLoadingHTML
       +'<span class="vanco-line"><b>Maintenance:</b> '
       +linesHTML(vancoMaint,"maintenance dose",true)+'</span>'
       +(kg?'<span class="vanco-maint-total">'+linesHTML(kg,"maintenance dose",true)+'</span>':"")
       +(vancoFirstDayWarning?'<span class="vanco-warning">'+linesHTML(vancoFirstDayWarning,"maintenance dose",true)+'</span>':"")
       +'</span>'
-      +'<span class="vanco-box vanco-continuous">'
-      +'<span class="vanco-box-title">Continuous infusion</span>'
-      +'<span class="vanco-indication">Indication: CrCl \u2265130 mL/min \u00b7 ICU only</span>'
-      +linesHTML(vancoContinuousText,"maintenance dose",true)
-      +'</span>';
+      +(crcl>=130
+        ? '<span class="vanco-box vanco-continuous">'
+          +'<span class="vanco-box-title">Continuous infusion</span>'
+          +'<span class="vanco-indication">Indication: CrCl \u2265130 mL/min \u00b7 ICU only</span>'
+          +linesHTML(vancoContinuousText,"maintenance dose",true)
+          +'</span>'
+        : "");
   }else if(guideHTML&&dose){
     doseHTML=guideHTML+'<span class="dline"><b class="seq-label">Then — modified renal (maintenance) dose:</b> '
       +linesHTML(dose,"modified renal (maintenance) dose",true)+"</span>";
