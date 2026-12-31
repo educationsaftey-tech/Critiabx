@@ -3522,7 +3522,16 @@ $("checkBtn").addEventListener("click",function(){
      BMI <30 there are no ideal/adjusted notes at all — no BMI line and
      no weight-used line; Check Dose shows the dose directly. */
   if(obesity&&obese&&w>0&&ibw>0&&adjBw>0){
-    weightsTxt="Ideal body weight: "+fmtDose(ibw)+" kg\nAdjusted body weight: "+fmtDose(adjBw)+" kg";
+    /* The abbreviations are defined here, once, so the ABW / IBW
+       written beside the calculated dose below (for example
+       "10 mg/kg ABW IV q12h") is never a guess for a first-time
+       reader. Colistin (fixed dose by CrCl) and the total-body-weight
+       drugs carry no ABW / IBW dose, so their weight lines are
+       unchanged. */
+    var defineBasis=(OBESITY_BASIS[d.id]==="adjusted"||OBESITY_BASIS[d.id]==="ideal")
+      &&d.id!=="colistin";
+    weightsTxt="Ideal body weight"+(defineBasis?" (IBW)":"")+": "+fmtDose(ibw)+" kg"
+      +"\nAdjusted body weight"+(defineBasis?" (ABW)":"")+": "+fmtDose(adjBw)+" kg";
   }
   /* A result from the orange box names the BMI first, so the reader
      can see the box applies to this patient. If the entered weight
@@ -4044,6 +4053,48 @@ $("checkBtn").addEventListener("click",function(){
   if(concise&&(d.special==="amino-gt"||d.special==="amino-ak")){
     dose=dose.replace(/\s*— peak 30 min[\s\S]*$/,"")
              .replace(/\.\s*Peak 30 min[\s\S]*$/,"");
+  }
+  /* Weight basis written beside the dose itself, on the same line —
+     "10 mg/kg ABW IV q12h", "25 mg/kg IBW PO q6h" — for every one of
+     the 25 obesity drugs whose calculated dose is actually on
+     adjusted body weight (ABW) or ideal body weight (IBW), in the
+     Standard dose BMI ≥30 calculator and the Modified renal dose
+     calculator alike (the same result), so nobody calculates the
+     dose on the wrong weight. Only ABW and IBW are written: a dose
+     on total body weight (BMI <30, Fluconazole, Vancomycin) carries
+     no label, and neither do the fixed gram doses of the other
+     obesity drugs or Colistin's fixed dose by CrCl. The generic
+     Standard dose (BMI <30) box and the Modified renal reference
+     bands are not labelled, because there the same mg/kg dose is on
+     total body weight below BMI 30 and on ABW / IBW only at BMI ≥30.
+     "Consider" drugs (Polymyxin B, Trimethoprim/Sulfamethoxazole)
+     keep their conditional wording and their total-body-weight
+     totals beside the adjusted totals; Amphotericin B keeps its
+     total-body-weight exception warning. Thresholds and rates that
+     are not doses (above 8 mg/kg/day, >5 mg/kg/day, mg/kg/min) sit
+     in the dose note / warning and are never labelled. No dose,
+     weight, band or number changes — only the basis is named. */
+  var basisLabel=(obesity&&obese&&w>ibw&&renalStatus==="none"&&d.id!=="colistin")
+    ?(OBESITY_BASIS[d.id]==="adjusted"?"ABW"
+      :(OBESITY_BASIS[d.id]==="ideal"?"IBW":""))
+    :"";
+  if(basisLabel){
+    var labelBasis=function(text){
+      return String(text||"").replace(
+        /(\b(?:mg|units)\/kg(?:\/day)?)(?!\s*(?:ABW|IBW)\b)(?!\/(?:min|hour)\b)/g,
+        "$1 "+basisLabel);
+    };
+    dose=labelBasis(dose);
+    altTxt=labelBasis(altTxt);
+    if(d.id==="tmpsmx"){
+      /* The calculated totals show the adjusted and the total body
+         weight sections side by side: only the adjusted section's
+         mg/kg/day references take the ABW label. */
+      var tbwAt=kg.search(/\n(?:50% dose — )?total body weight/i);
+      kg=tbwAt>-1?labelBasis(kg.slice(0,tbwAt))+kg.slice(tbwAt):labelBasis(kg);
+    }else{
+      kg=labelBasis(kg);
+    }
   }
   $("rTop").style.display=(concise&&!vancoSettled)?"none":"";
   $("rBand").textContent=bandTxt;
