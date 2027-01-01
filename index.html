@@ -443,6 +443,12 @@
   .bmi-obesity-box .bmi-obesity-main{font-size:1.18rem}
   .bmi-obesity-dose{display:block;font-size:1.05rem;font-weight:700;line-height:1.3;margin-top:2px}
   .bmi-obesity-note{display:block;font-size:.78rem;font-weight:600;line-height:1.3;margin-top:3px}
+  /* Bullet dose lines (Meropenem / Cefepime BMI ≥30: uUTI, then other
+     infections) hang from their bullet, each case on its own line. */
+  .dline.bullet-line{padding-left:1.1em;text-indent:-1.1em}
+  .dline.src-line.bullet-line{margin-left:0;margin-right:0;
+    padding-left:9px;text-indent:0}
+  .dose-bullet{font-weight:800}
   /* Labels inside the orange box stay white on orange — except
      inside a source-coloured line, whose light background takes the
      source's own dark text colour (Cefepime IDSA loading dose). */
@@ -2223,7 +2229,7 @@ var DRUGS = [
  timing:"IHD: give after haemodialysis on HD days.",
  hep:null, other:"Susceptible-dose dependent (SDD); all C. glabrata isolates are considered SDD or resistant.\nHepatic: Use caution in liver dysfunction; monitor liver function tests and discontinue fluconazole if clinical signs of liver disease attributable to fluconazole develop. Consult Infectious Diseases / hepatology in severe hepatic impairment."},
 {id:"flucytosine",n:"Flucytosine",c:"antifungal",r:"PO capsules — combination therapy, not monotherapy. Use ideal body weight in obesity (body mass index (BMI) ≥30)",noDataIn:"FDA label / IDSA guidance",
- std:"[[IDSA]] Usual dose (IDSA): 25 mg/kg PO q6h (100 mg/kg/day).\n[[FDA]] FDA-labelled range: 50–150 mg/kg/day PO divided q6h. For serious Candida and/or Cryptococcus infection, in combination — with amphotericin B for systemic candidiasis and cryptococcosis; resistance emerges during monotherapy. Monitor serum flucytosine concentration, renal function, leucocyte and platelet counts, and liver function.",
+ std:"[[IDSA]] CrCl ≥40: 25 mg/kg PO q6h, 100 mg/kg/day.\n[[FDA]] 50–150 mg/kg/day PO divided q6h.\nFor serious Candida and/or Cryptococcus infection, in combination — with amphotericin B for systemic candidiasis and cryptococcosis; resistance emerges during monotherapy. Monitor serum flucytosine concentration, renal function, leucocyte and platelet counts, and liver function.",
  bands:[[40,9999,"25 mg/kg PO q6h"],[20,39,"25 mg/kg PO q12h"],[10,19,"25 mg/kg PO q24h"],[0,9,"25 mg/kg PO q48h — then guide further doses by serum level, renal function, blood counts and liver function"]],
  bandNote:"Use with extreme caution in renal impairment. [[FDA]] The FDA label gives no creatinine clearance (CrCl) table; [[IDSA]] these intervals express the IDSA cryptococcal guidance of 50% of the standard daily dose at CrCl 20–40 mL/min and 25% at CrCl 10–20 mL/min, with the CrCl <10 q48h interval from the HIV opportunistic infections kidney-dosing table. Exact boundaries are assigned as shown (CrCl exactly 40: q6h; exactly 20: q12h; exactly 10: q24h). Adjust by serum level, renal function, blood counts and liver function.",
  ihd:"No intermittent haemodialysis dose is stated in the FDA label or IDSA guidance. Haemodialysis rapidly lowers serum concentrations.",
@@ -2754,16 +2760,28 @@ function linesHTML(text,thenLabel,noTransform){
         .replace(/^\s+|\s+$/g,"");
       if(part)part=part.charAt(0).toUpperCase()+part.slice(1);
     }
+    /* A leading bullet stays first, before any source pill, so the
+       bullet cases read as a list: "• IDSA uUTI: …" over
+       "• Other infections: …". */
+    var bullet="";
+    if(/^•\s+/.test(part)){
+      bullet='<span class="dose-bullet" aria-hidden="true">•</span> ';
+      part=part.replace(/^•\s+/,"");
+    }
     var inner=(i===0&&wholeQualifies&&/, then /i.test(part))
       ?doseHTML(part,thenLabel)
       :lineHTML(part,thenLabel);
     var cls=/^[^:]{3,70}\bregimen:/i.test(part)?"dline regimen-line":"dline";
-    if(srcM){cls+=" src-line src-"+SRC_CLASS[srcM[1]]+(exactSrc?" src-exact-"+SRC_CLASS[srcM[1]]:"");inner=(exactSrc?"":srcPillHTML(srcM[1]))+inner;lastSrc=srcM[1];}
-    else if(lastSrc){
-      /* Every sentence of the same source paragraph keeps that
-         source's colour, without repeating the pill. An explicit
-         newline in the data ends the source paragraph. */
-      cls+=" src-line src-"+SRC_CLASS[lastSrc];
+    if(bullet)cls+=" bullet-line";
+    if(srcM){cls+=" src-line src-"+SRC_CLASS[srcM[1]]+(exactSrc?" src-exact-"+SRC_CLASS[srcM[1]]:"");inner=bullet+(exactSrc?"":srcPillHTML(srcM[1]))+inner;lastSrc=srcM[1];}
+    else{
+      if(bullet)inner=bullet+inner;
+      if(lastSrc){
+        /* Every sentence of the same source paragraph keeps that
+           source's colour, without repeating the pill. An explicit
+           newline in the data ends the source paragraph. */
+        cls+=" src-line src-"+SRC_CLASS[lastSrc];
+      }
     }
     h+='<span class="'+cls+'">'+inner+"</span>";
   }
@@ -2838,6 +2856,10 @@ var STD_CONDITION_OVERRIDE={
   "voriconazole":{cond:"No renal dose adjustment — IV vehicle accumulates if CrCl <50, consider PO:",dose:"IV: First / loading doses: 6 mg/kg q12h for 2 doses · Then — maintenance dose: 4 mg/kg q12h. PO (total body weight ≥40 kg): First / loading doses: 400 mg q12h for 2 doses · Then — maintenance dose: 200 mg q12h. PO (total body weight <40 kg): First / loading doses: 200 mg q12h for 2 doses · Then — maintenance dose: 100 mg q12h"},
   "cephalexin":{useStd:true},
   "tmpsmx":{useStd:true},
+  /* Flucytosine: the CrCl ≥40 condition belongs to the IDSA line
+     only, so it is written on that line in SPECIAL_SITUATIONS and
+     not as a heading over the IDSA and FDA lines together. */
+  "flucytosine":{cond:"Standard dose:"},
   "rifampin":{useStd:true,cond:"No renal dose adjustment — caution if dose >600 mg/day in renal impairment; hepatic maximum 8 mg/kg/day:"},
   "foscarnet":{cond:"Adjusted CrCl > 1.4 mL/min/kg:",dose:"HSV: 40 mg/kg IV q12h or 40 mg/kg IV q8h. CMV induction: 60 mg/kg IV q8h or 90 mg/kg IV q12h. CMV maintenance: 90 mg/kg IV q24h or 120 mg/kg IV q24h"},
   "cefepime-enmetazobactam":{cond:"eGFR 60–129 mL/min/1.73 m\u00b2:"},
@@ -2887,10 +2909,12 @@ var SPECIAL_SITUATIONS={
      already states the BMI ≥30 ceiling dose. The underlying std text
      keeps the full source wording. */
   "meropenem":{dose:"1 g IV q8h",
-    ifs:[["Cystic fibrosis or central nervous system (CNS) infection","2 g IV q8h"],
+    ifs:[["Cystic fibrosis","2 g IV q8h"],
+         ["central nervous system (CNS) infection","2 g IV q8h"],
          ["uncomplicated urinary tract infection (uUTI)","[[IDSA]] 1 g IV q8h over 30 minutes (IDSA AMR)"],
-         ["all other infections","[[IDSA]] 1–2 g IV q8h over 3 hours if feasible; 2 g preferred for central nervous system (CNS) infections, extracorporeal membrane oxygenation (ECMO), or creatinine clearance (CrCl) ≥130 mL/min (IDSA AMR)"],
-         ["CrCl ≥130 mL/min/1.73 m², or life-threatening infection with resistant organisms (minimum inhibitory concentration [MIC] 2 mg/L)","[[STANFORD]] 2 g IV q8h extended infusion may be considered (Stanford)"]],
+         ["all other infections","[[IDSA]] 1–2 g IV q8h over 3 hours if feasible (IDSA AMR); 2 g preferred if central nervous system (CNS) infection; 2 g preferred if extracorporeal membrane oxygenation (ECMO); 2 g preferred if creatinine clearance (CrCl) ≥130 mL/min"],
+         ["CrCl ≥130 mL/min/1.73 m²","[[STANFORD]] 2 g IV q8h extended infusion may be considered (Stanford)"],
+         ["life-threatening infection with resistant organisms (minimum inhibitory concentration [MIC] 2 mg/L)","[[STANFORD]] 2 g IV q8h extended infusion may be considered (Stanford)"]],
     note:"3-hour extended infusion, except uUTI (30 minutes, IDSA). Usual dose covers febrile neutropenia, pneumonia and Pseudomonas."},
   "cefepime":{dose:"1 g IV q8h or 2 g IV q12h",
     ifs:[["pulmonary infection / neutropenic fever / central nervous system (CNS) infection / confirmed pseudomonal or severe infection","[[STANFORD]] 2 g IV q8h over 4 hours (Stanford).\n[[IDSA]] First / loading dose: 2 g IV stat dose over 30 minutes · Then — maintenance dose: 2 g IV q8h over 3 hours (IDSA)"],
@@ -2974,7 +2998,7 @@ var SPECIAL_SITUATIONS={
          ["Candida prophylaxis in haematopoietic stem-cell transplant recipients","50 mg IV q24h"],
          ["native-valve Candida endocarditis, high-dose echinocandin option (Infectious Diseases consult)","150 mg IV q24h (IDSA candidiasis)"]],
     note:"Monitor hepatic function and discontinue if severe hepatic dysfunction occurs."},
-  "flucytosine":{dose:"[[IDSA]] 25 mg/kg PO q6h (100 mg/kg/day) (IDSA).\n[[FDA]] FDA-labelled range: 50–150 mg/kg/day PO divided q6h",
+  "flucytosine":{dose:"[[IDSA]] CrCl ≥40: 25 mg/kg PO q6h, 100 mg/kg/day.\n[[FDA]] 50–150 mg/kg/day PO divided q6h",
     note:"Serious Candida and/or Cryptococcus infection, in combination — with amphotericin B for systemic candidiasis and cryptococcosis. Resistance emerges during monotherapy. Monitor serum concentration, renal function, leucocyte and platelet counts, and liver function."},
   "itraconazole":{dose:"Capsules, blastomycosis / histoplasmosis: 200 mg PO q24h; if no improvement or progressive disease, increase in 100 mg increments to a maximum of 400 mg/day, with doses above 200 mg/day divided into two doses",
     ifs:[["capsules, aspergillosis","200–400 mg PO daily"],
@@ -3131,14 +3155,14 @@ var BMI_FIXED_DOSE={
     note:"If creatinine clearance (CrCl) is low, the Modified renal dose applies."},
   "caspofungin":{dose:"70 mg IV stat dose, then 50–70 mg IV q24h",
     note:"70 mg/day may be considered in serious infection. One pharmacokinetic study suggests 70 mg/day if body weight >80 kg in critical illness. Child-Pugh B: 70 mg IV on day 1, then 35 mg IV q24h — see Modified hepatic dose."},
-  "cefepime":{dose:"[[IDSA]] Pulmonary / neutropenic fever / central nervous system (CNS) / confirmed pseudomonal or severe infection — First / loading dose: 2 g IV stat dose over 30 minutes.\nUp to 2 g IV q8h (extended infusion)\n[[STANFORD]] Infuse over 4 hours (Stanford).\n[[IDSA]] Infuse over 3 hours (IDSA).",
+  "cefepime":{dose:"[[IDSA]] Pulmonary / neutropenic fever / central nervous system (CNS) / confirmed pseudomonal or severe infection — First / loading dose: 2 g IV stat dose over 30 minutes.\n[[IDSA]] • uUTI: 1 g IV q8h over 30 minutes.\n• Other infections: up to 2 g IV q8h (extended infusion).\n[[STANFORD]] Infuse over 4 hours (Stanford).\n[[IDSA]] Infuse over 3 hours (IDSA).",
     note:"Ceiling dose — extended infusion preferred if critically ill or creatinine clearance (CrCl) is high. If CrCl is low, the Modified renal dose applies."},
   "ceftazidime":{dose:"Up to 2 g IV q8h (extended infusion)",
     note:"Ceiling dose — extended infusion preferred if critically ill or creatinine clearance (CrCl) is high. If CrCl is low, the Modified renal dose applies."},
   "ceftriaxone":{dose:"2 g IV q12–24h",
     note:"If severe hypoalbuminaemia (albumin ≤2.5 g/dL) and response is poor, consider alternative therapy."},
   "clindamycin":{dose:"IV: 600 mg q6h\nor 900 mg q8h\nPO: 450–600 mg q6h\nor 600–900 mg q8h"},
-  "meropenem":{dose:"Up to 2 g IV q8h over 3 hours (extended infusion)",
+  "meropenem":{dose:"[[IDSA]] • uUTI: 1 g IV q8h over 30 minutes.\n• Other infections: up to 2 g IV q8h over 3 hours (extended infusion).",
     note:"Ceiling dose — particularly if critically ill. If creatinine clearance (CrCl) is low, the Modified renal dose applies."},
   "piptazo":{dose:"Up to 4.5 g IV q8h over 4 hours (extended infusion)\nor 4.5 g IV q6h over 30 minutes\nCreatinine clearance (CrCl) 100–<150 mL/min: up to 4.5 g IV q6h over 4 hours (extended infusion)",
     note:"Ceiling dose. If creatinine clearance (CrCl) is low, the Modified renal dose applies. Caution: at minimum inhibitory concentration (MIC) 16 mg/L and CrCl 150 mL/min, these regimens may be insufficient."}
@@ -3656,6 +3680,15 @@ $("checkBtn").addEventListener("click",function(){
      is still estimated on adjusted body weight. */
   if(d.id==="tmpsmx"&&obese&&crcl<=30){
     weightsTxt=weightsTxt.replace(" (IBW)","").replace(" (ABW)","");
+    /* The two weight lines above this result are there for the CrCl
+       estimate only — the dose totals below are on total body
+       weight — so each line says so, instead of reading as the
+       dosing weight. */
+    if(renalStatus==="none"){
+      weightsTxt=weightsTxt
+        .replace("Ideal body weight:","Ideal body weight (for CrCl):")
+        .replace("Adjusted body weight:","Adjusted body weight (for CrCl):");
+    }
   }
   var weightsEl=$("rWeights");
   if(vancoSettled&&obese){
