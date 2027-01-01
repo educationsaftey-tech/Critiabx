@@ -399,6 +399,7 @@
   .std-condition .cond-title{font-size:1.15rem;font-weight:800;color:var(--t-deep);
     margin:0 0 8px;line-height:1.3}
   .std-condition .cond-dose{font-size:1.12rem;font-weight:600;line-height:1.5;margin:0}
+  .std-condition .cond-scope{font-size:.98rem;margin:8px 0 0}
   /* Special situations live INSIDE the Standard dose box, under the usual
      dose — "If CNS: 2 g IV q8h" — never as a separate box/page. */
   .std-special{margin-top:12px;border-top:1px solid var(--line);padding-top:11px}
@@ -2046,7 +2047,7 @@ var DRUGS = [
  timing:"IHD: give post-HD only.",
  hep:null, other:"[[IDSA]] Once-daily regimens (IDSA AMR): uncomplicated urinary tract infection (uUTI) single dose amikacin 15 mg/kg IV once, {{FDAEMA:maximum 1.5 g/day}}; complicated urinary tract infection (cUTI) amikacin 15 mg/kg IV once, {{FDAEMA:maximum 1.5 g/day}}, subsequent doses by pharmacokinetic evaluation.",doseTable:true},
 {id:"vancomycin-iv",n:"Vancomycin (IV)",c:"antibiotic",r:"IV. Loading dose on total body weight in obesity (body mass index (BMI) ≥30)",special:"vanco",
- std:"First / loading dose: normal renal function 20–35 mg/kg IV stat dose using total body weight, maximum 3 g; modified loading dose 20–25 mg/kg, maximum 2 g, if body mass index (BMI) \u226530, creatinine clearance (CrCl) <30 / acute kidney injury (AKI), intermittent haemodialysis (IHD) or continuous renal replacement therapy (CRRT) (the 3 g maximum applies only to the normal-renal-function loading dose without those modifiers).\n[[MAINT]]\n[[RA:Intermittent doses]]\nBy CrCl (Stanford Health Care (SHC) guide). CrCl ≥90: 15 mg/kg IV q8–12h.\n[[RB:Continuous infusion]]\nIndication: creatinine clearance (CrCl) ≥130 mL/min.\nIntensive care unit (ICU) only.\nFirst / loading dose: 15–20 mg/kg IV stat dose, maximum 3 g.\nThen — maintenance dose: 20–25 mg/kg/day by continuous infusion.\nRandom level 24 hours after starting.\nTarget concentration: 17–25 mg/L, with Infectious Diseases / pharmacy.\nAdministration, limits and target: infuse each 1,000 mg over 60 minutes. Round doses to the nearest 250 mg; maximum 2 g per single maintenance dose and 4.5 g/day initially including the loading dose. Target: area under the curve (AUC) 400–600 mg·h/L (AUC / minimum inhibitory concentration (MIC) 400–600, assuming MIC 1 mg/L; Bayesian AUC estimation preferred over trough-only monitoring).",
+ std:"First / loading dose: normal renal function 20–35 mg/kg IV stat dose using total body weight, maximum 3 g; modified loading dose 20–25 mg/kg, maximum 2 g, if body mass index (BMI) \u226530, creatinine clearance (CrCl) <30 / acute kidney injury (AKI), intermittent haemodialysis (IHD) or continuous renal replacement therapy (CRRT) (the 3 g maximum applies only to the normal-renal-function loading dose without those modifiers).\n[[MAINT]]\n[[RA:Intermittent doses]]\nBy CrCl (Stanford Health Care (SHC) guide). CrCl ≥90: 15 mg/kg IV q8–12h.\n[[RB:Continuous infusion]]\nFirst / loading dose: 15–20 mg/kg IV stat dose, maximum 3 g.\nIndication: creatinine clearance (CrCl) ≥130 mL/min.\nIntensive care unit (ICU) only.\nThen — maintenance dose: 20–25 mg/kg/day by continuous infusion.\nRandom level 24 hours after starting.\nTarget concentration: 17–25 mg/L, with Infectious Diseases / pharmacy.\nAdministration, limits and target: infuse each 1,000 mg over 60 minutes. Round doses to the nearest 250 mg; maximum 2 g per single maintenance dose and 4.5 g/day initially including the loading dose. Target: area under the curve (AUC) 400–600 mg·h/L (AUC / minimum inhibitory concentration (MIC) 400–600, assuming MIC 1 mg/L; Bayesian AUC estimation preferred over trough-only monitoring).",
  bands:[[90,9999,"15 mg/kg IV q8–12h"],[51,89,"10–20 mg/kg IV q12h"],[30,50,"10–15 mg/kg IV q12h to 20 mg/kg IV q24h"],[10,29,"10–15 mg/kg IV q24h to 15 mg/kg IV q48h"],[0,9,"Dose by level"]],
  bandNote:"Normal renal function: First / loading dose: 20–35 mg/kg IV stat dose (total body weight, maximum 3 g). Modified loading dose 20–25 mg/kg, maximum 2 g, if body mass index (BMI) \u226530 or creatinine clearance (CrCl) <30 / acute kidney injury (AKI). The 3 g maximum applies only to the normal-renal-function loading dose without those modifiers. Then — modified renal (maintenance) dose: the band dose in the reference bands below.",
  ihd:"First / loading dose: 20–25 mg/kg IV stat dose (maximum 2 g) · Then — modified renal (maintenance) dose: dose by level, given post-HD", crrt:"First / loading dose: 20–25 mg/kg IV stat dose (maximum 2 g) · Then — modified renal (maintenance) dose: 10–15 mg/kg IV q24h (maximum 2 g/dose) — AUC target 400–600 mg·h/L", timing:"IHD: give post-HD and dose by level.",
@@ -2910,10 +2911,22 @@ var STD_CONDITION_OVERRIDE={
   "cefepime-enmetazobactam":{cond:"Standard dose:",useStd:true},
   "sulbactam-durlobactam":{cond:"CrCl ≥45 to <130:"},
   "plazomicin":{useStd:true},
-  "meropenem-vaborbactam":{cond:"eGFR \u2265 50 mL/min/1.73 m\u00b2:"},
   "colistin":{cond:"Standard dose:",useStd:true,dose:"First / loading dose — all CrCl bands: 300 mg CBA (~9.1 million IU) IV stat dose, infused over 0.5–1 hour; first maintenance dose 12–24 hours later.\nNormal renal function: 300–360 mg CBA/day, divided q12h, each dose infused over 0.5–1 hour.\nCrCl \u226590 table dose: 360 mg CBA/day, divided q12h, each dose infused over 0.5–1 hour.\nPrescribe in one unit only: mg CBA or million IU — not both."},
   "ceftriaxone":{cond:"No renal dose adjustment:"},
-  "linezolid":{cond:"No renal dose adjustment — haemodialysis: give after haemodialysis on HD days; CRRT: no change:"},
+  "ciprofloxacin":{cond:"Standard dose:",hideCond:true},
+  "levofloxacin":{cond:"Standard dose — severe-infection dose above at CrCl ≥ 50 mL/min:"},
+  "ertapenem":{useStd:true},
+  "azithromycin":{useStd:true},
+  "moxifloxacin":{useStd:true},
+  "fidaxomicin":{useStd:true},
+  "tedizolid":{useStd:true},
+  "imipenem-relebactam":{useStd:true},
+  "meropenem-vaborbactam":{cond:"eGFR ≥ 50 mL/min/1.73 m²:",useStd:true,hideCond:true},
+  "cefepime-enmetazobactam":{hideCond:true},
+  "ceftazavi":{hideCond:true},
+  "clindamycin":{cond:"Standard dose (BMI <30) — No renal dose adjustment, same dose on haemodialysis and CRRT:"},
+  "plazomicin":{cond:"Standard dose — FDA dose above at CrCl ≥ 60 mL/min; IDSA lines as written:",useStd:true},
+  "linezolid":{cond:"No renal dose adjustment — haemodialysis: give after haemodialysis on HD days; CRRT: no change:",useStd:true},
   "eravacycline":{cond:"No renal dose adjustment:",dose:"1 mg/kg IV q12h (actual body weight), infused over approximately 1 hour, for 4–14 days. Strong cytochrome P450 3A (CYP3A) inducer: 1.5 mg/kg IV q12h; except in Child-Pugh C, where no combined hepatic-plus-inducer dose is established — see Modified hepatic dose."},
   "tigecycline":{cond:"No renal / haemodialysis dose adjustment:"},
   "nafcillin":{cond:"Renal impairment alone: no dose adjustment — hepatic plus renal impairment: adjustment may be necessary:"},
@@ -2928,7 +2941,7 @@ var STD_CONDITION_OVERRIDE={
   "isoniazid":{cond:"No renal dose adjustment — dose by weight, maximum 300 mg/day:"},
   "minocycline":{cond:"Standard dose — renal impairment maximum 200 mg in 24 hours (FDA label):",useStd:true},
   "cefuroxime":{cond:"IV: CrCl >20 · PO: CrCl \u2265 30",useStd:true},
-  "clarithromycin":{cond:"CrCl \u2265 30:",useStd:true},
+  "clarithromycin":{cond:"Standard dose — indication doses above at CrCl ≥ 30 mL/min; atazanavir / protease-inhibitor lines as written:",useStd:true},
   "erythromycin":{cond:"No renal dose adjustment stated in FDA label:",useStd:true},
   "dicloxacillin":{cond:"No renal dose adjustment stated in FDA label:",useStd:true},
   "cloxacillin":{cond:"No CrCl band stated in Irish HPRA Orbenin SmPC:",useStd:true},
@@ -3059,7 +3072,7 @@ var SPECIAL_SITUATIONS={
     ifs:[["oesophageal candidiasis","150 mg IV q24h"],
          ["Candida prophylaxis in haematopoietic stem-cell transplant recipients","50 mg IV q24h"],
          ["native-valve Candida endocarditis, high-dose echinocandin option (Infectious Diseases consult)","150 mg IV q24h (IDSA candidiasis)"]],
-    note:"Monitor hepatic function and discontinue if severe hepatic dysfunction occurs."},
+    note:"Infuse over 1 hour."},
   "flucytosine":{dose:"[[IDSA]] CrCl ≥40: 25 mg/kg PO q6h, 100 mg/kg/day.\n[[FDA]] 50–150 mg/kg/day PO divided q6h",
     note:"Serious Candida and/or Cryptococcus infection, in combination — with amphotericin B for systemic candidiasis and cryptococcosis. Resistance emerges during monotherapy. Monitor serum concentration, renal function, leucocyte and platelet counts, and liver function."},
   "itraconazole":{dose:"Capsules, blastomycosis / histoplasmosis: 200 mg PO q24h.\nIf no improvement or progressive disease: increase in 100 mg increments to a maximum of 400 mg/day.\nDoses above 200 mg/day: divided into two doses",
@@ -3124,26 +3137,17 @@ var SPECIAL_SITUATIONS={
    standard-dose comparison keep the full wording. Anything doubtful —
    a different dose, a safety warning, a source conflict — is kept. */
 var STD_BELOW_OVERRIDE={
-  "ertapenem":"",
-  "azithromycin":"",
-  "clindamycin":"No renal dose adjustment, same dose on haemodialysis and CRRT.",
-  "linezolid":"",
-  "moxifloxacin":"",
+  "clindamycin":"",
   "cefiderocol":"",
   "ceftazavi":"",
   "polymyxinb":"Doses are in units (10,000 units = 1 mg).",
   "ethambutol":"By lean body weight: 40–55 kg → 800 mg · 56–75 kg → 1,200 mg · 76–90 kg → 1,600 mg.",
   "pyrazinamide":"By lean body weight: 40–55 kg → 1,000 mg · 56–75 kg → 1,500 mg · 76–90 kg → 2,000 mg.",
   "isoniazid":"300 mg PO q24h only at body weight ≥60 kg.",
-  "fidaxomicin":"",
-  "tedizolid":"",
   "gentamicin":"Conventional (traditional) dosing for Gram-negative infections.",
   "tobramycin":"Conventional (traditional) dosing for Gram-negative infections.",
   "amikacin":"Conventional (traditional) dosing for Gram-negative infections.\n[[FDAEMA]] Maximum: 1.5 g/day (FDA / EMA).",
   "eravacycline":"",
-  "imipenem-relebactam":"",
-  "meropenem-vaborbactam":"",
-  "minocycline":"",
   "amphotericin":"Infuse over approximately 120 minutes (may reduce to approximately 60 minutes if well tolerated). Amphotericin formulations are not interchangeable or substitutable mg-per-mg. Monitor renal function, potassium, magnesium and infusion reactions. In obesity (body mass index (BMI) ≥30), use adjusted body weight; total body weight in life-threatening infection and/or critical illness, with caution at doses >5 mg/kg/day.",
   "isavuconazole":"372 mg isavuconazonium = 200 mg isavuconazole. Maintenance starts 12–24 hours after the last loading dose. IV: infuse over a minimum of 1 hour via an in-line filter (0.2–1.2 micron); do not give IV bolus.",
   "posaconazole":"Delayed-release tablet and IV use the dose above. IV: give via central venous line / peripherally inserted central catheter (PICC) by slow IV infusion over approximately 90 minutes through a 0.22-micron polyethersulfone (PES) / polyvinylidene fluoride (PVDF) in-line filter; do not give IV bolus (peripheral infusion over 30 minutes is a single-dose bridge only). Oral suspension — prophylaxis in high-risk haematology / haematopoietic stem-cell transplant patients: 200 mg PO three times daily. Oral suspension (not substitutable with delayed-release tablets, IV or PowderMix) — oropharyngeal candidiasis 100 mg PO twice daily on day 1.\nThen 100 mg PO daily for 13 days; refractory oropharyngeal candidiasis 400 mg PO twice daily. Suspension, delayed-release tablets and IV are NOT interchangeable.",
@@ -3225,7 +3229,7 @@ var BMI_FIXED_DOSE={
   "ceftazidime":{dose:"[[STANFORD]] Up to 2 g IV q8h (extended infusion) (Stanford Obesity)",
     note:"Ceiling dose — extended infusion preferred if critically ill or creatinine clearance (CrCl) is high. If CrCl is low, the Modified renal dose applies."},
   "ceftriaxone":{dose:"[[STANFORD]] Obesity dose: 2 g IV q12–24h (Stanford Obesity).\n[[STANFORD]] Meningitis / E. faecalis endocarditis: 2 g IV q12h (Stanford General).\n[[STANFORD]] Other infections: up to 2 g IV q24h (Stanford General).",
-    note:"[[STANFORD]] If severe hypoalbuminaemia (albumin ≤2.5 g/dL) and response is poor, consider alternative therapy (Stanford Obesity).\n[[FDA]] Maximum total daily dose: 4 g/day (FDA label).\n[[FDA]] Hepatic impairment with significant renal impairment: maximum 2 g/day (FDA label)."},
+    note:"[[STANFORD]] If severe hypoalbuminaemia (albumin ≤2.5 g/dL) and response is poor, consider alternative therapy (Stanford Obesity)."},
   "clindamycin":{dose:"[[STANFORD]] IV: 600 mg q6h (Stanford Obesity).\n[[STANFORD]] IV: 900 mg q8h (Stanford Obesity).\n[[STANFORD]] PO: 450–600 mg q6h (Stanford Obesity).\n[[STANFORD]] PO: 600–900 mg q8h (Stanford Obesity).",
     note:"Note: Manufacturer maximum: 2,700 mg/day in severe infections (Stanford Obesity).\n4,800 mg/day has been given by intermittent or continuous infusion for life-threatening infections (Stanford Obesity)."},
   "meropenem":{dose:"[[IDSA]] • uUTI: 1 g IV q8h over 30 minutes.\n[[STANFORD]] • Other infections: up to 2 g IV q8h over 3 hours (extended infusion) (Stanford Obesity).",
@@ -3305,16 +3309,19 @@ function standardConditionHTML(d){
      Standard dose page is unchanged. */
   if(hasBmiStandardBox(d)){
     if(cond.indexOf("Standard dose (BMI <30")!==0){
-      if(cond!=="Standard dose:")dose=cond.replace(/:$/,"")+": "+dose;
-      cond="Standard dose (BMI <30):";
+      cond=cond==="Standard dose:"
+        ?"Standard dose (BMI <30):"
+        :"Standard dose (BMI <30) — "+cond;
     }
   }
-  /* The condition heading is divided like everything else: a heading
-     carrying two facts ("No renal / haemodialysis dose adjustment —
-     CRRT: no guidance…") shows each fact on its own line instead of
-     one heading stretched over the regimens below it. */
-  var html='<div class="std-condition"><p class="cond-title">'+linesHTML(cond,"maintenance dose")+'</p>'
-    +'<p class="cond-dose">'+linesHTML(dose,"maintenance dose")+'</p>';
+  /* Dose first in every antimicrobial (Ashraf, 2027-01-01): the
+     explicit dose/regimen opens the box, its scope/condition follows
+     immediately underneath attached to it, then special situations
+     and notes. A condition heading carrying two facts still shows
+     each fact on its own line. */
+  if(ov.hideCond)cond="";
+  var html='<div class="std-condition"><p class="cond-dose">'+linesHTML(dose,"maintenance dose")+'</p>'
+    +(cond?'<p class="cond-title cond-scope">'+linesHTML(cond,"maintenance dose")+'</p>':'');
   /* Special situations inside this same box, under the usual dose:
      "If CNS: 2 g IV q8h". No separate box, no separate page. */
   if(sp&&sp.ifs&&sp.ifs.length){
@@ -4813,7 +4820,7 @@ var SECTION_TITLES={standard:"Standard dose",extended:"Extended-interval dose",
    chosen silently. */
 var VANCO_AUC_LOADING="Stanford Vancomycin Guide (2026): First / loading dose: approximately 25 mg/kg actual body weight, stat dose. Modified loading dose 20–25 mg/kg, stat dose, maximum 2 g: obesity, creatinine clearance (CrCl) <30 mL/min, acute kidney injury, continuous renal replacement therapy, or emergent treatment when serum creatinine is unavailable.";
 var VANCO_AUC_MAINTENANCE="CrCl 10–129 mL/min: Bayesian area under the curve (AUC)-guided dosing. Target area under the curve over 24 hours (AUC24): 400–600 mg·h/L. Maximum initial dose: 2 g per dose and 4.5 g per 24 hours, including the loading dose.\nCrCl ≥130 mL/min: use the Standard dose — Continuous infusion page for this AUC Based pathway; do not use this intermittent maintenance line.";
-var VANCO_AUC_CONT_LOADING="Indication: creatinine clearance (CrCl) ≥130 mL/min.\nIntensive care unit (ICU) only.\nFirst / loading dose: 15–20 mg/kg IV stat dose, maximum 3 g.";
+var VANCO_AUC_CONT_LOADING="First / loading dose: 15–20 mg/kg IV stat dose, maximum 3 g.\nIndication: creatinine clearance (CrCl) ≥130 mL/min.\nIntensive care unit (ICU) only.";
 var VANCO_AUC_CONT_MAINTENANCE="Then — maintenance dose: 20–25 mg/kg/day by continuous infusion.\nInitial maximum 4.5 g/day including the loading dose.\nRandom level 24 hours after starting.\nTarget concentration: 17–25 mg/L, with Infectious Diseases / pharmacy.\nStanford exclusions from continuous infusion: anticipated therapy <48 hours; neuromuscular disease or quadriplegia / paraplegia (low serum creatinine, falsely elevated CrCl); age >50 years; weight <50 kg; meningitis.";
 /* Source separation on the drug pages, not only in the calculator:
    where the Stanford guides differ in obesity, each guide keeps its
