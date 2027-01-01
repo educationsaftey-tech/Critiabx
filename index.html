@@ -1364,6 +1364,14 @@
   #sectionView .bmi-obesity-dose{font-size:1rem}
   #sectionView .result .dose{font-size:1.18rem}
   #sectionView .result .alt-dose{font-size:1.05rem}
+  #sectionView h2{font-size:1.38rem}
+  #sectionView .panel h3{font-size:.98rem}
+  #sectionView label{font-size:.74rem}
+  #sectionView input,#sectionView select{font-size:.95rem}
+  #sectionView .seg button{font-size:.88rem}
+  #sectionView .check-btn{font-size:.98rem}
+  #sectionView .result .crcl{font-size:1.7rem}
+  #sectionView .result .band{font-size:.95rem}
 </style>
 </head>
 <body class="home-active">
@@ -1848,7 +1856,7 @@ var DRUGS = [
 {id:"amoxclav",n:"Amoxicillin / Clavulanate",c:"antibiotic",r:"PO",
  std:"Usual dose: 500 mg PO q8h or 875 mg PO q12h. Community-acquired pneumonia (CAP): 875 mg PO q12h. Intra-abdominal infection / uncomplicated Gram-negative bacteraemia (oral step-down): up to 875 mg PO q8h.",
  bands:[[31,9999,"500 mg PO q8h or 875 mg PO q12h (intra-abdominal infection (IAI) / Gram-negative rod (GNR) bacteraemia step-down: up to 875 mg PO q8h)"],[10,30,"500 mg PO q12h (intra-abdominal infection (IAI) / Gram-negative rod (GNR) bacteraemia step-down: up to 875 mg PO q12h)"],[0,9,"500 mg PO q24h (intra-abdominal infection (IAI) / Gram-negative rod (GNR) bacteraemia step-down: up to 875 mg PO q24h)"]],
- ihd:"500 mg PO q24h (intra-abdominal infection (IAI) / Gram-negative rod (GNR) bacteraemia step-down: up to 875 mg PO q24h)", crrt:null, timing:"For the q24h regimen, dose after dialysis, or give an additional dose at the end of dialysis. Do not use extended-release (XR) on haemodialysis (FDA label).",
+ ihd:"500 mg PO q24h (intra-abdominal infection (IAI) / Gram-negative rod (GNR) bacteraemia step-down: up to 875 mg PO q24h)", crrt:null, timing:"For the q24h regimen, dose after dialysis, or give an additional dose at the end of dialysis. [[FDA]] Do not use extended-release (XR) on haemodialysis.",
  hep:null, other:""},
 {id:"ampicillin",n:"Ampicillin",c:"antibiotic",r:"IV",
  std:"[[A:Intermittent doses]]\nMild / uncomplicated: 1–2 g IV q6h. Meningitis / endovascular / prosthetic joint infection (PJI): 2 g IV q4h. If CrCl >130, consider 2 g IV q4h even for mild infection.\n[[B:Continuous infusion]]\nMeningitis / endovascular / prosthetic joint infection (PJI) may be given by continuous infusion — no continuous-infusion dose is stated in the Stanford guide.",
@@ -1857,7 +1865,7 @@ var DRUGS = [
  ihd:"[[A:Intermittent doses]]\nMild/uncomplicated: 1–2 g IV q24h; meningitis / endovascular / prosthetic joint infection (PJI): 2 g IV q12h.", crrt:"[[A:Intermittent doses]]\nMild/uncomplicated: 2 g IV q8–12h; meningitis / endovascular / prosthetic joint infection (PJI): 2 g IV q6–8h.",
  hep:null, other:""},
 {id:"ampsulb",n:"Ampicillin / Sulbactam",c:"antibiotic",r:"IV",
- std:"[[A:Intermittent doses]]\nMild / uncomplicated: 1.5 g IV q6h (CrCl >30). Systemic infection: 3 g IV q6h. Acinetobacter baumannii: 3 g IV q4h.\n[[IDSA]] Carbapenem-resistant Acinetobacter baumannii (CRAB) high-dose sulbactam regimen (IDSA AMR): 9 g sulbactam/day, combination / bridging therapy — see MDRO CRAB.\n[[A:Intermittent doses — CRAB]]\n[[IDSA]] 9 g ampicillin-sulbactam IV q8h over 4 hours (IDSA AMR).\n[[B:Continuous infusion — CRAB]]\n[[IDSA]] 27 g IV as a continuous infusion over 24 hours (IDSA AMR).",
+ std:"[[A:Intermittent doses]]\nMild / uncomplicated: 1.5 g IV q6h (CrCl >30). Systemic infection: 3 g IV q6h. Acinetobacter baumannii: 3 g IV q4h.\n[[IDSA]] Carbapenem-resistant Acinetobacter baumannii (CRAB) high-dose sulbactam regimen (IDSA AMR): 9 g sulbactam/day, combination / bridging therapy — see MDRO CRAB.\n[[A:Intermittent doses — CRAB]]\n[[IDSA]] 9 g ampicillin-sulbactam IV q8h over 4 hours (6 g ampicillin plus 3 g sulbactam per dose) (IDSA AMR).\n[[B:Continuous infusion — CRAB]]\n[[IDSA]] 27 g IV as a continuous infusion over 24 hours (18 g ampicillin plus 9 g sulbactam/day) (IDSA AMR).",
  bands:[[31,9999,"[[A:Intermittent doses]]\n3 g IV q6h (systemic). Mild/uncomplicated: 1.5 g IV q6h."],[15,30,"[[A:Intermittent doses]]\n3 g IV q12h. Mild/uncomplicated: 1.5 g IV q12h."],[0,14,"[[A:Intermittent doses]]\n3 g IV q24h. Mild/uncomplicated: 1.5 g IV q24h."]],
  bandNote:"[[A:Intermittent doses]]\nA. baumannii: CrCl >30 → 3 g q4h · 15–30 → 3 g q8h · <15 → 3 g q12h.\n[[B:Continuous infusion — CRAB]]\nNo renal, intermittent haemodialysis or CRRT continuous-infusion dose is stated for the CRAB regimen — the bands and dialysis doses are intermittent doses.",
  ihd:"[[A:Intermittent doses]]\nMild/uncomplicated: 1.5 g IV q24h · systemic infection: 3 g IV q24h · A. baumannii: 3 g IV q12h.", crrt:"[[A:Intermittent doses]]\nMild/uncomplicated: 3 g IV q12h. Systemic infection: 3 g IV q8h. A. baumannii: 3 g IV q6h.", timing:"IHD: give after haemodialysis on HD days.",
@@ -1899,7 +1907,7 @@ var DRUGS = [
  bands:[[0,9999,"400 mg IV/PO q24h — no renal dose adjustment"]],
  ihd:"No change", crrt:"No change", hep:null, other:""},
 {id:"metronidazole",n:"Metronidazole",c:"antibiotic",r:"IV / PO",
- std:"Central nervous system (CNS) infection, Clostridioides difficile, skin/soft-tissue and necrotising infection: 500 mg IV/PO q8h. Intra-abdominal: 500 mg q8–12h.",
+ std:"CNS, Clostridioides difficile, skin/soft-tissue and necrotising infection: 500 mg IV/PO q8h. Intra-abdominal: 500 mg q8–12h.",
  bands:[[0,9999,"500 mg IV/PO q8h — caution: metabolite accumulation if CrCl <30, particularly beyond 1–2 weeks"]],
  ihd:"500 mg IV/PO q8h (intra-abdominal: q8–12h) — give the dose after haemodialysis on HD days", crrt:"No change — 500 mg IV/PO q8h (intra-abdominal: q8–12h), as in Stanford (same dose across CrCl, IHD and CRRT)", timing:"IHD: give the dose after haemodialysis on HD days.", hep:"Child-Pugh A or B (mild–moderate): no dose adjustment — maintenance dose 500 mg IV/PO q8h (intra-abdominal: q8–12h). Child-Pugh C (severe): reduced dose — maintenance dose 500 mg IV/PO q12h.",
  other:""},
@@ -2018,10 +2026,10 @@ var DRUGS = [
  std:"Conventional (traditional) dosing for Gram-negative infections: CrCl >60 → 7.5 mg/kg IV q12h or 5 mg/kg IV q8h.\n[[FDAEMA]] Maximum: 1.5 g/day (FDA / EMA).",
  bands:[[61,9999,"7.5 mg/kg IV q12h or 5 mg/kg IV q8h — peak 30 min after the end of infusion of 3rd dose, trough before 4th dose"],[40,60,"5–7.5 mg/kg IV q12h — peak 30 min after the end of infusion of 2nd dose, trough before 3rd dose"],[30,39,"5–7.5 mg/kg IV q24h — peak 30 min after the end of infusion of 2nd dose, trough before 3rd dose"],[20,29,"5–7.5 mg/kg IV q24h — peak 30 min after the end of infusion of 2nd dose, trough before 3rd dose"],[0,19,"5 mg/kg IV load stat dose, then dose by level — peak 30 min after the end of infusion of 1st dose, trough before 2nd dose"]],
  ihd:"5–7.5 mg/kg post-HD. Peak 30 min after the end of infusion of the 1st dose; check a level before redosing and redose by level with Infectious Diseases / pharmacy",
- crrt:"10 mg/kg IV load stat dose, maximum 1.5 g/day (FDA / EMA), then 7.5 mg/kg IV q24–48h. Peak 30 min after the end of infusion of 2nd dose, trough before 3rd dose",
+ crrt:"[[FDAEMA]] 10 mg/kg IV load stat dose, maximum 1.5 g/day, then 7.5 mg/kg IV q24–48h. Peak 30 min after the end of infusion of 2nd dose, trough before 3rd dose",
  bandNote:"AKI: use the load-then-dose-by-level approach (lowest band) in acute kidney injury even if the calculated CrCl is \u226520 mL/min. CrCl exactly 60: conventional Appendix B writes >60 and 40–59, so 60 itself is not named; this app assigns exactly 60 to the 40–60 conventional band. Extended-interval Appendix A1 writes \u226560, so exactly 60 is q24h in that separate regimen — do not combine the two regimens.",
  timing:"IHD: give post-HD only.",
- hep:null, other:"[[IDSA]] Once-daily regimens (IDSA AMR): uncomplicated urinary tract infection (uUTI) single dose amikacin 15 mg/kg IV once, maximum 1.5 g/day (FDA / EMA); complicated urinary tract infection (cUTI) amikacin 15 mg/kg IV once, maximum 1.5 g/day (FDA / EMA), subsequent doses by pharmacokinetic evaluation.",doseTable:true},
+ hep:null, other:"[[IDSA]] Once-daily regimens (IDSA AMR): uncomplicated urinary tract infection (uUTI) single dose amikacin 15 mg/kg IV once, {{FDAEMA:maximum 1.5 g/day}}; complicated urinary tract infection (cUTI) amikacin 15 mg/kg IV once, {{FDAEMA:maximum 1.5 g/day}}, subsequent doses by pharmacokinetic evaluation.",doseTable:true},
 {id:"vancomycin-iv",n:"Vancomycin (IV)",c:"antibiotic",r:"IV. Loading dose on total body weight in obesity (body mass index (BMI) ≥30)",special:"vanco",
  std:"First / loading dose: normal renal function 20–35 mg/kg IV stat dose using total body weight, maximum 3 g; modified loading dose 20–25 mg/kg, maximum 2 g, if body mass index (BMI) \u226530, creatinine clearance (CrCl) <30 / acute kidney injury (AKI), intermittent haemodialysis (IHD) or continuous renal replacement therapy (CRRT) (the 3 g maximum applies only to the normal-renal-function loading dose without those modifiers).\n[[MAINT]]\n[[RA:Intermittent doses]]\nBy CrCl (Stanford Health Care (SHC) guide). CrCl ≥90: 15 mg/kg IV q8–12h.\n[[RB:Continuous infusion]]\nIndication: creatinine clearance (CrCl) ≥130 mL/min.\nIntensive care unit (ICU) only.\nFirst / loading dose: 15–20 mg/kg IV stat dose, maximum 3 g.\nThen — maintenance dose: 20–25 mg/kg/day by continuous infusion.\nRandom level 24 hours after starting.\nTarget concentration: 17–25 mg/L, with Infectious Diseases / pharmacy.\nAdministration, limits and target: infuse each 1,000 mg over 60 minutes. Round doses to the nearest 250 mg; maximum 2 g per single maintenance dose and 4.5 g/day initially including the loading dose. Target: area under the curve (AUC) 400–600 mg·h/L (AUC / minimum inhibitory concentration (MIC) 400–600, assuming MIC 1 mg/L; Bayesian AUC estimation preferred over trough-only monitoring).",
  bands:[[90,9999,"15 mg/kg IV q8–12h"],[51,89,"10–20 mg/kg IV q12h"],[30,50,"10–15 mg/kg IV q12h to 20 mg/kg IV q24h"],[10,29,"10–15 mg/kg IV q24h to 15 mg/kg IV q48h"],[0,9,"Dose by level"]],
@@ -2037,7 +2045,7 @@ var DRUGS = [
    renal modification from each drug's FDA label; colistin from the
    international polymyxin consensus guideline IDSA refers to. ---- */
 {id:"aztreonam-avibactam",n:"Aztreonam-avibactam",c:"antibiotic",r:"IV — 3-hour infusion",noDataIn:"FDA label",
- std:"First / loading dose: 2.67 g IV stat dose (aztreonam 2 g, avibactam 0.67 g), infused over 3 hours · Then — standard (maintenance) dose: 2 g IV q6h (aztreonam 1.5 g, avibactam 0.5 g), infused over 3 hours.",
+ std:"First / loading dose: 2.67 g IV stat dose (aztreonam 2 g, avibactam 0.67 g), infused over 3 hours · Then — maintenance dose: 2 g IV q6h (aztreonam 1.5 g, avibactam 0.5 g), infused over 3 hours.",
  bands:[[51,9999,"First / loading dose: 2.67 g IV stat dose (2 g / 0.67 g) over 3 hours · Then — modified renal (maintenance) dose: 2 g IV q6h (1.5 g / 0.5 g) over 3 hours"],
         [31,50,"First / loading dose: 2.67 g IV stat dose (2 g / 0.67 g) over 3 hours · Then — modified renal (maintenance) dose: 1 g IV q6h (0.75 g / 0.25 g) over 3 hours"],
         [16,30,"First / loading dose: 1.8 g IV stat dose (1.35 g / 0.45 g) over 3 hours · Then — modified renal (maintenance) dose: 0.9 g IV q8h (0.675 g / 0.225 g) over 3 hours"],
@@ -3689,8 +3697,8 @@ $("checkBtn").addEventListener("click",function(){
   $("rCrclUnit").textContent=vancoSettled?"mL/min":(d.egfrBands?"mL/min/1.73 m² estimated glomerular filtration rate (eGFR, MDRD)":"mL/min creatinine clearance (CrCl)");
   $("calcAssumption").textContent=needsAdjBwCrCl(d)
     ? (obese
-      ? "BMI "+fmtDose(bmi)+" — ideal body weight "+fmtDose(ibw)+" kg; adjusted body weight (AdjBW0.4) "+fmtDose(adjBw)+" kg used for CrCl. CrCl assumes stable creatinine."
-      : "BMI "+fmtDose(bmi)+" — total body weight "+fmtDose(w)+" kg used for CrCl. CrCl assumes stable creatinine.")
+      ? "BMI "+fmtBoundary(bmi,[30])+" — ideal body weight "+fmtDose(ibw)+" kg; adjusted body weight (AdjBW0.4) "+fmtDose(adjBw)+" kg used for CrCl. CrCl assumes stable creatinine."
+      : "BMI "+fmtBoundary(bmi,[30])+" — total body weight "+fmtDose(w)+" kg used for CrCl. CrCl assumes stable creatinine.")
     : (obesity
     ? "CrCl by adjusted body weight (AdjBW0.4) if BMI \u226530. CrCl assumes stable creatinine."
     : "Use adjusted body weight if BMI \u226530. "+(d.egfrBands?"eGFR":"CrCl")+" assumes stable creatinine.");
@@ -3932,8 +3940,15 @@ $("checkBtn").addEventListener("click",function(){
       dose="875/125 mg PO q8h\nor 2000/125 mg extended-release (XR) PO twice daily";
       doseNote="BMI \u226530 dose.";
     }
+    if(d.id==="ampicillin"){
+      doseNote=(crcl>130?"CrCl >130: consider 2 g IV q4h even for mild infection.\n":"")
+        +"Meningitis / endovascular / prosthetic joint infection (PJI): see Modified renal dose bands. No continuous-infusion dose is stated in the Stanford guide.";
+    }
+    if(d.id==="ampsulb"){
+      doseNote="[[IDSA]] CRAB high-dose sulbactam regimen: 9 g ampicillin-sulbactam IV q8h over 4 hours (6 g ampicillin plus 3 g sulbactam per dose), or 27 g IV continuous infusion over 24 hours (18 g ampicillin plus 9 g sulbactam/day). No renal, haemodialysis or CRRT dose is stated for the CRAB regimen.";
+    }
     if(d.id==="amoxclav"&&crcl<30){
-      warn=(warn?warn+"\n":"")+"[[FDA]] Do not use extended-release (XR) if CrCl <30 mL/min or on haemodialysis (FDA label).";
+      warn=(warn?warn+"\n":"")+"[[FDA]] [[FDA]] Do not use extended-release (XR) if CrCl <30 mL/min or on haemodialysis.";
     }
     if(d.id==="cephalexin"&&crcl>=30){
       dose="250–1,000 mg PO q6h\nUncomplicated cystitis: 500 mg PO q12h\nComplicated urinary tract infection (UTI): 1 g PO three times daily\nCellulitis / skin and soft-tissue infection (SSTI): 500 mg PO q6h"
@@ -4442,7 +4457,7 @@ var EXTENDED_INTERVAL={
     dose:"7 mg/kg IV over 30 minutes",
     level:"Plot the tobramycin level directly on the Hartford nomogram."},
   "amikacin":{
-    dose:"15 mg/kg IV over 30 minutes, maximum 1.5 g/day (FDA / EMA)",
+    dose:"[[FDAEMA]] 15 mg/kg IV over 30 minutes, maximum 1.5 g/day",
     level:"Divide the amikacin level by 2, then plot the result on the Hartford nomogram."}
 };
 function sectionsFor(d){
@@ -4946,7 +4961,7 @@ function renderPanel(){
     var ex=EXTENDED_INTERVAL[d.id];
     html+="<h3>Stanford Appendix A1 — Hartford nomogram</h3>";
     html+="<p>"+linesHTML(ex.dose+". Using actual body weight; if obese, use adjusted body weight: ideal body weight (IBW) plus 0.4 times (total body weight minus IBW).","maintenance dose")+"</p>";
-    var exTableDose=ex.dose.replace(/, maximum.*$/,"");
+    var exTableDose=ex.dose.replace("[[FDAEMA]] ","");
     html+='<table class="bands"><tr><th>CrCl (mL/min)</th><th>Extended-interval dose</th></tr>'
       +"<tr><td>≥ 60</td><td>"+escHtml(exTableDose)+" q24h</td></tr>"
       +"<tr><td>40–59</td><td>"+escHtml(exTableDose)+" q36h</td></tr>"
