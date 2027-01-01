@@ -583,7 +583,7 @@
     border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
   .src-legend-title{font-weight:700;color:var(--ink)}
   .src-legend .src-pill{margin-right:0;font-size:.78rem;padding:3px 11px}
-  .result .src-line,#cpResult .src-line{background:rgba(255,255,255,.16);color:#fff}
+  #cpResult .src-line{background:rgba(255,255,255,.16);color:#fff}
   .result .src-exact-fda{background:#efe7f7;color:#45256b}
   .result .src-exact-lit{background:#f7ecd4;color:#5f4008}
   .result .src-inline,#cpResult .src-inline{background:rgba(255,255,255,.18);color:#fff}
@@ -1803,7 +1803,7 @@ var DRUGS = [
  std:"[[STANFORD]] General: 1 g IV q8h or 2 g IV q12h. Pulmonary / neutropenic fever / central nervous system (CNS) / confirmed pseudomonal or severe infection: 2 g IV q8h over 4 hours (Stanford).\n[[IDSA]] Cystitis / uncomplicated urinary tract infection (uUTI): 1 g IV q8h infused over 30 minutes (IDSA AMR).\n[[IDSA]] All other infections: First / loading dose: 2 g IV stat dose over 30 minutes · Then — maintenance dose: 2 g IV q8h over 3 hours (IDSA).",
  bands:[[61,9999,"1 g IV q8h or 2 g IV q12h"],[30,60,"1 g IV q12h or 2 g IV q24h"],[11,29,"1 g IV q24h"],[0,10,"500 mg IV q24h"]],
  bandNote:"Pulmonary / neutropenic / CNS / severe: CrCl >60 → 2 g q8h · 30–60 → 2 g q12h · 11–29 → 1 g q12h · \u226410 → 1 g q24h (CrCl exactly 10 takes the \u226410 dose, as in the table above).",
- ihd:"Most regimens: First / loading dose: 1 g IV on day 1 · Then — modified renal (maintenance) dose: 500 mg IV q24h. Regimen corresponding to 2 g q8h (febrile neutropenia / severe infection): 1 g IV q24h", crrt:"First / loading dose: 2 g IV stat dose\nThen — modified renal (maintenance) dose: 1 g IV q8h\n[[STANFORD]] Maintenance extended infusion over 4 hours (Stanford).\n[[IDSA]] Maintenance extended infusion over 3 hours (IDSA).", timing:"IHD: dose daily, but give after haemodialysis on HD days. Alternative: 2 g IV post-HD only.",
+ ihd:"[[FDA]] Most regimens: First / loading dose: 1 g IV on day 1 · Then — modified renal (maintenance) dose: 500 mg IV q24h (FDA label).\n[[FDA]] Regimen corresponding to 2 g q8h (febrile neutropenia / severe infection): 1 g IV q24h (FDA label)", crrt:"First / loading dose: 2 g IV stat dose\nThen — modified renal (maintenance) dose: 1 g IV q8h\n[[STANFORD]] Maintenance extended infusion over 4 hours (Stanford).\n[[IDSA]] Infusion duration from the IDSA normal-renal regimen: over 3 hours (IDSA); no IDSA CRRT dose is stated.", timing:"IHD: dose daily, but give after haemodialysis on HD days. [[STANFORD]] Alternative: 2 g IV post-HD only (Stanford).",
  hep:null, other:""},
 {id:"piptazo",n:"Piperacillin / Tazobactam",c:"antibiotic",r:"IV",
  std:"[[A:Intermittent doses]]\nGeneral: 3.375 g IV q6h (30-min). Severe / sepsis / cystic fibrosis / nosocomial pneumonia: 4.5 g IV q6h (30-min).\n[[B:Extended infusion]]\nCrCl \u226520: general, cystic fibrosis, Pseudomonas, nosocomial pneumonia 3.375–4.5 g IV q8h over 4 hours. Susceptible-dose dependent (SDD): 4.5 g IV q8h over 4 hours.",
@@ -1933,7 +1933,7 @@ var DRUGS = [
 {id:"ceftazidime",n:"Ceftazidime",c:"antibiotic",r:"IV",
  std:"[[STANFORD]] Usual dose: 1–2 g IV q8h. Severe: 2 g IV q8h (Stanford).\n[[FDA]] If renal insufficiency is suspected: First / loading dose: 1 g IV, then maintenance dose by creatinine clearance (CrCl) below (FDA label).",
  bands:[[51,9999,"[[STANFORD]] 1–2 g IV q8h (severe: 2 g IV q8h) (Stanford)"],[31,50,"[[STANFORD]] 1–2 g IV q12h (Stanford)\n[[FDA]] 1 g IV q12h (FDA label)"],[16,30,"[[STANFORD]] 1–2 g IV q24h (Stanford)\n[[FDA]] 1 g IV q24h (FDA label)"],[6,15,"[[STANFORD]] 0.5–1 g IV q24h (Stanford)\n[[FDA]] 500 mg IV q24h (FDA label)"],[0,5,"[[STANFORD]] 0.5 g IV q24h (Stanford)\n[[FDA]] CrCl <5: 500 mg IV q48h (FDA label; CrCl exactly 5 not stated)"]],
- ihd:"[[STANFORD]] 0.5–1 g IV q24h — alternative: 1–2 g IV q48–72h, or 1 g IV post-HD only three times weekly (Stanford)\n[[FDA]] First / loading dose: 1 g IV, then 1 g IV after each haemodialysis period (FDA label)", crrt:"2 g IV load stat dose, then 1 g IV q8h — or 2 g IV q12h", timing:"IHD: dose daily, but give after haemodialysis on HD days.",
+ ihd:"[[STANFORD]] 0.5–1 g IV q24h — alternative: 1–2 g IV q48–72h, or 1 g IV post-HD only three times weekly (Stanford)\n[[FDA]] First / loading dose: 1 g IV, then 1 g IV after each haemodialysis period (FDA label)", crrt:"2 g IV load stat dose, then 1 g IV q8h — or 2 g IV q12h", timing:"IHD: give after haemodialysis on HD days; the q48–72h and post-HD-only alternatives follow their stated interval, not daily dosing.",
  hep:null, other:""},
 {id:"ceftazavi",n:"Ceftazidime / Avibactam",c:"antibiotic",r:"IV",
  std:"[[IDSA]] 2.5 g IV q8h, infused over 3 hours (IDSA AMR).\n[[FDA]] 2.5 g IV q8h, infused over 2 hours (FDA label).",
@@ -2006,7 +2006,7 @@ var DRUGS = [
  timing:"IHD: give post-HD. Peak 30 min after the end of infusion of the 1st dose; check levels before redosing (see dose).",
  hep:null, other:"[[IDSA]] Once-daily regimens (IDSA AMR): uncomplicated urinary tract infection (uUTI) single dose tobramycin 5 mg/kg IV once; complicated urinary tract infection (cUTI) tobramycin 7 mg/kg IV once, subsequent doses by pharmacokinetic evaluation. [[IDSA]] Difference from gentamicin: difficult-to-treat resistance Pseudomonas aeruginosa (DTR-P. aeruginosa) \u2014 IDSA names tobramycin once daily as the aminoglycoside alternative (cUTI, and outside the urinary tract only with a newer beta-lactam if no beta-lactam is active); gentamicin is not named there. [[STANFORD]] Cystic fibrosis exacerbation: tobramycin 7\u201310 mg/kg IV q24h (Stanford). Endocarditis synergy: Stanford Appendix C heading reads Gentamicin/Tobramycin, but its Gram-positive endocarditis pathway names gentamicin only \u2014 see Gentamicin; do not substitute tobramycin mg-per-mg without Infectious Diseases / pharmacy.",doseTable:true},
 {id:"amikacin",n:"Amikacin",c:"antibiotic",r:"IV — Conventional dosing. Use adjusted body weight in obesity (body mass index (BMI) ≥30)",special:"amino-ak",
- std:"Conventional (traditional) dosing for Gram-negative infections: CrCl >60 → 7.5 mg/kg IV q12h or 5 mg/kg IV q8h.\n[[FDA]] Maximum: 1.5 g/day (FDA / EMA).",
+ std:"Conventional (traditional) dosing for Gram-negative infections: CrCl >60 → 7.5 mg/kg IV q12h or 5 mg/kg IV q8h.\n[[FDA]] [[EMA]] Maximum: 1.5 g/day (FDA / EMA).",
  bands:[[61,9999,"7.5 mg/kg IV q12h or 5 mg/kg IV q8h — peak 30 min after the end of infusion of 3rd dose, trough before 4th dose"],[40,60,"5–7.5 mg/kg IV q12h — peak 30 min after the end of infusion of 2nd dose, trough before 3rd dose"],[30,39,"5–7.5 mg/kg IV q24h — peak 30 min after the end of infusion of 2nd dose, trough before 3rd dose"],[20,29,"5–7.5 mg/kg IV q24h — peak 30 min after the end of infusion of 2nd dose, trough before 3rd dose"],[0,19,"5 mg/kg IV load stat dose, then dose by level — peak 30 min after the end of infusion of 1st dose, trough before 2nd dose"]],
  ihd:"5–7.5 mg/kg post-HD. Peak 30 min after the end of infusion of the 1st dose; check a level before redosing and redose by level with Infectious Diseases / pharmacy",
  crrt:"10 mg/kg IV load stat dose, then 7.5 mg/kg IV q24–48h. Peak 30 min after the end of infusion of 2nd dose, trough before 3rd dose",
@@ -2364,7 +2364,7 @@ function bandLabel(b,prefix){
    at every CrCl, on IHD and on CRRT. */
 var NO_RENAL={
   "ceftriaxone":"", "azithromycin":"", "clindamycin":"", "doxycycline":"",
-  "linezolid":"On haemodialysis days, give the dose after haemodialysis.", "moxifloxacin":"", "isoniazid":"", "rifampin":"",
+  "linezolid":"Haemodialysis: 600 mg IV/PO q12h — give after haemodialysis on HD days.\nCRRT: 600 mg IV/PO q12h — no change.", "moxifloxacin":"", "isoniazid":"", "rifampin":"",
   "fidaxomicin":"", "tedizolid":"", "vancomycin-po":"",
   "minocycline":"Renal impairment: maximum total daily dose 200 mg in 24 hours (FDA label) — see Important notes.",
   "erythromycin":"No renal dose adjustment is stated in the FDA label; not removed by haemodialysis.", "dicloxacillin":"No renal dose adjustment is stated in the FDA label; only minimal amounts removed by haemodialysis.",
@@ -2848,7 +2848,7 @@ function doseWithLoadingStatus(text,thenLabel){
    inventing a threshold. */
 var STD_CONDITION_OVERRIDE={
   "meropenem":{dose:"1 g IV q8h (Cystic fibrosis / CNS: 2 g IV q8h), 3-hour extended infusion"},
-  "cefepime":{dose:"General: 1 g IV q8h or 2 g IV q12h\nPulmonary / neutropenic fever / central nervous system (CNS) / severe: 2 g IV q8h\n[[STANFORD]] Extended infusion over 4 hours (Stanford).\n[[IDSA]] Extended infusion over 3 hours (IDSA)."},
+  "cefepime":{dose:"[[STANFORD]] General: 1 g IV q8h or 2 g IV q12h (Stanford).\n[[STANFORD]] Pulmonary / neutropenic fever / central nervous system (CNS) / confirmed pseudomonal or severe infection: 2 g IV q8h over 4 hours (Stanford).\n[[IDSA]] Cystitis / uncomplicated urinary tract infection (uUTI): 1 g IV q8h over 30 minutes (IDSA).\n[[IDSA]] All other infections: First / loading dose: 2 g IV stat dose over 30 minutes · Then — maintenance dose: 2 g IV q8h over 3 hours (IDSA)."},
   "piptazo":{cond:"Standard dose:",dose:"[[A:Intermittent doses]]\nGeneral: 3.375 g IV q6h (30-min). Severe / sepsis / cystic fibrosis / nosocomial pneumonia: 4.5 g IV q6h (30-min).\n[[B:Extended infusion]]\nCrCl \u226520: general, cystic fibrosis, Pseudomonas, nosocomial pneumonia 3.375–4.5 g IV q8h over 4 hours. Susceptible-dose dependent (SDD): 4.5 g IV q8h over 4 hours."},
   "ampicillin":{dose:"[[A:Intermittent doses]]\nMild/uncomplicated: 1–2 g IV q6h. Meningitis / endovascular / prosthetic joint infection (PJI): 2 g IV q4h. If CrCl >130, consider 2 g IV q4h even for mild infection.\n[[B:Continuous infusion]]\nMeningitis / endovascular / PJI may be given by continuous infusion — no continuous-infusion dose is stated in the Stanford guide."},
   "cefiderocol":{cond:"CrCl \u2265 60:",dose:"CrCl ≥60 to <120: 2 g IV q8h over 3 hours. CrCl \u2265 120: 2 g IV q6h over 3 hours"},
@@ -2868,7 +2868,7 @@ var STD_CONDITION_OVERRIDE={
   "meropenem-vaborbactam":{cond:"eGFR \u2265 50 mL/min/1.73 m\u00b2:"},
   "colistin":{useStd:true,dose:"First / loading dose: 300 mg CBA (~9.1 million IU) IV stat dose, infused over 0.5–1 hour; first maintenance dose 12–24 hours later · Then — standard (maintenance) dose: CrCl ≥90: 360 mg CBA/day divided q12h (usual range 300–360 mg CBA/day, divided q12h), each dose infused over 0.5–1 hour."},
   "ceftriaxone":{cond:"No renal dose adjustment:"},
-  "linezolid":{cond:"No renal dose adjustment — on haemodialysis days give after haemodialysis:"},
+  "linezolid":{cond:"No renal dose adjustment — haemodialysis: give after haemodialysis on HD days; CRRT: no change:"},
   "eravacycline":{cond:"No renal dose adjustment:",dose:"1 mg/kg IV q12h (actual body weight), infused over approximately 1 hour, for 4–14 days. Strong cytochrome P450 3A (CYP3A) inducer: 1.5 mg/kg IV q12h."},
   "tigecycline":{cond:"No renal / haemodialysis dose adjustment:"},
   "nafcillin":{cond:"Renal impairment alone: no dose adjustment — hepatic plus renal impairment: adjustment may be necessary:"},
@@ -2912,13 +2912,14 @@ var SPECIAL_SITUATIONS={
     ifs:[["Cystic fibrosis","2 g IV q8h"],
          ["central nervous system (CNS) infection","2 g IV q8h"],
          ["uncomplicated urinary tract infection (uUTI)","[[IDSA]] 1 g IV q8h over 30 minutes (IDSA AMR)"],
-         ["all other infections","[[IDSA]] 1–2 g IV q8h over 3 hours if feasible (IDSA AMR); 2 g preferred if central nervous system (CNS) infection; 2 g preferred if extracorporeal membrane oxygenation (ECMO); 2 g preferred if creatinine clearance (CrCl) ≥130 mL/min"],
+         ["all other infections","[[IDSA]] 1–2 g IV q8h over 3 hours if feasible (IDSA AMR); 2 g preferred if extracorporeal membrane oxygenation (ECMO); 2 g preferred if creatinine clearance (CrCl) ≥130 mL/min"],
          ["CrCl ≥130 mL/min/1.73 m²","[[STANFORD]] 2 g IV q8h extended infusion may be considered (Stanford)"],
          ["life-threatening infection with resistant organisms (minimum inhibitory concentration [MIC] 2 mg/L)","[[STANFORD]] 2 g IV q8h extended infusion may be considered (Stanford)"]],
     note:"3-hour extended infusion, except uUTI (30 minutes, IDSA). Usual dose covers febrile neutropenia, pneumonia and Pseudomonas."},
-  "cefepime":{dose:"1 g IV q8h or 2 g IV q12h",
-    ifs:[["pulmonary infection / neutropenic fever / central nervous system (CNS) infection / confirmed pseudomonal or severe infection","[[STANFORD]] 2 g IV q8h over 4 hours (Stanford).\n[[IDSA]] First / loading dose: 2 g IV stat dose over 30 minutes · Then — maintenance dose: 2 g IV q8h over 3 hours (IDSA)"],
-         ["cystitis / uncomplicated urinary tract infection (uUTI)","[[IDSA]] 1 g IV q8h infused over 30 minutes (IDSA AMR)"]],
+  "cefepime":{dose:"[[STANFORD]] General: 1 g IV q8h or 2 g IV q12h (Stanford)",
+    ifs:[["pulmonary infection / neutropenic fever / central nervous system (CNS) infection / confirmed pseudomonal or severe infection","[[STANFORD]] 2 g IV q8h over 4 hours (Stanford)"],
+         ["cystitis / uncomplicated urinary tract infection (uUTI)","[[IDSA]] 1 g IV q8h infused over 30 minutes (IDSA AMR)"],
+         ["all other infections","[[IDSA]] First / loading dose: 2 g IV stat dose over 30 minutes · Then — maintenance dose: 2 g IV q8h over 3 hours (IDSA)"]],
     note:"Extended infusion duration by source:\n[[STANFORD]] Over 4 hours (Stanford).\n[[IDSA]] Over 3 hours (IDSA).\nExcept cystitis / uncomplicated urinary tract infection (uUTI) (30 minutes) and the IDSA loading dose (30 minutes)."},
   "piptazo":{dose:"[[A:Intermittent doses]]\nGeneral: 3.375 g IV q6h (30-min). Severe infection / sepsis / cystic fibrosis / nosocomial pneumonia: 4.5 g IV q6h (30-min).\n[[B:Extended infusion]]\nCrCl \u226520: general, cystic fibrosis, Pseudomonas, nosocomial pneumonia 3.375–4.5 g IV q8h over 4 hours. Susceptible-dose dependent (SDD): 4.5 g IV q8h over 4 hours."},
   "cefazolin":{dose:"2 g IV q8h (moderate / severe infection)",
@@ -2931,7 +2932,9 @@ var SPECIAL_SITUATIONS={
          ["uncomplicated urinary tract infection due to AmpC / carbapenem-resistant Enterobacterales (CRE) organisms","750 mg q24h (IDSA AMR)"],
          ["mild–moderate diabetic foot infection (non-pseudomonal) or prostatitis","500 mg q24h"]]},
   "ciprofloxacin":{dose:"400 mg IV q12h or 500 mg PO q12h",
-    ifs:[["Pseudomonas / severe infection (CrCl >50)","400 mg IV q8h or 750 mg PO q12h"]]},
+    ifs:[["Pseudomonas / severe infection (CrCl >50)","400 mg IV q8h or 750 mg PO q12h"],
+         ["Pseudomonas / severe infection (CrCl 30–50)","400 mg IV q8–12h or 500 mg PO q12h"],
+         ["Pseudomonas / severe infection (CrCl <30)","400 mg IV q24h or 500 mg PO q24h"]]},
   "amoxicillin":{dose:"500 mg PO q8h, 875 mg PO q12h, or 1,000 mg PO q8–12h",
     ifs:[["Community-acquired pneumonia (CAP)","1,000 mg PO q8h"],
          ["procedural prophylaxis","2,000 mg PO once"]]},
@@ -2961,9 +2964,10 @@ var SPECIAL_SITUATIONS={
     note:"Adults: 2-minute IV injection or 30-minute IV infusion. Doses above 8 mg/kg q24h increase creatine phosphokinase (CPK) elevation and myopathy risk — baseline and frequent CPK monitoring if using 10–12 mg/kg q24h."},
   "ceftaroline":{dose:"600 mg IV q12h, infused over 5–60 minutes",
     ifs:[["endocarditis / S. aureus bacteraemia (susceptible-dose dependent)","600 mg IV q8h, infused over 2 hours"]]},
-  "ceftazidime":{dose:"1–2 g IV q8h",
-    ifs:[["severe infection","2 g IV q8h"]]},
-  "ceftazavi":{dose:"[[IDSA]] 2.5 g IV q8h, infused over 3 hours (IDSA AMR).\n[[FDA]] 2.5 g IV q8h, infused over 2 hours (FDA label)."},
+  "ceftazidime":{dose:"[[STANFORD]] 1–2 g IV q8h (Stanford)",
+    ifs:[["severe infection","[[STANFORD]] 2 g IV q8h (Stanford)"],
+         ["renal insufficiency is suspected","[[FDA]] First / loading dose: 1 g IV, then maintenance dose by creatinine clearance (CrCl) (FDA label)"]]},
+  "ceftazavi":{cond:"Standard dose:",dose:"CrCl >50:\n[[IDSA]] 2.5 g IV q8h, infused over 3 hours (IDSA AMR).\n[[FDA]] 2.5 g IV q8h, infused over 2 hours (FDA label)."},
   "ceftolozane":{dose:"[[FDA]] Complicated urinary tract infection (cUTI) including pyelonephritis / complicated intra-abdominal infection (cIAI): 1.5 g IV q8h over 1 hour. Hospital-acquired / ventilator-associated pneumonia (HAP/VAP): 3 g IV q8h over 1 hour (FDA label).\n[[IDSA]] Uncomplicated urinary tract infection (uUTI): 1.5 g IV q8h over 1 hour. All other infections, including cUTI / cIAI / HAP / VAP / systemic pseudomonal infection / cystic fibrosis exacerbation: 3 g IV q8h over 3 hours (IDSA AMR).\n[[STANFORD]] Cystitis: 1.5 g IV q8h. HAP / VAP / systemic pseudomonal infection / cystic fibrosis exacerbation: 3 g IV q8h. Stanford table states no infusion duration and no separate cUTI / cIAI dose."},
   "cefpodoxime":{dose:"200 mg PO q12h (community-acquired pneumonia [CAP] / bronchitis)",
     ifs:[["uncomplicated cystitis","100 mg PO q12h"],
@@ -3075,7 +3079,7 @@ var STD_BELOW_OVERRIDE={
   "tedizolid":"",
   "gentamicin":"Conventional (traditional) dosing for Gram-negative infections.",
   "tobramycin":"Conventional (traditional) dosing for Gram-negative infections.",
-  "amikacin":"Conventional (traditional) dosing for Gram-negative infections.",
+  "amikacin":"Conventional (traditional) dosing for Gram-negative infections.\n[[FDA]] [[EMA]] Maximum: 1.5 g/day (FDA / EMA).",
   "eravacycline":"",
   "imipenem-relebactam":"",
   "meropenem-vaborbactam":"",
@@ -3155,15 +3159,15 @@ var BMI_FIXED_DOSE={
     note:"If creatinine clearance (CrCl) is low, the Modified renal dose applies."},
   "caspofungin":{dose:"70 mg IV stat dose, then 50–70 mg IV q24h",
     note:"70 mg/day may be considered in serious infection. One pharmacokinetic study suggests 70 mg/day if body weight >80 kg in critical illness. Child-Pugh B: 70 mg IV on day 1, then 35 mg IV q24h — see Modified hepatic dose."},
-  "cefepime":{dose:"[[IDSA]] • uUTI: 1 g IV q8h over 30 minutes.\n[[IDSA]] • Other infections — First / loading dose: 2 g IV stat dose over 30 minutes.\n• Then — maintenance dose: up to 2 g IV q8h (extended infusion).\n[[STANFORD]] Infuse over 4 hours (Stanford).\n[[IDSA]] Infuse over 3 hours (IDSA).",
+  "cefepime":{dose:"[[IDSA]] • uUTI: 1 g IV q8h over 30 minutes.\n[[IDSA]] • Other infections — First / loading dose: 2 g IV stat dose over 30 minutes.\n[[STANFORD]] • Then — maintenance dose: up to 2 g IV q8h (extended infusion) (Stanford Obesity).\n[[STANFORD]] Infuse over 4 hours (Stanford).\n[[IDSA]] Infuse over 3 hours (IDSA).",
     note:"Ceiling dose — extended infusion preferred if critically ill or creatinine clearance (CrCl) is high. If CrCl is low, the Modified renal dose applies."},
-  "ceftazidime":{dose:"Up to 2 g IV q8h (extended infusion)",
+  "ceftazidime":{dose:"[[STANFORD]] Up to 2 g IV q8h (extended infusion) (Stanford Obesity)",
     note:"Ceiling dose — extended infusion preferred if critically ill or creatinine clearance (CrCl) is high. If CrCl is low, the Modified renal dose applies."},
   "ceftriaxone":{dose:"Meningitis / E. faecalis endocarditis: 2 g IV q12h\nOther infections: 2 g IV q24h",
     note:"If severe hypoalbuminaemia (albumin ≤2.5 g/dL) and response is poor, consider alternative therapy."},
   "clindamycin":{dose:"IV: 600 mg q6h\nor 900 mg q8h\nPO: 450–600 mg q6h\nor 600–900 mg q8h"},
-  "meropenem":{dose:"[[IDSA]] • uUTI: 1 g IV q8h over 30 minutes.\n• Other infections: up to 2 g IV q8h over 3 hours (extended infusion).",
-    note:"Ceiling dose — particularly if critically ill. If creatinine clearance (CrCl) is low, the Modified renal dose applies."},
+  "meropenem":{dose:"[[IDSA]] • uUTI: 1 g IV q8h over 30 minutes.\n[[STANFORD]] • Other infections: up to 2 g IV q8h over 3 hours (extended infusion) (Stanford Obesity).",
+    note:"Ceiling dose — particularly if critically ill. If creatinine clearance (CrCl) ≤50 mL/min, the Modified renal dose applies."},
   "piptazo":{dose:"Up to 4.5 g IV q8h over 4 hours (extended infusion)\nor 4.5 g IV q6h over 30 minutes\nCreatinine clearance (CrCl) 100–<150 mL/min: up to 4.5 g IV q6h over 4 hours (extended infusion)",
     note:"Ceiling dose. If creatinine clearance (CrCl) is low, the Modified renal dose applies. Caution: at minimum inhibitory concentration (MIC) 16 mg/L and CrCl 150 mL/min, these regimens may be insufficient."}
 };
@@ -3354,6 +3358,7 @@ function altRenalDose(d,crcl){
    standard-dose text. */
 var NO_RENAL_EXTRA={
   "ceftriaxone":"Endovascular / osteomyelitis / prosthetic joint infection: 2 g IV q24h\nMeningitis and E. faecalis endocarditis: 2 g IV q12h",
+  "linezolid":"Haemodialysis: 600 mg IV/PO q12h — give after haemodialysis on HD days\nCRRT: 600 mg IV/PO q12h — no change",
   "doxycycline":"Non-severe infection: 100 mg IV/PO q12h from the start",
   "isoniazid":"300 mg PO q24h only at body weight ≥60 kg",
   "rifampin":"Tuberculosis (TB): 600 mg IV/PO q24h (≤45 kg: 10 mg/kg q24h)\nEndocarditis: 300 mg IV/PO q8h\nProsthetic joint infection: 300–450 mg IV/PO q12h\nVertebral osteomyelitis: 600 mg IV/PO q24h",
@@ -3619,7 +3624,7 @@ $("checkBtn").addEventListener("click",function(){
   if(!d.egfrBands&&!(w>0)){fail(obesity?"Please enter total body weight in kg.":"Please enter the patient's weight in kg.");return;}
   if(!sex){fail(obesity?"Please select sex.":"Please select sex \u2014 Cockcroft\u2013Gault / MDRD needs it and it is not defaulted.");return;}
   if((obesity||needsAdjBwCrCl(d))&&!(heightCm>0)){fail("Please enter height in cm.");return;}
-  if(obesity&&!(ibw>0)){fail("Please check height in cm.");return;}
+  if((obesity||needsAdjBwCrCl(d))&&!(ibw>0)){fail("Please check height in cm.");return;}
   if(!(age>0)){fail(obesity?"Please enter age in years.":"Please enter the patient's age \u2014 "+(d.egfrBands?"the MDRD eGFR equation":"Cockcroft\u2013Gault")+" needs it.");return;}
   if(d.id==="plazomicin"&&!(ibw>0)){fail("Please enter the patient's ideal body weight in kg (from height) \u2014 plazomicin dosing and its CrCl estimate use different weights when total body weight is \u226525% above ideal body weight.");return;}
   if(!(scrRaw>0)){fail(obesity?("Please enter creatinine in "+(scrUnit==="umol"?"\u00b5mol/L":"mg/dL")+"."):("Please enter the serum creatinine in "+(scrUnit==="umol"?"\u00b5mol/L":"mg/dL")+"."));return;}
@@ -3670,9 +3675,13 @@ $("checkBtn").addEventListener("click",function(){
   var vancoSettled=d.id==="vancomycin-iv"&&renalStatus==="none";
   $("rCrcl").textContent=(vancoSettled?"CrCl: ":"")+fmtBoundary(crcl,dispThresholds);
   $("rCrclUnit").textContent=vancoSettled?"mL/min":(d.egfrBands?"mL/min/1.73 m² estimated glomerular filtration rate (eGFR, MDRD)":"mL/min creatinine clearance (CrCl)");
-  $("calcAssumption").textContent=(obesity||needsAdjBwCrCl(d))
+  $("calcAssumption").textContent=needsAdjBwCrCl(d)
+    ? (obese
+      ? "BMI "+fmtDose(bmi)+" — ideal body weight "+fmtDose(ibw)+" kg; adjusted body weight (AdjBW0.4) "+fmtDose(adjBw)+" kg used for CrCl. CrCl assumes stable creatinine."
+      : "BMI "+fmtDose(bmi)+" — total body weight "+fmtDose(w)+" kg used for CrCl. CrCl assumes stable creatinine.")
+    : (obesity
     ? "CrCl by adjusted body weight (AdjBW0.4) if BMI \u226530. CrCl assumes stable creatinine."
-    : "Use adjusted body weight if BMI \u226530. "+(d.egfrBands?"eGFR":"CrCl")+" assumes stable creatinine.";
+    : "Use adjusted body weight if BMI \u226530. "+(d.egfrBands?"eGFR":"CrCl")+" assumes stable creatinine.");
   /* Trimethoprim/Sulfamethoxazole at CrCl ≤30: every dose there is
      at or below 8 mg/kg/day (the 50% doses at CrCl 15–30 top out at
      7.5 mg/kg/day, and the PJP dose at CrCl <15 is 5–7.5 mg/kg
@@ -3845,8 +3854,8 @@ $("checkBtn").addEventListener("click",function(){
         }
       }
     }
-    var contLoadLow=Math.min(15*w,3000),contLoadHigh=Math.min(20*w,3000);
-    var contMaintLow=20*w,contMaintHigh=25*w;
+    var contLoadLow=Math.min(round250(15*w),3000),contLoadHigh=Math.min(round250(20*w),3000);
+    var contMaintLow=round250(20*w),contMaintHigh=round250(25*w);
     if(contLoadHigh+contMaintHigh>4500){
       vancoContinuousWarning="Initial maximum 4.5 g/day including the loading dose — continuous loading high "
         +fmtDose(contLoadHigh)+" mg + maintenance high "+fmtDose(contMaintHigh)+" mg/day = "
@@ -3856,7 +3865,7 @@ $("checkBtn").addEventListener("click",function(){
       +fmtDose(contLoadLow)+"–"+fmtDose(contLoadHigh)+" mg at "+w+" kg."
       +"\nThen — maintenance dose: 20–25 mg/kg/day by continuous infusion — give "
       +fmtDose(contMaintLow)+"–"+fmtDose(contMaintHigh)+" mg/day at "+w+" kg."
-      +"\nInitial maximum 4.5 g/day including the loading dose."
+      +"\nDoses rounded to the nearest 250 mg. Initial maximum 4.5 g/day including the loading dose."
       +"\nRandom level 24 hours after starting."
       +"\nTarget concentration: 17–25 mg/L, with Infectious Diseases / pharmacy."
       +"\nStanford exclusions from continuous infusion: anticipated therapy <48 hours; neuromuscular disease or quadriplegia / paraplegia (low serum creatinine, falsely elevated CrCl); age >50 years; weight <50 kg; meningitis."
@@ -3939,9 +3948,9 @@ $("checkBtn").addEventListener("click",function(){
         +fmtDose(5*tmpHalfWeight)+" – "+fmtDose(7.5*tmpHalfWeight)+" mg TMP/day divided q8h (50% of 10–15 mg/kg/day).";
     }
     if(d.id==="imipenem"&&crcl>=90){dose+="\nCrCl ≥90 mL/min (IDSA AMR): 1 g IV q6h, infused over 1 hour — this is the IDSA dose at this CrCl, shown separately from the band dose above; do not add the two together.";}
-    if(d.id==="cefepime"){timing="[[STANFORD]] Infuse over 4 hours (Stanford).\n[[IDSA]] Infuse over 3 hours (IDSA).";}
+    if(d.id==="cefepime"){timing="[[STANFORD]] Infuse over 4 hours (Stanford).\n[[IDSA]] Infuse over 3 hours (IDSA).";dose+="\n[[IDSA]] All other infections (IDSA normal-renal regimen): First / loading dose: 2 g IV stat dose over 30 minutes, then maintenance by the renal band above.\n[[IDSA]] Cystitis / uncomplicated urinary tract infection (uUTI): 1 g IV q8h over 30 minutes at normal renal function (IDSA); no IDSA renal-band uUTI dose is stated.";}
     if(d.id==="meropenem"){timing="3-hour extended infusion.";}
-    if(d.id==="meropenem"&&crcl>=130){dose+="\n[[IDSA]] CrCl ≥130 mL/min (IDSA AMR): 2 g IV q8h over 3 hours if feasible is the preferred dose at this CrCl.\n[[STANFORD]] Stanford: 2 g IV q8h extended infusion may be considered at CrCl ≥130 mL/min/1.73 m² (Stanford unit as written in the guide), in life-threatening infection with resistant organisms (minimum inhibitory concentration [MIC] 2 mg/L) and in some obese patients.";}
+    if(d.id==="meropenem"&&crcl>=130){dose+="\n[[IDSA]] Uncomplicated urinary tract infection (uUTI): 1 g IV q8h over 30 minutes (IDSA AMR).\n[[IDSA]] CrCl ≥130 mL/min (IDSA AMR): 2 g IV q8h over 3 hours if feasible is the preferred dose at this CrCl.\n[[STANFORD]] Stanford: 2 g IV q8h extended infusion may be considered at CrCl ≥130 mL/min/1.73 m² (Stanford unit as written in the guide), in life-threatening infection with resistant organisms (minimum inhibitory concentration [MIC] 2 mg/L) and in some obese patients.";}
     if(d.id==="acyclovir-iv"){
       var am=dose.match(/Severe: ([\d.]+) mg\/kg[^—]*— general: ([\d.]+) mg\/kg/);
       if(am)kg="At "+doseWeight+" kg dosing weight — severe regimen: "+fmtDose(parseFloat(am[1])*doseWeight)+" mg per dose; general regimen: "+fmtDose(parseFloat(am[2])*doseWeight)+" mg per dose";
@@ -3978,7 +3987,10 @@ $("checkBtn").addEventListener("click",function(){
          only the first mg/kg in the band text. */
       kg="At "+doseWeight+" kg dosing weight \u2014 7.5 mg/kg IV q12h: "+fmtDose(7.5*doseWeight)+" mg per dose"
         +"\nAlternative 5 mg/kg IV q8h: "+fmtDose(5*doseWeight)+" mg per dose";
-      if(15*doseWeight>1500)warn="[[FDA]] Calculated total "+fmtDose(15*doseWeight)+" mg/day exceeds the FDA / EMA maximum of 1.5 g/day — do not exceed 1.5 g/day (FDA / EMA).";
+      if(15*doseWeight>1500)warn="[[FDA]] [[EMA]] Calculated total "+fmtDose(15*doseWeight)+" mg/day exceeds the FDA / EMA maximum of 1.5 g/day — do not exceed 1.5 g/day (FDA / EMA). Capped alternatives: 750 mg IV q12h or 500 mg IV q8h.";
+    }
+    if(d.id==="amikacin"&&crcl>=40&&crcl<=60&&15*doseWeight>1500){
+      warn="[[FDA]] [[EMA]] Upper end 7.5 mg/kg IV q12h = "+fmtDose(15*doseWeight)+" mg/day exceeds the FDA / EMA maximum of 1.5 g/day — do not exceed 1.5 g/day (FDA / EMA); capped upper end: 750 mg IV q12h.";
     }
     if(d.id==="fluconazole"&&obese){
       /* Sources are never merged: Obesity Guide total-body-weight
