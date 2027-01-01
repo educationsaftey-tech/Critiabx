@@ -4492,10 +4492,11 @@ function renderGrid(){
       "rifaximin":" · Renal pharmacokinetics not studied",
       "erythromycin":" · No renal adjustment stated",
       "dicloxacillin":" · No renal adjustment stated",
+      "cloxacillin":"",
       "oxacillin":" · No renal adjustment stated",
       "pivmecillinam":" · No renal adjustment suggested"};
     btn.querySelector(".rt").textContent=d.r+(isNoRenal(d)
-      ?(renalSuffix[d.id]||" · No renal adjustment"):"");
+      ?(Object.prototype.hasOwnProperty.call(renalSuffix,d.id)?renalSuffix[d.id]:" · No renal adjustment"):"");
     btn.addEventListener("click",function(){openDrug(this.getAttribute("data-id"),null);});
     grid.appendChild(btn);
   }
