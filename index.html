@@ -1850,13 +1850,13 @@ var DRUGS = [
  ihd:"200–400 mg IV q24h or 250–500 mg PO q24h", crrt:"General: 400 mg IV q12h or 500 mg PO q12h — severe infection with A. baumannii or P. aeruginosa: 400 mg IV q8–12h", timing:"IHD: dose daily, but give after haemodialysis on HD days.",
  hep:null, other:""},
 {id:"amoxicillin",n:"Amoxicillin",c:"antibiotic",r:"PO",
- std:"Usual dose: 500 mg PO q8h, 875 mg PO q12h, or 1,000 mg PO q8–12h. Community-acquired pneumonia (CAP): 1,000 mg PO q8h. Procedural prophylaxis: 2,000 mg PO once.",
- bands:[[30,9999,"500 mg PO q8h, 875 mg PO q12h, or 1,000 mg PO q8–12h (CAP: 1,000 mg PO q8h)"],[10,29,"CAP regimen: 1,000 mg PO q12h · 875–1,000 mg q12h regimen: 500 mg PO q12h · 500 mg q8h regimen: 500 mg PO q12h"],[0,9,"CAP regimen: 500 mg PO q12h · 875–1,000 mg q12h and 500 mg q8h regimens: 500 mg PO q12–24h"]],
+ std:"Usual dose: 500 mg PO q8h\n875 mg PO q12h\nor 1,000 mg PO q8–12h.\nCommunity-acquired pneumonia (CAP): 1,000 mg PO q8h.\nProcedural prophylaxis: 2,000 mg PO once.",
+ bands:[[30,9999,"500 mg PO q8h\n875 mg PO q12h\nor 1,000 mg PO q8–12h (CAP: 1,000 mg PO q8h)"],[10,29,"CAP regimen: 1,000 mg PO q12h · 875–1,000 mg q12h regimen: 500 mg PO q12h · 500 mg q8h regimen: 500 mg PO q12h"],[0,9,"CAP regimen: 500 mg PO q12h · 875–1,000 mg q12h and 500 mg q8h regimens: 500 mg PO q12–24h"]],
  ihd:"CAP regimen: 500 mg PO q12h · 875–1,000 mg q12h and 500 mg q8h regimens: 500 mg PO q12–24h", crrt:null, hep:null, other:"Procedural prophylaxis is a single 2,000 mg PO dose."},
 {id:"amoxclav",n:"Amoxicillin / Clavulanate",c:"antibiotic",r:"PO",
  std:"Usual dose: 500 mg PO q8h or 875 mg PO q12h. Community-acquired pneumonia (CAP): 875 mg PO q12h. Intra-abdominal infection / uncomplicated Gram-negative bacteraemia (oral step-down): up to 875 mg PO q8h.",
  bands:[[31,9999,"500 mg PO q8h or 875 mg PO q12h (intra-abdominal infection (IAI) / Gram-negative rod (GNR) bacteraemia step-down: up to 875 mg PO q8h)"],[10,30,"500 mg PO q12h (intra-abdominal infection (IAI) / Gram-negative rod (GNR) bacteraemia step-down: up to 875 mg PO q12h)"],[0,9,"500 mg PO q24h (intra-abdominal infection (IAI) / Gram-negative rod (GNR) bacteraemia step-down: up to 875 mg PO q24h)"]],
- ihd:"500 mg PO q24h (intra-abdominal infection (IAI) / Gram-negative rod (GNR) bacteraemia step-down: up to 875 mg PO q24h)", crrt:null, timing:"For the q24h regimen, dose after dialysis, or give an additional dose at the end of dialysis. [[FDA]] Do not use extended-release (XR) on haemodialysis.",
+ ihd:"500 mg PO q24h (intra-abdominal infection (IAI) / Gram-negative rod (GNR) bacteraemia step-down: up to 875 mg PO q24h)", crrt:null, timing:"For the q24h regimen, give the dose after haemodialysis on dialysis days — this is the timing of that dose, not an extra dose. [[FDA]] Do not use extended-release (XR) on haemodialysis.",
  hep:null, other:""},
 {id:"ampicillin",n:"Ampicillin",c:"antibiotic",r:"IV",
  std:"[[A:Intermittent doses]]\nMild / uncomplicated: 1–2 g IV q6h. Meningitis / endovascular / prosthetic joint infection (PJI): 2 g IV q4h. If CrCl >130, consider 2 g IV q4h even for mild infection.\n[[B:Continuous infusion]]\nMeningitis / endovascular / prosthetic joint infection (PJI) may be given by continuous infusion — no continuous-infusion dose is stated in the Stanford guide.",
@@ -1867,7 +1867,7 @@ var DRUGS = [
 {id:"ampsulb",n:"Ampicillin / Sulbactam",c:"antibiotic",r:"IV",
  std:"[[A:Intermittent doses]]\nMild / uncomplicated: 1.5 g IV q6h (CrCl >30). Systemic infection: 3 g IV q6h. Acinetobacter baumannii: 3 g IV q4h.\n[[IDSA]] Carbapenem-resistant Acinetobacter baumannii (CRAB) high-dose sulbactam regimen (IDSA AMR): 9 g sulbactam/day, combination / bridging therapy — see MDRO CRAB.\n[[A:Intermittent doses — CRAB]]\n[[IDSA]] 9 g ampicillin-sulbactam IV q8h over 4 hours (6 g ampicillin plus 3 g sulbactam per dose) (IDSA AMR).\n[[B:Continuous infusion — CRAB]]\n[[IDSA]] 27 g IV as a continuous infusion over 24 hours (18 g ampicillin plus 9 g sulbactam/day) (IDSA AMR).",
  bands:[[31,9999,"[[A:Intermittent doses]]\n3 g IV q6h (systemic). Mild/uncomplicated: 1.5 g IV q6h."],[15,30,"[[A:Intermittent doses]]\n3 g IV q12h. Mild/uncomplicated: 1.5 g IV q12h."],[0,14,"[[A:Intermittent doses]]\n3 g IV q24h. Mild/uncomplicated: 1.5 g IV q24h."]],
- bandNote:"[[A:Intermittent doses]]\nA. baumannii: CrCl >30 → 3 g q4h · 15–30 → 3 g q8h · <15 → 3 g q12h.\n[[B:Continuous infusion — CRAB]]\nNo renal, intermittent haemodialysis or CRRT continuous-infusion dose is stated for the CRAB regimen — the bands and dialysis doses are intermittent doses.",
+ bandNote:"[[A:Intermittent doses]]\nA. baumannii: CrCl >30 → 3 g q4h · 15–30 → 3 g q8h · <15 → 3 g q12h.\n[[IDSA]] No renal / HD / CRRT CRAB dose in IDSA.\n[[A:Intermittent doses — CRAB]]\n[[IDSA]] 9 g ampicillin-sulbactam IV q8h over 4 hours (6 g ampicillin plus 3 g sulbactam per dose) (IDSA AMR).\n[[B:Continuous infusion — CRAB]]\n[[IDSA]] 27 g IV as a continuous infusion over 24 hours (18 g ampicillin plus 9 g sulbactam/day) (IDSA AMR).",
  ihd:"[[A:Intermittent doses]]\nMild/uncomplicated: 1.5 g IV q24h · systemic infection: 3 g IV q24h · A. baumannii: 3 g IV q12h.", crrt:"[[A:Intermittent doses]]\nMild/uncomplicated: 3 g IV q12h. Systemic infection: 3 g IV q8h. A. baumannii: 3 g IV q6h.", timing:"IHD: give after haemodialysis on HD days.",
  hep:null, other:"High-dose sulbactam regimens for A. baumannii — consult Infectious Diseases."},
 {id:"aztreonam",n:"Aztreonam",c:"antibiotic",r:"IV",
@@ -2045,14 +2045,14 @@ var DRUGS = [
    renal modification from each drug's FDA label; colistin from the
    international polymyxin consensus guideline IDSA refers to. ---- */
 {id:"aztreonam-avibactam",n:"Aztreonam-avibactam",c:"antibiotic",r:"IV — 3-hour infusion",noDataIn:"FDA label",
- std:"First / loading dose: 2.67 g IV stat dose (aztreonam 2 g, avibactam 0.67 g), infused over 3 hours · Then — maintenance dose: 2 g IV q6h (aztreonam 1.5 g, avibactam 0.5 g), infused over 3 hours.",
+ std:"First / loading dose: 2.67 g IV stat dose (aztreonam 2 g, avibactam 0.67 g), infused over 3 hours · Then — maintenance dose: 2 g IV q6h (aztreonam 1.5 g, avibactam 0.5 g), infused over 3 hours. Maintenance doses begin at the next dosing interval after the loading dose.",
  bands:[[51,9999,"First / loading dose: 2.67 g IV stat dose (2 g / 0.67 g) over 3 hours · Then — modified renal (maintenance) dose: 2 g IV q6h (1.5 g / 0.5 g) over 3 hours"],
         [31,50,"First / loading dose: 2.67 g IV stat dose (2 g / 0.67 g) over 3 hours · Then — modified renal (maintenance) dose: 1 g IV q6h (0.75 g / 0.25 g) over 3 hours"],
         [16,30,"First / loading dose: 1.8 g IV stat dose (1.35 g / 0.45 g) over 3 hours · Then — modified renal (maintenance) dose: 0.9 g IV q8h (0.675 g / 0.225 g) over 3 hours"],
-        [0,15,"[[EMA]] EMA: Do not use if CrCl \u226415 mL/min unless haemodialysis / renal replacement therapy has been initiated, on intermittent haemodialysis: First / loading dose: 1.33 g IV stat dose (1 g / 0.33 g) over 3 hours · Then — modified renal (maintenance) dose: 0.9 g IV q12h (0.675 g / 0.225 g) over 3 hours\n[[FDA]] FDA: CrCl \u226415 mL/min, including on haemodialysis: First / loading dose: 1.33 g IV stat dose (1 g / 0.33 g) over 3 hours · Then — modified renal (maintenance) dose: 0.9 g IV q12h (0.675 g / 0.225 g) over 3 hours"]],
- bandNote:"Renal bands: CrCl >50, >30 to \u226450, >15 to \u226430 and \u226415 mL/min. At CrCl \u226415 EMA and FDA differ, as shown in the \u226415 band.",
+        [0,15,"[[EMA]] EMA: CrCl \u226415 mL/min — use only if haemodialysis / renal replacement therapy has started. On intermittent haemodialysis: First / loading dose: 1.33 g IV stat dose (1 g / 0.33 g) over 3 hours · Then — modified renal (maintenance) dose: 0.9 g IV q12h (0.675 g / 0.225 g) over 3 hours\n[[FDA]] FDA: CrCl \u226415 mL/min, including on haemodialysis: First / loading dose: 1.33 g IV stat dose (1 g / 0.33 g) over 3 hours · Then — modified renal (maintenance) dose: 0.9 g IV q12h (0.675 g / 0.225 g) over 3 hours"]],
+ bandNote:"Renal bands: CrCl >50, >30 to \u226450, >15 to \u226430 and \u226415 mL/min. At CrCl \u226415 EMA and FDA differ, as shown in the \u226415 band. Maintenance doses begin at the next dosing interval after the loading dose.",
  ihd:"First / loading dose: 1.33 g IV stat dose (1 g / 0.33 g) over 3 hours · Then — modified renal (maintenance) dose: 0.9 g IV q12h (0.675 g / 0.225 g) over 3 hours",
- crrt:"[[FDA]] No continuous renal replacement therapy (CRRT) dose is given in the FDA label.\n[[EMA]] EMA summary of product characteristics (SmPC), by effluent flow rate (assuming no residual renal function), all doses infused over 3 hours — effluent 1–2 L/h: First / loading dose: 1.8 g IV stat dose (aztreonam 1.35 g, avibactam 0.45 g) · Then — modified renal (maintenance) dose: 0.9 g IV q8h (0.675 g / 0.225 g).\nEffluent 3–5 L/h: First / loading dose: 2.67 g IV stat dose (2 g / 0.67 g) · Then — modified renal (maintenance) dose: 1 g IV q6h (0.75 g / 0.25 g).\nNo EMA dose is stated for effluent flow below 1 L/h, above 2 L/h and below 3 L/h, or above 5 L/h.",
+ crrt:"[[FDA]] No continuous renal replacement therapy (CRRT) dose is given in the FDA label.\n[[EMA]] EMA summary of product characteristics (SmPC), by effluent flow rate (assuming no residual renal function), all doses infused over 3 hours — effluent 1–2 L/h: First / loading dose: 1.8 g IV stat dose (aztreonam 1.35 g, avibactam 0.45 g) · Then — modified renal (maintenance) dose: 0.9 g IV q8h (0.675 g / 0.225 g).\n[[EMA]] Effluent 3–5 L/h: First / loading dose: 2.67 g IV stat dose (2 g / 0.67 g) · Then — modified renal (maintenance) dose: 1 g IV q6h (0.75 g / 0.25 g).\n[[EMA]] No EMA dose is stated for effluent flow below 1 L/h, above 2 L/h and below 3 L/h, or above 5 L/h.",
  timing:"IHD: administer after haemodialysis on haemodialysis days.",
  hep:null, other:""},
 {id:"cefepime-enmetazobactam",n:"Cefepime-enmetazobactam",c:"antibiotic",r:"IV",noDataIn:"FDA label",egfrBands:true,
@@ -2530,7 +2530,7 @@ function doseHTML(text,thenLabel){
   if(!text)return "";
   thenLabel=thenLabel||"maintenance dose";
   if(/(one week later|on day 8)/i.test(text))return escHtml(text); /* dalbavancin two-dose regimen, not loading+maintenance */
-  if(/First \/ loading|First dose:/.test(text)){
+  if(/First \/ loading|First dose:|Then — [^:]+:/.test(text)){
     var h=escHtml(text)
       .replace(/(First \/ loading doses?(?: \([^)]*\))?:|First dose:)/g,'<b class="seq-label">$1</b>')
       .replace(/(Then — [^:]+:)/g,'<b class="seq-label">$1</b>');
@@ -2952,7 +2952,7 @@ var SPECIAL_SITUATIONS={
     ifs:[["Pseudomonas / severe infection (CrCl >50)","400 mg IV q8h or 750 mg PO q12h"],
          ["Pseudomonas / severe infection (CrCl 30–50)","400 mg IV q8–12h or 500 mg PO q12h"],
          ["Pseudomonas / severe infection (CrCl <30)","400 mg IV q24h or 500 mg PO q24h"]]},
-  "amoxicillin":{dose:"500 mg PO q8h, 875 mg PO q12h, or 1,000 mg PO q8–12h",
+  "amoxicillin":{dose:"500 mg PO q8h\n875 mg PO q12h\nor 1,000 mg PO q8–12h",
     ifs:[["Community-acquired pneumonia (CAP)","1,000 mg PO q8h"],
          ["procedural prophylaxis","2,000 mg PO once"]]},
   "amoxclav":{dose:"500 mg PO q8h or 875 mg PO q12h",
@@ -3948,7 +3948,7 @@ $("checkBtn").addEventListener("click",function(){
         +"Meningitis / endovascular / prosthetic joint infection (PJI): see Modified renal dose bands. No continuous-infusion dose is stated in the Stanford guide.";
     }
     if(d.id==="ampsulb"){
-      doseNote="[[IDSA]] CRAB high-dose sulbactam regimen: 9 g ampicillin-sulbactam IV q8h over 4 hours (6 g ampicillin plus 3 g sulbactam per dose), or 27 g IV continuous infusion over 24 hours (18 g ampicillin plus 9 g sulbactam/day). No renal, haemodialysis or CRRT dose is stated for the CRAB regimen.";
+      doseNote="[[IDSA]] No renal / HD / CRRT CRAB dose in IDSA.\n[[IDSA]] CRAB high-dose sulbactam regimen: 9 g ampicillin-sulbactam IV q8h over 4 hours (6 g ampicillin plus 3 g sulbactam per dose), or 27 g IV continuous infusion over 24 hours (18 g ampicillin plus 9 g sulbactam/day).";
     }
     if(d.id==="amoxclav"&&crcl===30){
       doseNote="At CrCl exactly 30 mL/min, the Modified renal dose applies; the BMI ≥30 extended-release (XR) dose is not used.";
@@ -5014,7 +5014,7 @@ function renderPanel(){
   }else if(currentSection==="renal"){
     /* No dialysis: calculator above + CrCl reference bands. The IHD and
        CRRT doses are NOT shown here — they have their own pages. */
-    html="<h3>Reference bands — No haemodialysis</h3>";
+    html="<h3>Reference bands — No haemodialysis"+(d.id==="aztreonam-avibactam"?", except the CrCl \u226415 band":"")+"</h3>";
     var noteFirst=d.bandNote&&/^(Every|All) .*starts/.test(d.bandNote);
     if(isVanco(d)&&currentVancoMethod==="crcl"){
       html+=vancoRow("Loading dose","Stanford Vancomycin Guide: "+d.bandNote);
