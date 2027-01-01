@@ -400,7 +400,7 @@
     margin:0 0 8px;line-height:1.3}
   .std-condition .cond-dose{font-size:1.12rem;font-weight:600;line-height:1.5;margin:0}
   /* Special situations live INSIDE the Standard dose box, under the usual
-     dose — "If CNS infection: 2 g IV q8h" — never as a separate box/page. */
+     dose — "If CNS: 2 g IV q8h" — never as a separate box/page. */
   .std-special{margin-top:12px;border-top:1px solid var(--line);padding-top:11px}
   .std-special p{margin:0 0 7px;font-size:1.05rem;line-height:1.5}
   .std-special p:last-child{margin-bottom:0}
@@ -1355,6 +1355,15 @@
   .cat-box:focus-visible,.cat-box:active{
     filter:brightness(1.06) saturate(1.05);opacity:1;
     box-shadow:0 0 0 3px var(--surface),0 0 0 6px var(--t-solid),var(--shadow)}
+  /* Drug section pages: slightly smaller type across all 83 drugs. */
+  #sectionView .panel{font-size:.95rem}
+  #sectionView .cond-title{font-size:.95rem}
+  #sectionView .cond-dose{font-size:.94rem}
+  #sectionView .std-special p{font-size:.95rem;line-height:1.4}
+  #sectionView .dialysis-dose{font-size:1.2rem}
+  #sectionView .bmi-obesity-dose{font-size:1rem}
+  #sectionView .result .dose{font-size:1.18rem}
+  #sectionView .result .alt-dose{font-size:1.05rem}
 </style>
 </head>
 <body class="home-active">
@@ -1794,13 +1803,13 @@
 var DRUGS = [
 /* ---------------- ANTIBIOTICS ---------------- */
 {id:"meropenem",n:"Meropenem",c:"antibiotic",r:"IV",
- std:"Usual dose (febrile neutropenia, pneumonia, Pseudomonas): 1 g IV q8h. Cystic fibrosis / central nervous system (CNS) infections: 2 g IV q8h. Given as a 3-hour extended infusion.\n[[IDSA]] Uncomplicated urinary tract infection (uUTI): 1 g IV q8h over 30 minutes (IDSA AMR).\n[[IDSA]] All other infections: 1–2 g IV q8h over 3 hours if feasible; 2 g preferred for obesity, central nervous system (CNS) infections, extracorporeal membrane oxygenation (ECMO), or creatinine clearance (CrCl) ≥130 mL/min (IDSA AMR).\n[[STANFORD]] 2 g IV q8h extended infusion may be considered in life-threatening infection with resistant organisms (minimum inhibitory concentration [MIC] 2 mg/L), CrCl ≥130 mL/min/1.73 m², and some obese patients (Stanford).",
+ std:"Usual dose (febrile neutropenia, pneumonia, Pseudomonas): 1 g IV q8h. Cystic fibrosis / CNS: 2 g IV q8h. Given as a 3-hour extended infusion.\n[[IDSA]] Uncomplicated urinary tract infection (uUTI): 1 g IV q8h over 30 minutes (IDSA AMR).\n[[IDSA]] All other infections: 1–2 g IV q8h over 3 hours if feasible; 2 g preferred for obesity, CNS, extracorporeal membrane oxygenation (ECMO), or creatinine clearance (CrCl) ≥130 mL/min (IDSA AMR).\n[[STANFORD]] 2 g IV q8h extended infusion may be considered in life-threatening infection with resistant organisms (minimum inhibitory concentration [MIC] 2 mg/L), CrCl ≥130 mL/min/1.73 m², and some obese patients (Stanford).",
  bands:[[51,9999,"1 g IV q8h"],[26,50,"1 g IV q12h"],[10,25,"0.5 g IV q12h"],[0,9,"0.5 g IV q24h"]],
- bandNote:"Cystic fibrosis / CNS infections: CrCl >50 → 2 g q8h · 26–50 → 2 g q12h · 10–25 → 1 g q12h · <10 → 1 g q24h.",
- ihd:"Usual: 500 mg IV q24h\nCystic fibrosis / central nervous system (CNS): 1 g IV q24h\nInfuse over 3 hours (extended infusion).", crrt:"Usual: 1 g IV q8h\nCystic fibrosis / central nervous system (CNS): 2 g IV q12h\nInfuse over 3 hours (extended infusion).", timing:"IHD: dose daily, but give after haemodialysis on HD days.",
+ bandNote:"Cystic fibrosis / CNS: CrCl >50 → 2 g q8h · 26–50 → 2 g q12h · 10–25 → 1 g q12h · <10 → 1 g q24h.",
+ ihd:"Usual: 500 mg IV q24h\nCystic fibrosis / CNS: 1 g IV q24h\nInfuse over 3 hours (extended infusion).", crrt:"Usual: 1 g IV q8h\nCystic fibrosis / CNS: 2 g IV q12h\nInfuse over 3 hours (extended infusion).", timing:"IHD: dose daily, but give after haemodialysis on HD days.",
  hep:null, other:"Extended infusion (3 hours), except uncomplicated urinary tract infection (uUTI) (30 minutes, IDSA)."},
 {id:"cefepime",n:"Cefepime",c:"antibiotic",r:"IV — extended infusion (Stanford over 4 hours; IDSA over 3 hours)",
- std:"[[STANFORD]] General: 1 g IV q8h or 2 g IV q12h. Pulmonary / neutropenic fever / central nervous system (CNS) / confirmed pseudomonal or severe infection: 2 g IV q8h over 4 hours (Stanford).\n[[IDSA]] Cystitis / uncomplicated urinary tract infection (uUTI): 1 g IV q8h infused over 30 minutes (IDSA AMR).\n[[IDSA]] All other infections: First / loading dose: 2 g IV stat dose over 30 minutes · Then — maintenance dose: 2 g IV q8h over 3 hours (IDSA).",
+ std:"[[STANFORD]] General: 1 g IV q8h or 2 g IV q12h. Pulmonary / neutropenic fever / CNS / confirmed pseudomonal or severe infection: 2 g IV q8h over 4 hours (Stanford).\n[[IDSA]] Cystitis / uncomplicated urinary tract infection (uUTI): 1 g IV q8h infused over 30 minutes (IDSA AMR).\n[[IDSA]] All other infections: First / loading dose: 2 g IV stat dose over 30 minutes · Then — maintenance dose: 2 g IV q8h over 3 hours (IDSA).",
  bands:[[61,9999,"1 g IV q8h or 2 g IV q12h"],[30,60,"1 g IV q12h or 2 g IV q24h"],[11,29,"1 g IV q24h"],[0,10,"500 mg IV q24h"]],
  bandNote:"Pulmonary / neutropenic / CNS / severe: CrCl >60 → 2 g q8h · 30–60 → 2 g q12h · 11–29 → 1 g q12h · \u226410 → 1 g q24h (CrCl exactly 10 takes the \u226410 dose, as in the table above).",
  ihd:"[[FDA]] Most regimens: First / loading dose: 1 g IV on day 1 · Then — modified renal (maintenance) dose: 500 mg IV q24h (FDA label).\n[[FDA]] Regimen corresponding to 2 g q8h (febrile neutropenia / severe infection): 1 g IV q24h (FDA label)", crrt:"First / loading dose: 2 g IV stat dose\nThen — modified renal (maintenance) dose: 1 g IV q8h\n[[STANFORD]] Maintenance extended infusion over 4 hours (Stanford).\n[[IDSA]] Infusion duration from the IDSA normal-renal regimen: over 3 hours (IDSA); no IDSA CRRT dose is stated.", timing:"IHD: dose daily, but give after haemodialysis on HD days. [[STANFORD]] Alternative: 2 g IV post-HD only (Stanford).",
@@ -1839,7 +1848,7 @@ var DRUGS = [
 {id:"amoxclav",n:"Amoxicillin / Clavulanate",c:"antibiotic",r:"PO",
  std:"Usual dose: 500 mg PO q8h or 875 mg PO q12h. Community-acquired pneumonia (CAP): 875 mg PO q12h. Intra-abdominal infection / uncomplicated Gram-negative bacteraemia (oral step-down): up to 875 mg PO q8h.",
  bands:[[31,9999,"500 mg PO q8h or 875 mg PO q12h (intra-abdominal infection (IAI) / Gram-negative rod (GNR) bacteraemia step-down: up to 875 mg PO q8h)"],[10,30,"500 mg PO q12h (intra-abdominal infection (IAI) / Gram-negative rod (GNR) bacteraemia step-down: up to 875 mg PO q12h)"],[0,9,"500 mg PO q24h (intra-abdominal infection (IAI) / Gram-negative rod (GNR) bacteraemia step-down: up to 875 mg PO q24h)"]],
- ihd:"500 mg PO q24h (intra-abdominal infection (IAI) / Gram-negative rod (GNR) bacteraemia step-down: up to 875 mg PO q24h)", crrt:null, timing:"IHD: for the q24h regimen, dose after dialysis, or give an additional dose at the end of dialysis.",
+ ihd:"500 mg PO q24h (intra-abdominal infection (IAI) / Gram-negative rod (GNR) bacteraemia step-down: up to 875 mg PO q24h)", crrt:null, timing:"For the q24h regimen, dose after dialysis, or give an additional dose at the end of dialysis. Do not use extended-release (XR) on haemodialysis (FDA label).",
  hep:null, other:""},
 {id:"ampicillin",n:"Ampicillin",c:"antibiotic",r:"IV",
  std:"[[A:Intermittent doses]]\nMild / uncomplicated: 1–2 g IV q6h. Meningitis / endovascular / prosthetic joint infection (PJI): 2 g IV q4h. If CrCl >130, consider 2 g IV q4h even for mild infection.\n[[B:Continuous infusion]]\nMeningitis / endovascular / prosthetic joint infection (PJI) may be given by continuous infusion — no continuous-infusion dose is stated in the Stanford guide.",
@@ -1848,15 +1857,15 @@ var DRUGS = [
  ihd:"[[A:Intermittent doses]]\nMild/uncomplicated: 1–2 g IV q24h; meningitis / endovascular / prosthetic joint infection (PJI): 2 g IV q12h.", crrt:"[[A:Intermittent doses]]\nMild/uncomplicated: 2 g IV q8–12h; meningitis / endovascular / prosthetic joint infection (PJI): 2 g IV q6–8h.",
  hep:null, other:""},
 {id:"ampsulb",n:"Ampicillin / Sulbactam",c:"antibiotic",r:"IV",
- std:"[[A:Intermittent doses]]\nMild / uncomplicated: 1.5 g IV q6h (CrCl >30). Systemic infection: 3 g IV q6h. Acinetobacter baumannii: 3 g IV q4h.\nCarbapenem-resistant Acinetobacter baumannii (CRAB) high-dose sulbactam regimen (IDSA AMR): 9 g sulbactam/day, combination / bridging therapy — see MDRO CRAB.\n[[A:Intermittent doses — CRAB]]\n9 g ampicillin-sulbactam IV q8h over 4 hours.\n[[B:Continuous infusion — CRAB]]\n27 g IV as a continuous infusion over 24 hours.",
+ std:"[[A:Intermittent doses]]\nMild / uncomplicated: 1.5 g IV q6h (CrCl >30). Systemic infection: 3 g IV q6h. Acinetobacter baumannii: 3 g IV q4h.\n[[IDSA]] Carbapenem-resistant Acinetobacter baumannii (CRAB) high-dose sulbactam regimen (IDSA AMR): 9 g sulbactam/day, combination / bridging therapy — see MDRO CRAB.\n[[A:Intermittent doses — CRAB]]\n[[IDSA]] 9 g ampicillin-sulbactam IV q8h over 4 hours (IDSA AMR).\n[[B:Continuous infusion — CRAB]]\n[[IDSA]] 27 g IV as a continuous infusion over 24 hours (IDSA AMR).",
  bands:[[31,9999,"[[A:Intermittent doses]]\n3 g IV q6h (systemic). Mild/uncomplicated: 1.5 g IV q6h."],[15,30,"[[A:Intermittent doses]]\n3 g IV q12h. Mild/uncomplicated: 1.5 g IV q12h."],[0,14,"[[A:Intermittent doses]]\n3 g IV q24h. Mild/uncomplicated: 1.5 g IV q24h."]],
  bandNote:"[[A:Intermittent doses]]\nA. baumannii: CrCl >30 → 3 g q4h · 15–30 → 3 g q8h · <15 → 3 g q12h.\n[[B:Continuous infusion — CRAB]]\nNo renal, intermittent haemodialysis or CRRT continuous-infusion dose is stated for the CRAB regimen — the bands and dialysis doses are intermittent doses.",
- ihd:"[[A:Intermittent doses]]\nMild/uncomplicated: 1.5 g IV q24h · systemic infection: 3 g IV q24h · A. baumannii: 3 g IV q12h.", crrt:"[[A:Intermittent doses]]\nMild/uncomplicated: 3 g IV q12h. Systemic infection: 3 g IV q8h. A. baumannii: 3 g IV q6h.",
+ ihd:"[[A:Intermittent doses]]\nMild/uncomplicated: 1.5 g IV q24h · systemic infection: 3 g IV q24h · A. baumannii: 3 g IV q12h.", crrt:"[[A:Intermittent doses]]\nMild/uncomplicated: 3 g IV q12h. Systemic infection: 3 g IV q8h. A. baumannii: 3 g IV q6h.", timing:"IHD: give after haemodialysis on HD days.",
  hep:null, other:"High-dose sulbactam regimens for A. baumannii — consult Infectious Diseases."},
 {id:"aztreonam",n:"Aztreonam",c:"antibiotic",r:"IV",
  std:"1–2 g IV q8h. Severe infection / meningitis: 2 g IV q6–8h.",
  bands:[[30,9999,"1–2 g IV q8h (severe/meningitis: 2 g IV q6–8h) — CrCl exactly 30 takes this usual dose"],[10,29,"1 g IV q8h (severe/meningitis: 1 g IV q6–8h)"],[0,9,"500 mg IV q8h (severe/meningitis: 1 g IV q12h)"]],
- ihd:"1 g IV q24h (severe/meningitis: 1 g IV q12h)", crrt:"2 g IV load stat dose, then 1 g IV q8h — or 2 g IV q12h (alternative regimen, as in Stanford; not labelled severe/meningitis)",
+ ihd:"1 g IV q24h (severe/meningitis: 1 g IV q12h)", crrt:"2 g IV load stat dose, then 1 g IV q8h — or 2 g IV q12h (alternative regimen, as in Stanford; not labelled severe/meningitis)", timing:"IHD: give after haemodialysis on HD days.",
  hep:null, other:""},
 {id:"ertapenem",n:"Ertapenem",c:"antibiotic",r:"IV / IM",
  std:"1 g IV q24h, infused over 30 minutes.",
@@ -2006,13 +2015,13 @@ var DRUGS = [
  timing:"IHD: give post-HD. Peak 30 min after the end of infusion of the 1st dose; check levels before redosing (see dose).",
  hep:null, other:"[[IDSA]] Once-daily regimens (IDSA AMR): uncomplicated urinary tract infection (uUTI) single dose tobramycin 5 mg/kg IV once; complicated urinary tract infection (cUTI) tobramycin 7 mg/kg IV once, subsequent doses by pharmacokinetic evaluation. [[IDSA]] Difference from gentamicin: difficult-to-treat resistance Pseudomonas aeruginosa (DTR-P. aeruginosa) \u2014 IDSA names tobramycin once daily as the aminoglycoside alternative (cUTI, and outside the urinary tract only with a newer beta-lactam if no beta-lactam is active); gentamicin is not named there. [[STANFORD]] Cystic fibrosis exacerbation: tobramycin 7\u201310 mg/kg IV q24h (Stanford). Endocarditis synergy: Stanford Appendix C heading reads Gentamicin/Tobramycin, but its Gram-positive endocarditis pathway names gentamicin only \u2014 see Gentamicin; do not substitute tobramycin mg-per-mg without Infectious Diseases / pharmacy.",doseTable:true},
 {id:"amikacin",n:"Amikacin",c:"antibiotic",r:"IV — Conventional dosing. Use adjusted body weight in obesity (body mass index (BMI) ≥30)",special:"amino-ak",
- std:"Conventional (traditional) dosing for Gram-negative infections: CrCl >60 → 7.5 mg/kg IV q12h or 5 mg/kg IV q8h.\n[[FDA]] [[EMA]] Maximum: 1.5 g/day (FDA / EMA).",
+ std:"Conventional (traditional) dosing for Gram-negative infections: CrCl >60 → 7.5 mg/kg IV q12h or 5 mg/kg IV q8h.\n[[FDAEMA]] Maximum: 1.5 g/day (FDA / EMA).",
  bands:[[61,9999,"7.5 mg/kg IV q12h or 5 mg/kg IV q8h — peak 30 min after the end of infusion of 3rd dose, trough before 4th dose"],[40,60,"5–7.5 mg/kg IV q12h — peak 30 min after the end of infusion of 2nd dose, trough before 3rd dose"],[30,39,"5–7.5 mg/kg IV q24h — peak 30 min after the end of infusion of 2nd dose, trough before 3rd dose"],[20,29,"5–7.5 mg/kg IV q24h — peak 30 min after the end of infusion of 2nd dose, trough before 3rd dose"],[0,19,"5 mg/kg IV load stat dose, then dose by level — peak 30 min after the end of infusion of 1st dose, trough before 2nd dose"]],
  ihd:"5–7.5 mg/kg post-HD. Peak 30 min after the end of infusion of the 1st dose; check a level before redosing and redose by level with Infectious Diseases / pharmacy",
- crrt:"10 mg/kg IV load stat dose, then 7.5 mg/kg IV q24–48h. Peak 30 min after the end of infusion of 2nd dose, trough before 3rd dose",
+ crrt:"10 mg/kg IV load stat dose, maximum 1.5 g/day (FDA / EMA), then 7.5 mg/kg IV q24–48h. Peak 30 min after the end of infusion of 2nd dose, trough before 3rd dose",
  bandNote:"AKI: use the load-then-dose-by-level approach (lowest band) in acute kidney injury even if the calculated CrCl is \u226520 mL/min. CrCl exactly 60: conventional Appendix B writes >60 and 40–59, so 60 itself is not named; this app assigns exactly 60 to the 40–60 conventional band. Extended-interval Appendix A1 writes \u226560, so exactly 60 is q24h in that separate regimen — do not combine the two regimens.",
  timing:"IHD: give post-HD only.",
- hep:null, other:"[[IDSA]] Once-daily regimens (IDSA AMR): uncomplicated urinary tract infection (uUTI) single dose amikacin 15 mg/kg IV once; complicated urinary tract infection (cUTI) amikacin 15 mg/kg IV once, subsequent doses by pharmacokinetic evaluation.",doseTable:true},
+ hep:null, other:"[[IDSA]] Once-daily regimens (IDSA AMR): uncomplicated urinary tract infection (uUTI) single dose amikacin 15 mg/kg IV once, maximum 1.5 g/day (FDA / EMA); complicated urinary tract infection (cUTI) amikacin 15 mg/kg IV once, maximum 1.5 g/day (FDA / EMA), subsequent doses by pharmacokinetic evaluation.",doseTable:true},
 {id:"vancomycin-iv",n:"Vancomycin (IV)",c:"antibiotic",r:"IV. Loading dose on total body weight in obesity (body mass index (BMI) ≥30)",special:"vanco",
  std:"First / loading dose: normal renal function 20–35 mg/kg IV stat dose using total body weight, maximum 3 g; modified loading dose 20–25 mg/kg, maximum 2 g, if body mass index (BMI) \u226530, creatinine clearance (CrCl) <30 / acute kidney injury (AKI), intermittent haemodialysis (IHD) or continuous renal replacement therapy (CRRT) (the 3 g maximum applies only to the normal-renal-function loading dose without those modifiers).\n[[MAINT]]\n[[RA:Intermittent doses]]\nBy CrCl (Stanford Health Care (SHC) guide). CrCl ≥90: 15 mg/kg IV q8–12h.\n[[RB:Continuous infusion]]\nIndication: creatinine clearance (CrCl) ≥130 mL/min.\nIntensive care unit (ICU) only.\nFirst / loading dose: 15–20 mg/kg IV stat dose, maximum 3 g.\nThen — maintenance dose: 20–25 mg/kg/day by continuous infusion.\nRandom level 24 hours after starting.\nTarget concentration: 17–25 mg/L, with Infectious Diseases / pharmacy.\nAdministration, limits and target: infuse each 1,000 mg over 60 minutes. Round doses to the nearest 250 mg; maximum 2 g per single maintenance dose and 4.5 g/day initially including the loading dose. Target: area under the curve (AUC) 400–600 mg·h/L (AUC / minimum inhibitory concentration (MIC) 400–600, assuming MIC 1 mg/L; Bayesian AUC estimation preferred over trough-only monitoring).",
  bands:[[90,9999,"15 mg/kg IV q8–12h"],[51,89,"10–20 mg/kg IV q12h"],[30,50,"10–15 mg/kg IV q12h to 20 mg/kg IV q24h"],[10,29,"10–15 mg/kg IV q24h to 15 mg/kg IV q48h"],[0,9,"Dose by level"]],
@@ -2209,7 +2218,7 @@ var DRUGS = [
  hep:null,
  other:"Hepatic: Monitor liver function tests during therapy and consult Infectious Diseases / hepatology in severe hepatic impairment."},
 {id:"anidulafungin",n:"Anidulafungin",c:"antifungal",r:"IV — infusion rate must not exceed 1.1 mg/min",
- std:"Candidaemia and other Candida infections: First / loading dose: 200 mg IV stat dose on day 1 · Then — standard (maintenance) dose: 100 mg IV q24h; continue for at least 14 days after the first negative blood culture / documented clearance and resolution of attributable symptoms. Oesophageal candidiasis: First / loading dose: 100 mg IV stat dose · Then — standard (maintenance) dose: 50 mg IV q24h for a minimum of 14 days and at least 7 days after symptoms resolve; fluconazole is preferred for oesophageal candidiasis, and relapse rates after anidulafungin are high. Infusion rate must not exceed 1.1 mg/min (200 mg over 180 minutes, 100 mg over 90 minutes, 50 mg over 45 minutes). No renal, intermittent haemodialysis or CRRT dose adjustment — negligible renal clearance and not dialysable. Monitor liver function. Labelled Candida infections are candidaemia, intra-abdominal abscess and peritonitis (and oesophageal candidiasis separately); not studied in Candida endocarditis, osteomyelitis or meningitis, with limited neutropenia data and no established central nervous system (CNS) / eye dissemination dose. Contraindicated in known or suspected hereditary fructose intolerance (contains fructose 100 mg/vial) and echinocandin hypersensitivity.",
+ std:"Candidaemia and other Candida infections: First / loading dose: 200 mg IV stat dose on day 1 · Then — standard (maintenance) dose: 100 mg IV q24h; continue for at least 14 days after the first negative blood culture / documented clearance and resolution of attributable symptoms. Oesophageal candidiasis: First / loading dose: 100 mg IV stat dose · Then — standard (maintenance) dose: 50 mg IV q24h for a minimum of 14 days and at least 7 days after symptoms resolve; fluconazole is preferred for oesophageal candidiasis, and relapse rates after anidulafungin are high. Infusion rate must not exceed 1.1 mg/min (200 mg over 180 minutes, 100 mg over 90 minutes, 50 mg over 45 minutes). No renal, intermittent haemodialysis or CRRT dose adjustment — negligible renal clearance and not dialysable. Monitor liver function. Labelled Candida infections are candidaemia, intra-abdominal abscess and peritonitis (and oesophageal candidiasis separately); not studied in Candida endocarditis, osteomyelitis or meningitis, with limited neutropenia data and no established CNS / eye dissemination dose. Contraindicated in known or suspected hereditary fructose intolerance (contains fructose 100 mg/vial) and echinocandin hypersensitivity.",
  bands:[[0,9999,"Candidaemia / other Candida infections: First / loading dose: 200 mg IV stat dose on day 1 · Then — maintenance dose: 100 mg IV q24h — no renal dose adjustment"]],
  ihd:"No change — not dialysable; may be given without regard to haemodialysis timing", crrt:"No change",
  hep:null,
@@ -2221,11 +2230,11 @@ var DRUGS = [
  hep:"Child-Pugh A (score 5–6, mild): no dose adjustment — First / loading dose: 70 mg IV stat dose · Then — hepatic (maintenance) dose: 50 mg IV q24h; [[EMA]] if body weight >80 kg (EMA label) or on phenytoin, rifampicin or other strong enzyme inducers: maintenance dose 70 mg IV q24h. [[FDA]] Child-Pugh B (score 7–9, moderate; FDA): First / loading dose: 70 mg IV on day 1 · Then — hepatic (maintenance) dose: 35 mg IV q24h (reduced); if body weight >80 kg or on a strong enzyme inducer as well, no established combined hepatic-plus-weight/inducer dose exists — do not simply use 70 mg; consult Infectious Diseases / hepatology and pharmacy. [[FDA]] Child-Pugh C (score >9, severe; FDA): No established dose. There is no clinical experience in severe hepatic impairment, so no recommended dose exists for Child-Pugh C; do not assume the standard 50 mg dose is safe. Consult Infectious Diseases / hepatology and pharmacy, weigh the risk and benefit for the individual patient, consider an alternative antifungal, and monitor liver function closely if caspofungin is used.",
  other:""},
 {id:"fluconazole",n:"Fluconazole",c:"antifungal",r:"IV / PO. Candidiasis dose on total body weight in obesity (body mass index (BMI) ≥30)",
- std:"Oropharyngeal candidiasis / Candida peritonitis: First / loading dose: 200 mg stat dose · Then — standard (maintenance) dose: 100–200 mg q24h. Oesophageal, osteoarticular candidiasis, Candida pyelonephritis: First / loading dose: 400 mg (or 6 mg/kg) stat dose · Then — standard (maintenance) dose: 400 mg (or 6 mg/kg) q24h. Severe candidiasis — candidaemia, central nervous system (CNS), endophthalmitis, endovascular, intra-abdominal: First / loading dose: see the Stanford line below · Then — standard (maintenance) dose: 400–800 mg q24h.\nSevere candidiasis loading dose (Stanford): 800 mg (or 12 mg/kg) stat dose. Use the higher end (800 mg q24h) for minimum inhibitory concentration (MIC) 4 susceptible-dose dependent (SDD) species (C. albicans, C. tropicalis, C. parapsilosis), C. glabrata SDD/high MIC, CrCl >130 mL/min, endophthalmitis or endovascular infection, by Infectious Diseases decision. Strongly recommend Infectious Diseases consult for cryptococcosis, coccidioidomycosis and severe candidiasis.",
+ std:"Oropharyngeal candidiasis / Candida peritonitis: First / loading dose: 200 mg stat dose · Then — standard (maintenance) dose: 100–200 mg q24h. Oesophageal, osteoarticular candidiasis, Candida pyelonephritis: First / loading dose: 400 mg (or 6 mg/kg) stat dose · Then — standard (maintenance) dose: 400 mg (or 6 mg/kg) q24h. Severe candidiasis — candidaemia, CNS, endophthalmitis, endovascular, intra-abdominal: First / loading dose: see the Stanford line below · Then — standard (maintenance) dose: 400–800 mg q24h.\nSevere candidiasis loading dose (Stanford): 800 mg (or 12 mg/kg) stat dose. Use the higher end (800 mg q24h) for minimum inhibitory concentration (MIC) 4 susceptible-dose dependent (SDD) species (C. albicans, C. tropicalis, C. parapsilosis), C. glabrata SDD/high MIC, CrCl >130 mL/min, endophthalmitis or endovascular infection, by Infectious Diseases decision. Strongly recommend Infectious Diseases consult for cryptococcosis, coccidioidomycosis and severe candidiasis.",
  bands:[[51,9999,"Severe candidiasis: First / loading dose: 800 mg (or 12 mg/kg) stat dose · Then — maintenance dose: 400–800 mg IV/PO q24h (higher end for MIC 4 susceptible-dose dependent (SDD) C. albicans / C. tropicalis / C. parapsilosis, C. glabrata SDD/high MIC, CrCl >130, endophthalmitis or endovascular infection)"],[0,50,"Severe candidiasis: First / loading dose: 800 mg (or 12 mg/kg) stat dose · Then — modified renal (maintenance) dose: 200–400 mg IV/PO q24h (higher end as above, halved)"]],
  bandNote:"At CrCl ≤50 the loading dose stays the same and the maintenance dose is halved for every indication. Oropharyngeal: First / loading dose: 200 mg stat dose · Then — modified renal (maintenance) dose: 100 mg q24h at CrCl ≤50 (Stanford). Oesophageal / osteoarticular / pyelonephritis: First / loading dose: 400 mg stat dose · Then — modified renal (maintenance) dose: 200 mg (or 3 mg/kg) q24h. C. glabrata: First / loading dose: 800 mg stat dose · Then — modified renal (maintenance) dose: 400 mg (or 6 mg/kg) q24h. Severe maintenance range is 400–800 mg q24h (200–400 mg at CrCl ≤50); higher end for MIC 4 SDD species (C. albicans, C. tropicalis, C. parapsilosis), C. glabrata SDD/high MIC, CrCl >130, endophthalmitis or endovascular infection, by Infectious Diseases decision.",
  ihd:"Oropharyngeal candidiasis: First / loading dose: 200 mg stat dose · Then — modified renal (maintenance) dose: 200 mg q48h.\nOesophageal / osteoarticular candidiasis / Candida pyelonephritis: First / loading dose: 400 mg (or 6 mg/kg) stat dose · Then — modified renal (maintenance) dose: 400 mg post-HD, or 200 mg q24h dosed after HD on HD days.\nSevere candidiasis: First / loading dose: 800 mg (or 12 mg/kg) stat dose · Then — modified renal (maintenance) dose: 400–800 mg post-HD, or 200–400 mg q24h dosed after HD on HD days (higher end as in Standard dose, Infectious Diseases decision).\nC. glabrata (susceptible-dose dependent [SDD]): First / loading dose: 800 mg (or 12 mg/kg) stat dose · Then — modified renal (maintenance) dose: 800 mg post-HD, or 400 mg q24h dosed after HD on HD days — use this higher end for C. glabrata, not the 200 mg q24h lower end above.\nPost-HD dose is 100% of the usual (normal-renal) maintenance dose, not the CrCl \u226450 halved dose. The 800 mg loading dose is not a cap: the mg/kg alternative is shown beside it.",
- crrt:"Oropharyngeal candidiasis / Candida peritonitis: First / loading dose: 400 mg stat dose · Then — modified renal (maintenance) dose: 100–200 mg q24h.\nOesophageal candidiasis, osteoarticular candidiasis, Candida pyelonephritis: First / loading dose: 800 mg (or 12 mg/kg) stat dose · Then — modified renal (maintenance) dose: 400 mg (or 6 mg/kg) q24h.\nSevere candidiasis — candidaemia, central nervous system (CNS), endophthalmitis, endovascular, intra-abdominal: First / loading dose: 800–1,200 mg stat dose (12 mg/kg within this range; a 1,200 mg loading dose is given in 2 divided doses) · Then — modified renal (maintenance) dose: 400–800 mg q24h.\nC. glabrata (susceptible-dose dependent [SDD]): First / loading dose: 800–1,200 mg stat dose (12 mg/kg within this range; a 1,200 mg loading dose is given in 2 divided doses) · Then — modified renal (maintenance) dose: 800 mg q24h — use this higher end for C. glabrata.\nSome experts recommend doubling the dose, up to a maximum of 1,200 mg, for CRRT with high-flux dialysers and effluent flow rates of 20–25 mL/kg/hour — Infectious Diseases decision",
+ crrt:"Oropharyngeal candidiasis / Candida peritonitis: First / loading dose: 400 mg stat dose · Then — modified renal (maintenance) dose: 100–200 mg q24h.\nOesophageal candidiasis, osteoarticular candidiasis, Candida pyelonephritis: First / loading dose: 800 mg (or 12 mg/kg) stat dose · Then — modified renal (maintenance) dose: 400 mg (or 6 mg/kg) q24h.\nSevere candidiasis — candidaemia, CNS, endophthalmitis, endovascular, intra-abdominal: First / loading dose: 800–1,200 mg stat dose (12 mg/kg within this range; a 1,200 mg loading dose is given in 2 divided doses) · Then — modified renal (maintenance) dose: 400–800 mg q24h.\nC. glabrata (susceptible-dose dependent [SDD]): First / loading dose: 800–1,200 mg stat dose (12 mg/kg within this range; a 1,200 mg loading dose is given in 2 divided doses) · Then — modified renal (maintenance) dose: 800 mg q24h — use this higher end for C. glabrata.\nSome experts recommend doubling the dose, up to a maximum of 1,200 mg, for CRRT with high-flux dialysers and effluent flow rates of 20–25 mL/kg/hour — Infectious Diseases decision",
  timing:"IHD: give after haemodialysis on HD days.",
  hep:null, other:"Susceptible-dose dependent (SDD); all C. glabrata isolates are considered SDD or resistant.\nHepatic: Use caution in liver dysfunction; monitor liver function tests and discontinue fluconazole if clinical signs of liver disease attributable to fluconazole develop. Consult Infectious Diseases / hepatology in severe hepatic impairment."},
 {id:"flucytosine",n:"Flucytosine",c:"antifungal",r:"PO capsules — combination therapy, not monotherapy. Use ideal body weight in obesity (body mass index (BMI) ≥30)",noDataIn:"FDA label / IDSA guidance",
@@ -2264,7 +2273,7 @@ var DRUGS = [
  other:"Caution with IV use at CrCl <50 because of cyclodextrin vehicle accumulation."},
 /* ---------------- ANTIVIRALS ---------------- */
 {id:"acyclovir-iv",n:"Aciclovir (IV)",c:"antiviral",r:"IV. Use adjusted body weight in obesity (body mass index (BMI) ≥30)",
- std:"Prophylaxis — bone marrow transplant (BMT): 250 mg/m² IV q12h · haematology/oncology: 2 mg/kg IV q12h. Treatment, general (e.g. mucocutaneous herpes simplex virus (HSV)): 5 mg/kg IV q8h. Treatment, severe (central nervous system (CNS), ocular, disseminated HSV, zoster): 10 mg/kg IV q8h.",
+ std:"Prophylaxis — bone marrow transplant (BMT): 250 mg/m² IV q12h · haematology/oncology: 2 mg/kg IV q12h. Treatment, general (e.g. mucocutaneous herpes simplex virus (HSV)): 5 mg/kg IV q8h. Treatment, severe (CNS, ocular, disseminated HSV, zoster): 10 mg/kg IV q8h.",
  bands:[[51,9999,"Severe: 10 mg/kg IV q8h — general: 5 mg/kg IV q8h"],[25,50,"Severe: 10 mg/kg IV q12h — general: 5 mg/kg IV q12h"],[11,24,"Severe: 10 mg/kg IV q24h — general: 5 mg/kg IV q24h"],[0,10,"Severe: 5 mg/kg IV q24h — general: 2.5 mg/kg IV q24h"]],
  bandNote:"Prophylaxis: bone marrow transplant (BMT) — CrCl >50 → 250 mg/m² q12h · \u226525 to \u226450 → 125 mg/m² q12h · >10 to <25 → 125 mg/m² q24h · \u226410 → 62.5 mg/m² q24h. Haematology/oncology — >50 → 2 mg/kg q12h · \u226525 to \u226450 → 2 mg/kg q12h · >10 to <25 → 2 mg/kg q24h · \u226410 → 1 mg/kg q24h.",
  ihd:"Severe: 5 mg/kg IV q24h — general: 2.5 mg/kg IV q24h, given after haemodialysis on HD days; haemodialysis lowers Aciclovir concentrations and an additional post-dialysis dose may be required by level/clinical plan (prophylaxis bone marrow transplant (BMT) 62.5 mg/m² q24h; haematology/oncology 1 mg/kg q24h)", crrt:"Severe: 10 mg/kg IV q12h — general: 5–10 mg/kg IV q12h (prophylaxis: bone marrow transplant (BMT) 125 mg/m² q12h; haematology/oncology 2 mg/kg q12h)",
@@ -2848,7 +2857,7 @@ function doseWithLoadingStatus(text,thenLabel){
    inventing a threshold. */
 var STD_CONDITION_OVERRIDE={
   "meropenem":{dose:"1 g IV q8h (Cystic fibrosis / CNS: 2 g IV q8h), 3-hour extended infusion"},
-  "cefepime":{dose:"[[STANFORD]] General: 1 g IV q8h or 2 g IV q12h (Stanford).\n[[STANFORD]] Pulmonary / neutropenic fever / central nervous system (CNS) / confirmed pseudomonal or severe infection: 2 g IV q8h over 4 hours (Stanford).\n[[IDSA]] Cystitis / uncomplicated urinary tract infection (uUTI): 1 g IV q8h over 30 minutes (IDSA).\n[[IDSA]] All other infections: First / loading dose: 2 g IV stat dose over 30 minutes · Then — maintenance dose: 2 g IV q8h over 3 hours (IDSA)."},
+  "cefepime":{dose:"[[STANFORD]] General: 1 g IV q8h or 2 g IV q12h (Stanford).\n[[STANFORD]] Pulmonary / neutropenic fever / CNS / confirmed pseudomonal or severe infection: 2 g IV q8h over 4 hours (Stanford).\n[[IDSA]] Cystitis / uncomplicated urinary tract infection (uUTI): 1 g IV q8h over 30 minutes (IDSA).\n[[IDSA]] All other infections: First / loading dose: 2 g IV stat dose over 30 minutes · Then — maintenance dose: 2 g IV q8h over 3 hours (IDSA)."},
   "piptazo":{cond:"Standard dose:",dose:"[[A:Intermittent doses]]\nGeneral: 3.375 g IV q6h (30-min). Severe / sepsis / cystic fibrosis / nosocomial pneumonia: 4.5 g IV q6h (30-min).\n[[B:Extended infusion]]\nCrCl \u226520: general, cystic fibrosis, Pseudomonas, nosocomial pneumonia 3.375–4.5 g IV q8h over 4 hours. Susceptible-dose dependent (SDD): 4.5 g IV q8h over 4 hours."},
   "ampicillin":{dose:"[[A:Intermittent doses]]\nMild/uncomplicated: 1–2 g IV q6h. Meningitis / endovascular / prosthetic joint infection (PJI): 2 g IV q4h. If CrCl >130, consider 2 g IV q4h even for mild infection.\n[[B:Continuous infusion]]\nMeningitis / endovascular / PJI may be given by continuous infusion — no continuous-infusion dose is stated in the Stanford guide."},
   "cefiderocol":{cond:"CrCl \u2265 60:",dose:"CrCl ≥60 to <120: 2 g IV q8h over 3 hours. CrCl \u2265 120: 2 g IV q6h over 3 hours"},
@@ -2910,14 +2919,14 @@ var SPECIAL_SITUATIONS={
      keeps the full source wording. */
   "meropenem":{dose:"1 g IV q8h",
     ifs:[["Cystic fibrosis","2 g IV q8h"],
-         ["central nervous system (CNS) infection","2 g IV q8h"],
+         ["CNS","2 g IV q8h"],
          ["uncomplicated urinary tract infection (uUTI)","[[IDSA]] 1 g IV q8h over 30 minutes (IDSA AMR)"],
          ["all other infections","[[IDSA]] 1–2 g IV q8h over 3 hours if feasible (IDSA AMR); 2 g preferred if extracorporeal membrane oxygenation (ECMO); 2 g preferred if creatinine clearance (CrCl) ≥130 mL/min"],
          ["CrCl ≥130 mL/min/1.73 m²","[[STANFORD]] 2 g IV q8h extended infusion may be considered (Stanford)"],
          ["life-threatening infection with resistant organisms (minimum inhibitory concentration [MIC] 2 mg/L)","[[STANFORD]] 2 g IV q8h extended infusion may be considered (Stanford)"]],
     note:"3-hour extended infusion, except uUTI (30 minutes, IDSA). Usual dose covers febrile neutropenia, pneumonia and Pseudomonas."},
   "cefepime":{dose:"[[STANFORD]] General: 1 g IV q8h or 2 g IV q12h (Stanford)",
-    ifs:[["pulmonary infection / neutropenic fever / central nervous system (CNS) infection / confirmed pseudomonal or severe infection","[[STANFORD]] 2 g IV q8h over 4 hours (Stanford)"],
+    ifs:[["pulmonary infection / neutropenic fever / CNS / confirmed pseudomonal or severe infection","[[STANFORD]] 2 g IV q8h over 4 hours (Stanford)"],
          ["cystitis / uncomplicated urinary tract infection (uUTI)","[[IDSA]] 1 g IV q8h infused over 30 minutes (IDSA AMR)"],
          ["all other infections","[[IDSA]] First / loading dose: 2 g IV stat dose over 30 minutes · Then — maintenance dose: 2 g IV q8h over 3 hours (IDSA)"]],
     note:"Extended infusion duration by source:\n[[STANFORD]] Over 4 hours (Stanford).\n[[IDSA]] Over 3 hours (IDSA).\nExcept cystitis / uncomplicated urinary tract infection (uUTI) (30 minutes) and the IDSA loading dose (30 minutes)."},
@@ -2945,7 +2954,7 @@ var SPECIAL_SITUATIONS={
   "ampsulb":{dose:"[[A:Intermittent doses]]\nSystemic infection: 3 g IV q6h.",
     ifs:[["mild / uncomplicated infection","1.5 g IV q6h"],
          ["Acinetobacter baumannii","3 g IV q4h"],
-         ["carbapenem-resistant Acinetobacter baumannii (CRAB), high-dose sulbactam regimen","9 g sulbactam/day (IDSA AMR).\n[[A:Intermittent doses — CRAB]]\n9 g ampicillin-sulbactam IV q8h over 4 hours.\n[[B:Continuous infusion — CRAB]]\n27 g IV continuous infusion over 24 hours."]]},
+         ["carbapenem-resistant Acinetobacter baumannii (CRAB), high-dose sulbactam regimen","[[IDSA]] 9 g sulbactam/day (IDSA AMR).\n[[A:Intermittent doses — CRAB]]\n[[IDSA]] 9 g ampicillin-sulbactam IV q8h over 4 hours (IDSA AMR).\n[[B:Continuous infusion — CRAB]]\n[[IDSA]] 27 g IV continuous infusion over 24 hours (IDSA AMR)."]]},
   "peng":{dose:"[[A:Intermittent doses]]\n12–24 million units/day, divided doses every 4–6 hours: 2–4 million units IV q4h.\n[[B:Continuous infusion]]\n12–24 million units/day by continuous infusion."},
   "aztreonam":{dose:"1–2 g IV q8h",
     ifs:[["severe infection / meningitis","2 g IV q6–8h"]]},
@@ -2956,7 +2965,7 @@ var SPECIAL_SITUATIONS={
     note:"[[FDA]] CrCl <15 mL/min: do not give unless haemodialysis is started within 48 hours (FDA label)."},
   "doxycycline":{dose:"First / loading dose (severe infections): 200 mg IV/PO stat dose · Then — maintenance dose: 100 mg IV/PO q12h",
     ifs:[["non-severe infection","100 mg IV/PO q12h from the start (no loading dose)"]]},
-  "metronidazole":{dose:"500 mg IV/PO q8h (central nervous system (CNS) infection, Clostridioides difficile, skin/soft-tissue and necrotising infection)",
+  "metronidazole":{dose:"500 mg IV/PO q8h (CNS, Clostridioides difficile, skin/soft-tissue and necrotising infection)",
     ifs:[["intra-abdominal infection","500 mg IV/PO q8–12h"]]},
   "daptomycin":{dose:"8 mg/kg IV q24h (bacteraemia / endovascular)",
     ifs:[["skin / soft tissue infection","4–6 mg/kg IV q24h"],
@@ -2996,7 +3005,7 @@ var SPECIAL_SITUATIONS={
     note:"Slow IV infusion over approximately 1 hour; do not give IV bolus."},
   "anidulafungin":{dose:"First / loading dose: 200 mg IV stat dose on day 1 · Then — maintenance dose: 100 mg IV q24h (candidaemia and other Candida infections)",
     ifs:[["oesophageal candidiasis","First / loading dose: 100 mg IV stat dose · Then — maintenance dose: 50 mg IV q24h"]],
-    note:"Scope: candidaemia, intra-abdominal abscess and peritonitis; not studied in endocarditis, osteomyelitis or meningitis; limited neutropenia data; central nervous system (CNS) / eye dose not established. Contraindicated in hereditary fructose intolerance. Candidaemia: continue at least 14 days after first negative culture/documented clearance and symptom resolution. Oesophageal candidiasis: minimum 14 days and at least 7 days after symptoms resolve; fluconazole is preferred there, and relapse rates after anidulafungin are high. Infusion rate must not exceed 1.1 mg/min (200 mg over 180 minutes, 100 mg over 90 minutes, 50 mg over 45 minutes)."},
+    note:"Scope: candidaemia, intra-abdominal abscess and peritonitis; not studied in endocarditis, osteomyelitis or meningitis; limited neutropenia data; CNS / eye dose not established. Contraindicated in hereditary fructose intolerance. Candidaemia: continue at least 14 days after first negative culture/documented clearance and symptom resolution. Oesophageal candidiasis: minimum 14 days and at least 7 days after symptoms resolve; fluconazole is preferred there, and relapse rates after anidulafungin are high. Infusion rate must not exceed 1.1 mg/min (200 mg over 180 minutes, 100 mg over 90 minutes, 50 mg over 45 minutes)."},
   "micafungin":{dose:"100 mg IV q24h (candidaemia, acute disseminated candidiasis, Candida peritonitis and abscesses)",
     ifs:[["oesophageal candidiasis","150 mg IV q24h"],
          ["Candida prophylaxis in haematopoietic stem-cell transplant recipients","50 mg IV q24h"],
@@ -3010,7 +3019,7 @@ var SPECIAL_SITUATIONS={
          ["oral solution, oropharyngeal candidiasis","200 mg (20 mL) PO q24h for 1–2 weeks; fluconazole-unresponsive disease: 100 mg (10 mL) PO q12h"],
          ["oral solution, oesophageal candidiasis","100 mg (10 mL) PO q24h for a minimum of 3 weeks and for 2 weeks after symptoms resolve; up to 200 mg/day by response"]],
     note:"Super-bioavailable (SUBA) / Tolsura 65 mg capsules: 130–260 mg daily with food, swallowed whole; not interchangeable mg-per-mg with other itraconazole products. Conventional capsules and oral solution are not interchangeable. Capsules: take with a full meal; reduced gastric acidity, histamine H2 blockers and proton pump inhibitors (PPIs) reduce absorption. Oral solution: take without food if possible, swish 10 mL at a time vigorously for several seconds, then swallow. Systemic fungal infection treatment generally continues for a minimum of 3 months and until clinical and laboratory evidence subsides."},
-  "fluconazole":{dose:"Severe candidiasis (candidaemia, central nervous system (CNS), endophthalmitis, endovascular, intra-abdominal): First / loading dose: 800 mg (or 12 mg/kg) stat dose · Then — maintenance dose: 400–800 mg q24h (higher end for minimum inhibitory concentration (MIC) 4 susceptible-dose dependent (SDD) species, C. glabrata SDD/high MIC, CrCl >130, endophthalmitis or endovascular infection)",
+  "fluconazole":{dose:"Severe candidiasis (candidaemia, CNS, endophthalmitis, endovascular, intra-abdominal): First / loading dose: 800 mg (or 12 mg/kg) stat dose · Then — maintenance dose: 400–800 mg q24h (higher end for minimum inhibitory concentration (MIC) 4 susceptible-dose dependent (SDD) species, C. glabrata SDD/high MIC, CrCl >130, endophthalmitis or endovascular infection)",
     ifs:[["oropharyngeal candidiasis / Candida peritonitis","First / loading dose: 200 mg stat dose · Then — maintenance dose: 100–200 mg q24h"],
          ["oesophageal or osteoarticular candidiasis, Candida pyelonephritis","First / loading dose: 400 mg (or 6 mg/kg) stat dose · Then — maintenance dose: 400 mg (or 6 mg/kg) q24h"]],
     note:"Strongly recommend Infectious Diseases consult for cryptococcosis, coccidioidomycosis and severe candidiasis. Hepatic: use caution in liver dysfunction, monitor liver tests, discontinue if clinical liver disease attributable to fluconazole develops."},
@@ -3079,7 +3088,7 @@ var STD_BELOW_OVERRIDE={
   "tedizolid":"",
   "gentamicin":"Conventional (traditional) dosing for Gram-negative infections.",
   "tobramycin":"Conventional (traditional) dosing for Gram-negative infections.",
-  "amikacin":"Conventional (traditional) dosing for Gram-negative infections.\n[[FDA]] [[EMA]] Maximum: 1.5 g/day (FDA / EMA).",
+  "amikacin":"Conventional (traditional) dosing for Gram-negative infections.\n[[FDAEMA]] Maximum: 1.5 g/day (FDA / EMA).",
   "eravacycline":"",
   "imipenem-relebactam":"",
   "meropenem-vaborbactam":"",
@@ -3156,7 +3165,7 @@ var BMI_FIXED_DOSE={
   "amoxicillin":{dose:"1 g PO q8h",
     note:"Lower doses may be sufficient in mild infections (e.g. urinary tract infection). If creatinine clearance (CrCl) is low, the Modified renal dose applies."},
   "amoxclav":{dose:"875/125 mg PO q8h\nor 2000/125 mg extended-release (XR) PO twice daily",
-    note:"If creatinine clearance (CrCl) is low, the Modified renal dose applies."},
+    note:"Do not use extended-release (XR) if creatinine clearance (CrCl) <30 mL/min or on haemodialysis (FDA label). If CrCl is low, the Modified renal dose applies."},
   "caspofungin":{dose:"70 mg IV stat dose, then 50–70 mg IV q24h",
     note:"70 mg/day may be considered in serious infection. One pharmacokinetic study suggests 70 mg/day if body weight >80 kg in critical illness. Child-Pugh B: 70 mg IV on day 1, then 35 mg IV q24h — see Modified hepatic dose."},
   "cefepime":{dose:"[[IDSA]] • uUTI: 1 g IV q8h over 30 minutes.\n[[IDSA]] • Other infections — First / loading dose: 2 g IV stat dose over 30 minutes.\n[[STANFORD]] • Then — maintenance dose: up to 2 g IV q8h (extended infusion) (Stanford Obesity).\n[[STANFORD]] Infuse over 4 hours (Stanford).\n[[IDSA]] Infuse over 3 hours (IDSA).",
@@ -3235,7 +3244,7 @@ function standardConditionHTML(d){
      this box, so this box names who it is for — BMI <30 — and keeps
      its own CrCl condition with the dose, so neither condition is
      lost. The dose text itself is unchanged; special situations
-     (for example Meropenem CNS infection) stay on their own lines
+     (for example Meropenem CNS) stay on their own lines
      below. Ciprofloxacin is the one exception: it has no general
      obesity dose, so its box sits on the CRRT page only and its
      Standard dose page is unchanged. */
@@ -3250,7 +3259,7 @@ function standardConditionHTML(d){
   var html='<div class="std-condition"><p class="cond-title">'+linesHTML(cond,"maintenance dose")+'</p>'
     +'<p class="cond-dose">'+linesHTML(dose,"maintenance dose")+'</p>';
   /* Special situations inside this same box, under the usual dose:
-     "If CNS infection: 2 g IV q8h". No separate box, no separate page. */
+     "If CNS: 2 g IV q8h". No separate box, no separate page. */
   if(sp&&sp.ifs&&sp.ifs.length){
     html+='<div class="std-special">';
     for(var j=0;j<sp.ifs.length;j++){
@@ -3264,6 +3273,9 @@ function standardConditionHTML(d){
      in small type under the dose (and under any note above it). */
   if(OBESITY_NO_CHANGE[d.id]){
     html+='<p class="std-note obesity-no-change">Obesity does not change dose.</p>';
+  }
+  if(d.id==="ampicillin"||d.id==="aztreonam"){
+    html+='<p class="std-note obesity-no-change">Note: Insufficient data in obesity.</p>';
   }
   return html+'</div>';
 }
@@ -3384,7 +3396,7 @@ var sex=null;
    height — never entered by hand. */
 var OBESITY_BASIS={"acyclovir-iv":"adjusted","amikacin":"adjusted","gentamicin":"adjusted","tobramycin":"adjusted","amphotericin":"adjusted","colistin":"ideal","daptomycin":"adjusted","fluconazole":"total","flucytosine":"ideal","foscarnet":"adjusted","ganciclovir":"adjusted","polymyxinb":"adjusted","tmpsmx":"adjusted","vancomycin-iv":"total","voriconazole":"adjusted"};
 function isObesityDrug(d){return !!d&&Object.prototype.hasOwnProperty.call(OBESITY_BASIS,d.id);}
-var ADJBW_CRCL={"cefepime":1,"meropenem":1,"ciprofloxacin":1,"ceftazidime":1,"ceftazavi":1};
+var ADJBW_CRCL={"cefepime":1,"meropenem":1,"ciprofloxacin":1,"ceftazidime":1,"ceftazavi":1,"amoxicillin":1,"amoxclav":1,"ampicillin":1,"ampsulb":1,"aztreonam":1,"aztreonam-avibactam":1};
 function needsAdjBwCrCl(d){return !!d&&!!ADJBW_CRCL[d.id];}
 /* Three of the 15 have no renal dose modification, so they have no
    Modified renal dose page: their obesity calculator sits behind
@@ -3912,6 +3924,17 @@ $("checkBtn").addEventListener("click",function(){
       if(d.bandLoading&&!/^No data/i.test(dose)){
         dose="First / loading dose: "+d.bandLoading+" · Then — modified renal (maintenance) dose: "+dose;
       }}
+    if(obese&&d.id==="amoxicillin"&&crcl>=30){
+      dose="1 g PO q8h";
+      doseNote="BMI \u226530 dose. Lower doses may be sufficient in mild infections (e.g. urinary tract infection).";
+    }
+    if(obese&&d.id==="amoxclav"&&crcl>30){
+      dose="875/125 mg PO q8h\nor 2000/125 mg extended-release (XR) PO twice daily";
+      doseNote="BMI \u226530 dose.";
+    }
+    if(d.id==="amoxclav"&&crcl<30){
+      warn=(warn?warn+"\n":"")+"[[FDA]] Do not use extended-release (XR) if CrCl <30 mL/min or on haemodialysis (FDA label).";
+    }
     if(d.id==="cephalexin"&&crcl>=30){
       dose="250–1,000 mg PO q6h\nUncomplicated cystitis: 500 mg PO q12h\nComplicated urinary tract infection (UTI): 1 g PO three times daily\nCellulitis / skin and soft-tissue infection (SSTI): 500 mg PO q6h"
         +(crcl<60?"\nMaximum daily dose 1 g/day in this CrCl band — do not exceed 1 g/day":"");
@@ -3987,10 +4010,10 @@ $("checkBtn").addEventListener("click",function(){
          only the first mg/kg in the band text. */
       kg="At "+doseWeight+" kg dosing weight \u2014 7.5 mg/kg IV q12h: "+fmtDose(7.5*doseWeight)+" mg per dose"
         +"\nAlternative 5 mg/kg IV q8h: "+fmtDose(5*doseWeight)+" mg per dose";
-      if(15*doseWeight>1500)warn="[[FDA]] [[EMA]] Calculated total "+fmtDose(15*doseWeight)+" mg/day exceeds the FDA / EMA maximum of 1.5 g/day — do not exceed 1.5 g/day (FDA / EMA). Capped alternatives: 750 mg IV q12h or 500 mg IV q8h.";
+      if(15*doseWeight>1500)warn="[[FDAEMA]] Calculated total "+fmtDose(15*doseWeight)+" mg/day exceeds the FDA / EMA maximum of 1.5 g/day — do not exceed 1.5 g/day (FDA / EMA). Capped alternatives: 750 mg IV q12h or 500 mg IV q8h.";
     }
     if(d.id==="amikacin"&&crcl>=40&&crcl<=60&&15*doseWeight>1500){
-      warn="[[FDA]] [[EMA]] Upper end 7.5 mg/kg IV q12h = "+fmtDose(15*doseWeight)+" mg/day exceeds the FDA / EMA maximum of 1.5 g/day — do not exceed 1.5 g/day (FDA / EMA); capped upper end: 750 mg IV q12h.";
+      warn="[[FDAEMA]] Upper end 7.5 mg/kg IV q12h = "+fmtDose(15*doseWeight)+" mg/day exceeds the FDA / EMA maximum of 1.5 g/day — do not exceed 1.5 g/day (FDA / EMA); capped upper end: 750 mg IV q12h.";
     }
     if(d.id==="fluconazole"&&obese){
       /* Sources are never merged: Obesity Guide total-body-weight
@@ -4388,7 +4411,7 @@ var TDM={
     target:"Peak by indication — life-threatening: 25–30 mcg/mL · serious: 20–25 mcg/mL · urinary tract infection: 15–20 mcg/mL. Trough: <4–8 mcg/mL.",
     timing:"Conventional dosing: peak 30 minutes after the end of infusion, trough immediately before the next dose. Which dose to sample around depends on the CrCl band, IHD or CRRT — see the Modified renal dose page."},
   "voriconazole":{
-    target:"Trough 1–5.5 mg/L (= mcg/mL). Consider ≥2 mg/L for central nervous system (CNS) / severe disease or a raised minimum inhibitory concentration (MIC).",
+    target:"Trough 1–5.5 mg/L (= mcg/mL). Consider ≥2 mg/L for CNS / severe disease or a raised minimum inhibitory concentration (MIC).",
     timing:"Trough immediately before a dose, day 2–5 after starting — from day 2 with loading doses, day 5 without. Repeat 4–5 days after any dose, route or interacting-drug change, and if toxicity or failure is suspected."},
   "colistin":{
     target:"Plasma colistin area under the curve at steady state over 24 hours (AUCss,24) approximately 50 mg·h/L, equating to an average steady-state concentration (Css,avg) of approximately 2 mg/L — regarded as a maximum tolerable exposure.",
@@ -4419,7 +4442,7 @@ var EXTENDED_INTERVAL={
     dose:"7 mg/kg IV over 30 minutes",
     level:"Plot the tobramycin level directly on the Hartford nomogram."},
   "amikacin":{
-    dose:"15 mg/kg IV over 30 minutes",
+    dose:"15 mg/kg IV over 30 minutes, maximum 1.5 g/day (FDA / EMA)",
     level:"Divide the amikacin level by 2, then plot the result on the Hartford nomogram."}
 };
 function sectionsFor(d){
@@ -4922,11 +4945,12 @@ function renderPanel(){
   }else if(currentSection==="extended"){
     var ex=EXTENDED_INTERVAL[d.id];
     html+="<h3>Stanford Appendix A1 — Hartford nomogram</h3>";
-    html+="<p>"+linesHTML(ex.dose+", using actual body weight; if obese, use adjusted body weight: ideal body weight (IBW) plus 0.4 times (total body weight minus IBW).","maintenance dose")+"</p>";
+    html+="<p>"+linesHTML(ex.dose+". Using actual body weight; if obese, use adjusted body weight: ideal body weight (IBW) plus 0.4 times (total body weight minus IBW).","maintenance dose")+"</p>";
+    var exTableDose=ex.dose.replace(/, maximum.*$/,"");
     html+='<table class="bands"><tr><th>CrCl (mL/min)</th><th>Extended-interval dose</th></tr>'
-      +"<tr><td>≥ 60</td><td>"+escHtml(ex.dose)+" q24h</td></tr>"
-      +"<tr><td>40–59</td><td>"+escHtml(ex.dose)+" q36h</td></tr>"
-      +"<tr><td>30–39</td><td>"+escHtml(ex.dose)+" q48h</td></tr>"
+      +"<tr><td>≥ 60</td><td>"+escHtml(exTableDose)+" q24h</td></tr>"
+      +"<tr><td>40–59</td><td>"+escHtml(exTableDose)+" q36h</td></tr>"
+      +"<tr><td>30–39</td><td>"+escHtml(exTableDose)+" q48h</td></tr>"
       +"<tr><td>&lt; 30</td><td>Not recommended</td></tr>"
       +"<tr><td>Intermittent haemodialysis</td><td>Not recommended</td></tr>"
       +"<tr><td>CRRT</td><td>Not recommended</td></tr></table>";
