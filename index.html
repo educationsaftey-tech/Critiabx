@@ -2042,7 +2042,7 @@ var DRUGS = [
  timing:"IHD: give post-HD only.",
  hep:null, other:"[[IDSA]] Once-daily regimens (IDSA AMR): uncomplicated urinary tract infection (uUTI) single dose amikacin 15 mg/kg IV once, {{FDAEMA:maximum 1.5 g/day}}; complicated urinary tract infection (cUTI) amikacin 15 mg/kg IV once, {{FDAEMA:maximum 1.5 g/day}}, subsequent doses by pharmacokinetic evaluation.",doseTable:true},
 {id:"vancomycin-iv",n:"Vancomycin (IV)",c:"antibiotic",r:"IV. Loading dose on total body weight in obesity (body mass index (BMI) ≥30)",special:"vanco",
- std:"First / loading dose: normal renal function 20–35 mg/kg IV stat dose using total body weight, maximum 3 g; modified loading dose 20–25 mg/kg, maximum 2 g, if body mass index (BMI) \u226530, creatinine clearance (CrCl) <30 / acute kidney injury (AKI), intermittent haemodialysis (IHD) or continuous renal replacement therapy (CRRT) (the 3 g maximum applies only to the normal-renal-function loading dose without those modifiers).\n[[MAINT]]\n[[RA:Intermittent doses]]\nBy CrCl (Stanford Health Care (SHC) guide). CrCl ≥90: 15 mg/kg IV q8–12h.\n[[RB:Continuous infusion]]\nFirst / loading dose: 15–20 mg/kg IV stat dose, maximum 3 g.\nIndication: creatinine clearance (CrCl) ≥130 mL/min.\nIntensive care unit (ICU) only.\nThen — maintenance dose: 20–25 mg/kg/day by continuous infusion.\nRandom level 24 hours after starting.\nTarget concentration: 17–25 mg/L, with Infectious Diseases / pharmacy.\nAdministration, limits and target: infuse each 1,000 mg over 60 minutes. Round doses to the nearest 250 mg; maximum 2 g per single maintenance dose and 4.5 g/day initially including the loading dose. Target: area under the curve (AUC) 400–600 mg·h/L (AUC / minimum inhibitory concentration (MIC) 400–600, assuming MIC 1 mg/L; Bayesian AUC estimation preferred over trough-only monitoring).",
+ std:"First / loading dose: normal renal function 20–35 mg/kg IV stat dose using total body weight, maximum 3 g; modified loading dose 20–25 mg/kg, maximum 2 g, if body mass index (BMI) \u226530, creatinine clearance (CrCl) <30 / acute kidney injury (AKI), intermittent haemodialysis (IHD) or continuous renal replacement therapy (CRRT) (the 3 g maximum applies only to the normal-renal-function loading dose without those modifiers).\n[[MAINT]]\n[[RA:Intermittent doses]]\nBy CrCl (Stanford Health Care (SHC) guide). CrCl ≥90: 15 mg/kg IV q8–12h.\n[[RB:Continuous infusion]]\nFirst / loading dose: 15–20 mg/kg IV stat dose, maximum 3 g.\nIndication: creatinine clearance (CrCl) ≥130 mL/min.\nIntensive care unit (ICU) only.\nThen — maintenance dose: 20–25 mg/kg/day by continuous infusion.\nRandom level 24 hours after starting.\nTarget concentration: 17–25 mg/L, with Infectious Diseases / pharmacy.\nAdministration, limits and target: infuse each 1,000 mg over 60 minutes. Round doses to the nearest 250 mg; maximum 2 g per single maintenance dose and maximum maintenance dose 4.5 g per 24 hours initially. Target: area under the curve (AUC) 400–600 mg·h/L (AUC / minimum inhibitory concentration (MIC) 400–600, assuming MIC 1 mg/L; Bayesian AUC estimation preferred over trough-only monitoring).",
  bands:[[90,9999,"15 mg/kg IV q8–12h"],[51,89,"10–20 mg/kg IV q12h"],[30,50,"10–15 mg/kg IV q12h to 20 mg/kg IV q24h"],[10,29,"10–15 mg/kg IV q24h to 15 mg/kg IV q48h"],[0,9,"Dose by level"]],
  bandNote:"Normal renal function: First / loading dose: 20–35 mg/kg IV stat dose (total body weight, maximum 3 g). Modified loading dose 20–25 mg/kg, maximum 2 g, if body mass index (BMI) \u226530 or creatinine clearance (CrCl) <30 / acute kidney injury (AKI). The 3 g maximum applies only to the normal-renal-function loading dose without those modifiers. Then — modified renal (maintenance) dose: the band dose in the reference bands below.",
  ihd:"First / loading dose: 20–25 mg/kg IV stat dose (maximum 2 g) · Then — modified renal (maintenance) dose: dose by level, given post-HD", crrt:"First / loading dose: 20–25 mg/kg IV stat dose (maximum 2 g) · Then — modified renal (maintenance) dose: 10–15 mg/kg IV q24h (maximum 2 g/dose) — AUC target 400–600 mg·h/L", timing:"IHD: give post-HD and dose by level.",
@@ -2261,7 +2261,7 @@ var DRUGS = [
 {id:"flucytosine",n:"Flucytosine",c:"antifungal",r:"PO capsules — combination therapy, not monotherapy. Use ideal body weight in obesity (body mass index (BMI) ≥30)",noDataIn:"FDA label / IDSA guidance",
  std:"[[IDSA]] CrCl ≥40: 25 mg/kg PO q6h, 100 mg/kg/day.\n[[FDA]] 50–150 mg/kg/day PO divided q6h.\nFor serious Candida and/or Cryptococcus infection, in combination — with amphotericin B for systemic candidiasis and cryptococcosis; resistance emerges during monotherapy. Monitor serum flucytosine concentration, renal function, leucocyte and platelet counts, and liver function.",
  bands:[[40,9999,"25 mg/kg PO q6h"],[20,39,"25 mg/kg PO q12h"],[10,19,"25 mg/kg PO q24h"],[0,9,"25 mg/kg PO q48h — then guide further doses by serum level, renal function, blood counts and liver function"]],
- bandNote:"Use with extreme caution in renal impairment. [[FDA]] The FDA label gives no creatinine clearance (CrCl) table; [[IDSA]] these intervals express the IDSA cryptococcal guidance of 50% of the standard daily dose at CrCl 20–40 mL/min and 25% at CrCl 10–20 mL/min, with the CrCl <10 q48h interval from the HIV opportunistic infections kidney-dosing table. Exact boundaries are assigned as shown (CrCl exactly 40: q6h; exactly 20: q12h; exactly 10: q24h). Adjust by serum level, renal function, blood counts and liver function.",
+ bandNote:"Use with extreme caution in renal impairment. [[FDA]] The FDA label gives no creatinine clearance (CrCl) table; [[IDSA]] these intervals express the IDSA cryptococcal guidance of 50% of the standard daily dose at CrCl 20–40 mL/min and 25% at CrCl 10–20 mL/min, the intervals 25 mg/kg q6h, q12h at CrCl 20–40 mL/min, q24h at CrCl 10–20 mL/min and q48h at CrCl <10 mL/min are as written in the NIH HIV opportunistic infections kidney-dosing table. Adjust by serum level, renal function, blood counts and liver function.",
  ihd:"No intermittent haemodialysis dose is stated in the FDA label or IDSA guidance. Haemodialysis rapidly lowers serum concentrations.",
  crrt:"No CRRT dose is stated in the FDA label or IDSA guidance.",
  hep:null,
@@ -2290,7 +2290,7 @@ var DRUGS = [
  std:"IV: First / loading doses: 6 mg/kg IV q12h for 2 doses · Then — standard (maintenance) dose: 4 mg/kg IV q12h. PO (total body weight ≥40 kg): First / loading doses: 400 mg PO q12h for 2 doses · Then — standard (maintenance) dose: 200 mg PO q12h. PO (total body weight <40 kg): First / loading doses: 200 mg PO q12h for 2 doses · Then — standard (maintenance) dose: 100 mg PO q12h. IV to PO conversion is 1:1 (round to the nearest tablet size — 200 mg and 50 mg tablets). Caution: the IV vehicle (cyclodextrin) accumulates if CrCl <50 mL/min — consider PO below that level unless the benefits of IV use justify the risk. Use adjusted body weight in obesity. IV infusion rate must not exceed 3 mg/kg/hour (infuse over 1–3 hours). Inadequate response: oral maintenance may increase from 200 mg q12h to 300 mg q12h (if total body weight <40 kg: 100 mg q12h to 150 mg q12h). Intolerance: reduce oral 300 mg q12h by 50 mg steps to minimum 200 mg q12h; if total body weight <40 kg: minimum 100 mg q12h; reduce IV maintenance from 4 mg/kg q12h to 3 mg/kg q12h. Phenytoin/efavirenz co-administration requires maintenance-dose increase per label interactions; rifampicin and rifabutin are contraindicated.",
  bands:[[50,9999,"IV: First / loading doses: 6 mg/kg q12h for 2 doses · Then — maintenance dose: 4 mg/kg q12h — or PO dosing (see Standard dose)"],[0,49,"No dose change — but the IV vehicle (cyclodextrin) accumulates: consider PO if CrCl <50 mL/min unless the benefits justify the risks of IV use"]],
  ihd:"No dose change — consider PO if CrCl <50 (IV vehicle accumulation)", crrt:"No dose change — consider PO if CrCl <50 (IV vehicle accumulation)",
- hep:"Child-Pugh A or B (mild–moderate): First / loading doses: same as standard — IV 6 mg/kg q12h for 2 doses, or PO 400 mg q12h for 2 doses (total body weight ≥40 kg)\nPO 200 mg q12h for 2 doses (total body weight <40 kg) · Then — hepatic (maintenance) dose: half the standard maintenance dose — IV 2 mg/kg q12h, or PO 100 mg q12h (total body weight ≥40 kg)\nPO 50 mg q12h (total body weight <40 kg). Child-Pugh C (severe): no established dose — not studied; use only if the benefit outweighs the risk, monitor liver function and toxicity closely, and consult Infectious Diseases / hepatology.",
+ hep:"Child-Pugh A or B (mild–moderate): First / loading doses: same as standard — IV 6 mg/kg q12h for 2 doses, or PO 400 mg q12h for 2 doses (total body weight ≥40 kg)\nPO 200 mg q12h for 2 doses (total body weight <40 kg) · Then — hepatic (maintenance) dose: half the standard maintenance dose (FDA label) — calculation: IV 2 mg/kg q12h, or PO 100 mg q12h (total body weight ≥40 kg)\nPO 50 mg q12h (total body weight <40 kg). Child-Pugh C (severe): no established dose — not studied; use only if the benefit outweighs the risk, monitor liver function and toxicity closely, and consult Infectious Diseases / hepatology.",
  other:"Caution with IV use at CrCl <50 because of cyclodextrin vehicle accumulation."},
 /* ---------------- ANTIVIRALS ---------------- */
 {id:"acyclovir-iv",n:"Aciclovir (IV)",c:"antiviral",r:"IV. Use adjusted body weight in obesity (body mass index (BMI) ≥30)",
@@ -2305,11 +2305,11 @@ var DRUGS = [
  bandNote:"Prophylaxis: CrCl >50 → bone marrow transplant (BMT) 800 mg twice daily · haematology/oncology 400 mg twice daily · CrCl \u226525 to \u226450 → bone marrow transplant (BMT) 400 mg twice daily · haematology/oncology 400 mg twice daily · CrCl \u226510 to <25 → bone marrow transplant (BMT) 200 mg twice daily · haematology/oncology 200 mg twice daily · CrCl <10 → 200 mg once daily (both groups). Treatment bands above are separate from prophylaxis.",
  ihd:"Treatment: mucocutaneous HSV 200 mg PO q12h — VZV 800 mg PO q12h. Prophylaxis (bone marrow transplant [BMT] and haematology/oncology): 200 mg PO once daily", crrt:null, timing:"IHD: give after haemodialysis on HD days.", hep:null, other:""},
 {id:"foscarnet",n:"Foscarnet",c:"antiviral",r:"IV. Use adjusted body weight in obesity (body mass index (BMI) ≥30)",special:"foscarnet",
- std:"Dosed by adjusted CrCl in mL/min/kg (the calculator divides your CrCl by weight automatically). Cytomegalovirus (CMV) induction, CMV maintenance and herpes simplex virus (HSV) regimens differ — the calculator returns all three, each labelled. Infuse by pump at no more than 1 mg/kg/min. Monitor calcium, magnesium, potassium, phosphorus and creatinine. Use adjusted body weight in obesity (body mass index (BMI) ≥30).",
+ std:"Dosed by adjusted CrCl in mL/min/kg — FDA modified equation: (140 − age) / (72 × serum creatinine), × 0.85 if female. Cytomegalovirus (CMV) induction, CMV maintenance and herpes simplex virus (HSV) regimens differ — the calculator returns all three, each labelled. Infuse by pump at no more than 1 mg/kg/min. Monitor calcium, magnesium, potassium, phosphorus and creatinine. Use adjusted body weight in obesity (body mass index (BMI) ≥30).",
  bands:[],
  bandNote:"Adjusted creatinine clearance (CrCl) in mL/min/kg. Each regimen is labelled separately; do not read the doses as one sequence.\nAdjusted CrCl >1.4 mL/min/kg:\nCytomegalovirus (CMV) induction regimen 1: 60 mg/kg IV q8h.\nCMV induction regimen 2: 90 mg/kg IV q12h.\nCMV maintenance regimen 1: 90 mg/kg IV q24h.\nCMV maintenance regimen 2: 120 mg/kg IV q24h.\nHerpes simplex virus (HSV) regimen 1: 40 mg/kg IV q12h.\nHSV regimen 2: 40 mg/kg IV q8h.\nAdjusted CrCl >1.0–1.4 mL/min/kg:\nCMV induction regimen 1: 45 mg/kg IV q8h.\nCMV induction regimen 2: 70 mg/kg IV q12h.\nCMV maintenance regimen 1: 70 mg/kg IV q24h.\nCMV maintenance regimen 2: 90 mg/kg IV q24h.\nHSV regimen 1: 30 mg/kg IV q12h.\nHSV regimen 2: 30 mg/kg IV q8h.\nAdjusted CrCl >0.8–1.0 mL/min/kg:\nCMV induction regimen 1: 50 mg/kg IV q12h.\nCMV maintenance regimen 1: 50 mg/kg IV q24h.\nCMV maintenance regimen 2: 65 mg/kg IV q24h.\nHSV regimen 1: 20 mg/kg IV q12h.\nHSV regimen 2: 35 mg/kg IV q12h.\nAdjusted CrCl >0.6–0.8 mL/min/kg:\nCMV induction regimen 1: 40 mg/kg IV q12h.\nCMV induction regimen 2: 80 mg/kg IV q24h.\nCMV maintenance regimen 1: 80 mg/kg IV q48h.\nCMV maintenance regimen 2: 105 mg/kg IV q48h.\nHSV regimen 1: 35 mg/kg IV q24h.\nHSV regimen 2: 25 mg/kg IV q12h.\nAdjusted CrCl >0.5–0.6 mL/min/kg:\nCMV induction regimen 1: 60 mg/kg IV q24h.\nCMV maintenance regimen 1: 60 mg/kg IV q48h.\nCMV maintenance regimen 2: 80 mg/kg IV q48h.\nHSV regimen 1: 25 mg/kg IV q24h.\nHSV regimen 2: 40 mg/kg IV q24h.\nAdjusted CrCl 0.4–0.5 mL/min/kg:\nCMV induction regimen 1: 50 mg/kg IV q24h.\nCMV induction regimen 2: 50 mg/kg IV q24h.\nCMV maintenance regimen 1: 50 mg/kg IV q48h.\nCMV maintenance regimen 2: 65 mg/kg IV q48h.\nHSV regimen 1: 20 mg/kg IV q24h.\nHSV regimen 2: 35 mg/kg IV q24h.\nAdjusted CrCl <0.4 mL/min/kg: not recommended.",
  ihd:"45–60 mg/kg per dose IV, post-HD only (CMV induction column; no data for CMV maintenance or HSV)", crrt:null, timing:"IHD: give post-HD only.",
- hep:null, other:"Foscarnet dosing uses CrCl normalised to body weight (adjusted CrCl, mL/min/kg), not the absolute CrCl (mL/min); doses are in mg/kg. Boundaries: adjusted CrCl exactly 1.4, 1.0, 0.8, 0.6 or 0.5 mL/min/kg takes the next lower dose band; exactly 0.4 takes the lowest dose band; <0.4 mL/min/kg is not recommended. The calculator bands on the unrounded adjusted CrCl."},
+ hep:null, other:"Foscarnet dosing uses adjusted CrCl in mL/min/kg by the FDA modified equation: (140 − age) / (72 × serum creatinine), × 0.85 if female; doses are in mg/kg. Boundaries: adjusted CrCl exactly 1.4, 1.0, 0.8, 0.6 or 0.5 mL/min/kg takes the next lower dose band; exactly 0.4 takes the lowest dose band; <0.4 mL/min/kg is not recommended. The calculator bands on the unrounded adjusted CrCl."},
 {id:"ganciclovir",n:"Ganciclovir",c:"antiviral",r:"IV. Use adjusted body weight in obesity (body mass index (BMI) ≥30)",
  std:"Cytomegalovirus (CMV) induction: 5 mg/kg IV q12h. CMV maintenance: 5 mg/kg IV q24h. Infuse IV over 1 hour only; do not give rapid infusion or bolus. Use adjusted body weight in obesity (body mass index (BMI) ≥30). Boxed warning: haematologic toxicity, impairment of fertility, fetal toxicity, mutagenesis and carcinogenesis. Do not use / avoid if absolute neutrophil count (ANC) <500 cells/mcL, haemoglobin <8 g/dL, or platelets <25,000 cells/mcL. Frequent complete blood count (CBC) with differential and platelet counts. (Stanford creatinine clearance (CrCl) cut-offs.)",
  bands:[[71,9999,"Induction: 5 mg/kg IV q12h — maintenance: 5 mg/kg IV q24h"],[51,70,"Induction: 2.5 mg/kg IV q12h — maintenance: 2.5 mg/kg IV q24h"],[26,50,"Induction: 2.5 mg/kg IV q24h — maintenance: 1.25 mg/kg IV q24h"],[11,25,"Induction: 1.25 mg/kg IV q24h — maintenance: 0.625 mg/kg IV q24h"],[0,10,"Haemodialysis regimen — Induction: 1.25 mg/kg IV three times weekly — maintenance: 0.625 mg/kg IV three times weekly. No non-dialysis dose is stated for CrCl \u226410 mL/min; do not use this as a non-HD regimen — consult Infectious Diseases / transplant"]],
@@ -3468,7 +3468,12 @@ var sex=null;
    height — never entered by hand. */
 var OBESITY_BASIS={"acyclovir-iv":"adjusted","amikacin":"adjusted","gentamicin":"adjusted","tobramycin":"adjusted","amphotericin":"adjusted","colistin":"ideal","daptomycin":"adjusted","fluconazole":"total","flucytosine":"ideal","foscarnet":"adjusted","ganciclovir":"adjusted","polymyxinb":"adjusted","tmpsmx":"adjusted","vancomycin-iv":"total","voriconazole":"adjusted"};
 function isObesityDrug(d){return !!d&&Object.prototype.hasOwnProperty.call(OBESITY_BASIS,d.id);}
-var ADJBW_CRCL={"cefepime":1,"meropenem":1,"piptazo":1,"levofloxacin":1,"ciprofloxacin":1,"ceftazidime":1,"ceftazavi":1,"amoxicillin":1,"amoxclav":1,"ampicillin":1,"ampsulb":1,"aztreonam":1,"aztreonam-avibactam":1,"cephalexin":1,"cefazolin":1,"cefiderocol":1,"cefpodoxime":1,"ceftaroline":1,"ceftolozane":1,"cefuroxime":1,"clarithromycin":1};
+/* AdjBW0.4 for CrCl at BMI ≥30 is sourced only by the Stanford
+   Obesity Guide table footnote, so it applies only to that table's
+   40 row drugs: the obesity 15 above (OBESITY_BASIS) plus these 25.
+   No row, no AdjBW CrCl claim. Plazomicin and telavancin keep their
+   own FDA-label CrCl weights below. */
+var ADJBW_CRCL={"amoxicillin":1,"amoxclav":1,"caspofungin":1,"cefepime":1,"ceftazidime":1,"ceftriaxone":1,"ciprofloxacin":1,"clindamycin":1,"meropenem":1,"piptazo":1,"ceftaroline":1,"ceftazavi":1,"ceftolozane":1,"dalbavancin":1,"ertapenem":1,"linezolid":1,"metronidazole":1,"moxifloxacin":1,"ampicillin":1,"aztreonam":1,"cefazolin":1,"nafcillin":1,"cephalexin":1,"cefpodoxime":1,"imipenem":1};
 function needsAdjBwCrCl(d){return !!d&&!!ADJBW_CRCL[d.id];}
 var IBW_CRCL={"telavancin":1};
 function needsIbwCrCl(d){return !!d&&!!IBW_CRCL[d.id];}
@@ -3773,14 +3778,14 @@ $("checkBtn").addEventListener("click",function(){
     $("calcAssumption").textContent=obese
       ? "Adjusted body weight used for CrCl. Loading and maintenance doses on total body weight. CrCl assumes stable creatinine."
       : "Dose on total body weight. CrCl calculated with ideal body weight (or actual body weight if lower). CrCl assumes stable creatinine.";
+  }else if(d.id==="foscarnet"){
+    $("calcAssumption").textContent="Adjusted CrCl by the FDA modified equation: (140 − age) / (72 × serum creatinine)"+(sex==="F"?" × 0.85 if female":"")+", in mL/min/kg. Adjusted body weight at BMI ≥30 is for the mg/kg dose amount (Stanford Obesity).";
   }else $("calcAssumption").textContent=d.egfrBands
     ? "MDRD eGFR = 175 x creatinine^-1.154 x age^-0.203 (x 0.742 if female), indexed to 1.73 m². Weight and height are not used. EMA absolute eGFR (mL/min) is not calculated here because body surface area is not entered. eGFR assumes stable creatinine."
     : needsAdjBwCrCl(d)
     ? (obese
       ? "BMI "+fmtBoundary(bmi,[30])+" — ideal body weight "+fmtDose(ibw)+" kg (Stanford General Guide); adjusted body weight (AdjBW0.4) "+fmtDose(adjBw)+" kg used for CrCl"
-        +((d.id==="cefiderocol"||d.id==="cefuroxime"||d.id==="clarithromycin"||d.id==="levofloxacin")
-          ? ", by the app’s general obesity rule. Stanford Obesity Guide has no "+d.n+" row."
-          : " (Stanford Obesity Guide footnote).")
+        +" (Stanford Obesity Guide footnote)."
         +" CrCl assumes stable creatinine."
       : "BMI "+fmtBoundary(bmi,[30])+" — total body weight "+fmtDose(w)+" kg used for CrCl. CrCl assumes stable creatinine.")
     : needsIbwCrCl(d)
@@ -3937,55 +3942,49 @@ $("checkBtn").addEventListener("click",function(){
     vancoDailyMax=vDailyMax;
     if(vParts.length)kg="Maintenance at "+w+" kg — "+vParts.join("; ")
       +" (rounded to nearest 250 mg, max 2 g/dose).";
-    /* The 4.5 g initial maximum is a first-24-hours total, so the
-       loading dose actually given is added to the top maintenance
-       total. In obesity the two loading caps stay source-labelled. */
+    /* Stanford Vancomycin Guide 2026: maximum maintenance dose
+       2 g per dose and 4.5 g per 24 hours initially; Stanford
+       Obesity Guide: consider an initial maximum daily dose of
+       4.5 g. Loading caps stay separate and source-labelled above.
+       A loading-plus-maintenance first-24-hours sum is shown only
+       as a labelled calculation from those source amounts; no
+       source cap is applied to that sum. */
     if(vDailyMax>0){
       if(obese){
         var vancoGuideLoadHigh=round250(Math.min(25*w,2000));
         var obesityGuideLoadHigh=round250(Math.min(25*w,3000));
-        if(vDailyMax+vancoGuideLoadHigh>4500||vDailyMax+obesityGuideLoadHigh>4500){
-          vancoFirstDayWarning="Initial maximum 4.5 g/day including the loading dose — top maintenance "
-            +vDailyMax.toLocaleString()+" mg/day + Stanford Vancomycin Guide loading high "
-            +vancoGuideLoadHigh.toLocaleString()+" mg = "+(vDailyMax+vancoGuideLoadHigh).toLocaleString()
-            +" mg in the first 24 hours; + Stanford Obesity Guide loading high "
-            +obesityGuideLoadHigh.toLocaleString()+" mg = "+(vDailyMax+obesityGuideLoadHigh).toLocaleString()
-            +" mg. Reduce the dose and/or extend the interval so the first-24-hours total including the loading dose given does not exceed 4.5 g, then dose by AUC.";
-        }
+        vancoFirstDayWarning="Calculation — first 24 hours at top maintenance "+vDailyMax.toLocaleString()+" mg/day + Stanford Vancomycin Guide loading high "+vancoGuideLoadHigh.toLocaleString()+" mg = "+(vDailyMax+vancoGuideLoadHigh).toLocaleString()+" mg; + Stanford Obesity Guide loading high "+obesityGuideLoadHigh.toLocaleString()+" mg = "+(vDailyMax+obesityGuideLoadHigh).toLocaleString()+" mg."
+          +(vDailyMax>4500?" Maximum initial maintenance dose is 4.5 g per 24 hours (Stanford Vancomycin Guide); consider an initial maximum daily dose of 4.5 g (Stanford Obesity Guide).":"");
       }else{
         var loadHigh=crcl<30?round250(Math.min(25*w,2000)):round250(Math.min(35*w,3000));
-        if(vDailyMax+loadHigh>4500){
-          vancoFirstDayWarning="Initial maximum 4.5 g/day including the loading dose — top maintenance "
-            +vDailyMax.toLocaleString()+" mg/day + loading high "+loadHigh.toLocaleString()+" mg = "
-            +(vDailyMax+loadHigh).toLocaleString()+" mg in the first 24 hours. Reduce the dose and/or extend the interval so the first-24-hours total including loading does not exceed 4.5 g, then dose by AUC.";
-        }
+        vancoFirstDayWarning="Calculation — first 24 hours at top maintenance "+vDailyMax.toLocaleString()+" mg/day + loading high "+loadHigh.toLocaleString()+" mg = "+(vDailyMax+loadHigh).toLocaleString()+" mg."
+          +(vDailyMax>4500?" Maximum initial maintenance dose is 4.5 g per 24 hours.":"");
       }
     }
     var contLoadLow=Math.min(round250(15*w),3000),contLoadHigh=Math.min(round250(20*w),3000); var contLoadGive=giveRange(contLoadLow,contLoadHigh);
     var contMaintLow=round250(20*w),contMaintHigh=round250(25*w);
-    if(contLoadHigh+contMaintHigh>4500){
-      vancoContinuousWarning="Initial maximum 4.5 g/day including the loading dose — continuous loading high "
-        +fmtDose(contLoadHigh)+" mg + maintenance high "+fmtDose(contMaintHigh)+" mg/day = "
-        +fmtDose(contLoadHigh+contMaintHigh)+" mg in the first 24 hours. Choose the loading and maintenance amounts so the first-24-hours total does not exceed 4.5 g, with Infectious Diseases / pharmacy.";
-    }
+    vancoContinuousWarning="Calculation — first 24 hours at continuous loading high "+fmtDose(contLoadHigh)+" mg + maintenance high "+fmtDose(contMaintHigh)+" mg/day = "+fmtDose(contLoadHigh+contMaintHigh)+" mg."
+      +(contMaintHigh>4500?" Maximum initial maintenance dose is 4.5 g per 24 hours.":"");
     vancoContinuousText="First / loading dose: 15–20 mg/kg IV stat dose, maximum 3 g — give "
       +contLoadGive+" at "+w+" kg."
       +"\nThen — maintenance dose: 20–25 mg/kg/day by continuous infusion — give "
       +fmtDose(contMaintLow)+"–"+fmtDose(contMaintHigh)+" mg/day at "+w+" kg."
-      +"\nDoses rounded to the nearest 250 mg. Initial maximum 4.5 g/day including the loading dose."
+      +"\nDoses rounded to the nearest 250 mg. Maximum initial maintenance dose 4.5 g per 24 hours."
       +"\nRandom level 24 hours after starting."
       +"\nTarget concentration: 17–25 mg/L, with Infectious Diseases / pharmacy."
       +"\nStanford exclusions from continuous infusion: anticipated therapy <48 hours; neuromuscular disease or quadriplegia / paraplegia (low serum creatinine, falsely elevated CrCl); age >50 years; weight <50 kg; meningitis."
-      +(vancoContinuousWarning?"\n"+vancoContinuousWarning:"");
-    /* The 4.5 g initial maximum, including the loading dose, is
-       shown with every Vancomycin result — obese or not, and whether
-       or not this patient's top total reaches it. */
-    warn="Infuse each 1,000 mg over 60 minutes. Target AUC 400–600 mg·h/L (Bayesian AUC preferred). Initial maximum 4.5 g/day including the loading dose."
-      +(vancoFirstDayWarning&&!vancoSettled?"\nWARNING: "+vancoFirstDayWarning:""); /* settled result: the warning already sits inside the Intermittent box; Continuous infusion is rendered below only at CrCl ≥130 */
+      +"\n"+vancoContinuousWarning;
+    warn="Infuse each 1,000 mg over 60 minutes. Target AUC 400–600 mg·h/L (Bayesian AUC preferred). Maximum initial maintenance dose 4.5 g per 24 hours."
+      +(vancoFirstDayWarning&&!vancoSettled?"\n"+vancoFirstDayWarning:"");
   }else if(d.special==="foscarnet"){
     /* Band on the UNROUNDED adjusted CrCl: rounding first could move a
        patient across the 0.4 not-recommended boundary or a dose band. */
-    var adj=crcl/doseWeight;
+    /* FDA modified equation for adjusted CrCl in mL/min/kg.
+       AdjBW at BMI ≥30 is for the mg/kg dose amount (Stanford
+       Obesity), not a denominator claim for this equation. */
+    var adj=((140-age)/(72*scr))*(sex==="F"?0.85:1);
+    $("rCrcl").textContent=fmtBoundary(adj,[0.4,0.5,0.6,0.8,1.0,1.4]);
+    $("rCrclUnit").textContent="mL/min/kg adjusted creatinine clearance (CrCl)";
     var rows=[
       [1.4,"> 1.4","Cytomegalovirus (CMV) induction: 60 mg/kg IV q8h or 90 mg/kg IV q12h\nCytomegalovirus (CMV) maintenance: 90 mg/kg IV q24h or 120 mg/kg IV q24h\nHerpes simplex virus (HSV): 40 mg/kg IV q12h or 40 mg/kg IV q8h"],
       [1.0,"> 1.0 to 1.4","Cytomegalovirus (CMV) induction: 45 mg/kg IV q8h or 70 mg/kg IV q12h\nCytomegalovirus (CMV) maintenance: 70 mg/kg IV q24h or 90 mg/kg IV q24h\nHerpes simplex virus (HSV): 30 mg/kg IV q12h or 30 mg/kg IV q8h"],
@@ -3997,11 +3996,11 @@ $("checkBtn").addEventListener("click",function(){
        takes the next lower band, exactly 0.4 the lowest band, and any
        value below 0.4 — however close — is not recommended. */
     if(adj<0.4-1e-9){dose="Not recommended — adjusted CrCl <0.4 mL/min/kg";
-      bandTxt="Absolute CrCl "+fmtBoundary(crcl,[])+" mL/min ÷ dosing weight "+doseWeight+" kg = adjusted CrCl "+fmtBoundary(adj,[0.4,0.5,0.6,0.8,1.0,1.4])+" mL/min/kg — band < 0.4 mL/min/kg";}
+      bandTxt="Adjusted CrCl = (140 − age) / (72 × serum creatinine)"+(sex==="F"?" × 0.85":"")+" = "+fmtBoundary(adj,[0.4,0.5,0.6,0.8,1.0,1.4])+" mL/min/kg — band < 0.4 mL/min/kg";}
     else{for(var r2=0;r2<rows.length;r2++){
       if(r2===rows.length-1?adj>=rows[r2][0]-1e-9:adj>rows[r2][0]+1e-9){
         dose=rows[r2][2];
-        bandTxt="Absolute CrCl "+fmtBoundary(crcl,[])+" mL/min ÷ dosing weight "+doseWeight+" kg = adjusted CrCl "+fmtBoundary(adj,[0.4,0.5,0.6,0.8,1.0,1.4])+" mL/min/kg — band "+rows[r2][1]+" mL/min/kg";
+        bandTxt="Adjusted CrCl = (140 − age) / (72 × serum creatinine)"+(sex==="F"?" × 0.85":"")+" = "+fmtBoundary(adj,[0.4,0.5,0.6,0.8,1.0,1.4])+" mL/min/kg — band "+rows[r2][1]+" mL/min/kg";
         break;}}}
     /* Both HSV regimens, each labelled with its interval. */
     var regs=dose.match(/(\d+(?:\.\d+)?)\s*mg\/kg IV q\d+h/g)||[];
@@ -4070,7 +4069,7 @@ $("checkBtn").addEventListener("click",function(){
          no adjusted-body-weight totals beside them. Below BMI 30
          the dosing weight already is total body weight. */
       var tmpHalfWeight=obese?w:doseWeight;
-      kg="50% dose — "+(obese?"total body weight ":"at ")+tmpHalfWeight+" kg"+(obese?"":" dosing weight")+" — S. aureus / Gram-negative bacteraemia: "
+      kg="Calculation — 50% dose — "+(obese?"total body weight ":"at ")+tmpHalfWeight+" kg"+(obese?"":" dosing weight")+" — S. aureus / Gram-negative bacteraemia: "
         +fmtDose(4*tmpHalfWeight)+" – "+fmtDose(5*tmpHalfWeight)+" mg TMP/day (50% of 8–10 mg/kg/day)\nStenotrophomonas (Stanford): "
         +fmtDose(5*tmpHalfWeight)+" – "+fmtDose(7.5*tmpHalfWeight)+" mg TMP/day divided q8–12h (50% of 10–15 mg/kg/day)\nStenotrophomonas (IDSA): "
         +fmtDose(4*tmpHalfWeight)+" – "+fmtDose(7.5*tmpHalfWeight)+" mg TMP/day divided q8–12h (50% of 8–15 mg/kg/day)\nPJP (Stanford): "
@@ -4134,7 +4133,7 @@ $("checkBtn").addEventListener("click",function(){
          dose. Every alternative amount names its guide. */
       dose="";kg="";
       guideHTML='<span class="guide-box guide-obesity"><span class="guide-name">Stanford Obesity Guide</span>'
-        +"Candidiasis: First / loading dose: 12 mg/kg total body weight stat dose \u2014 give "+fmtDose(12*w)+" mg."
+        +"Candidiasis: First / loading dose: 12 mg/kg total body weight stat dose \u2014 calculation: give "+fmtDose(12*w)+" mg."
         /* At CrCl <=50 the Obesity Guide maintenance amounts are shown
            only as written, never as a "give" amount for this patient:
            the unhalved calculated amount would sit beside the halved
@@ -4145,7 +4144,7 @@ $("checkBtn").addEventListener("click",function(){
           ?"<br>Then \u2014 maintenance dose as written in the Obesity Guide: 6 mg/kg total body weight q24h (not a CrCl \u226450 mL/min dose \u2014 do not give this unhalved amount at this CrCl)."
             +"<br>If C. glabrata: minimum maintenance as written in the Obesity Guide: 800 mg q24h (not a CrCl \u226450 mL/min dose)."
             +"<br>The Obesity Guide states no maintenance dose at CrCl \u226450 mL/min \u2014 for the renal dose see the Stanford General Guide box below."
-          :"<br>Then \u2014 maintenance dose: 6 mg/kg total body weight q24h \u2014 give "+fmtDose(6*w)+" mg q24h."
+          :"<br>Then \u2014 maintenance dose: 6 mg/kg total body weight q24h \u2014 calculation: give "+fmtDose(6*w)+" mg q24h."
             +"<br>If C. glabrata: minimum maintenance dose 800 mg q24h (Stanford Obesity Guide).")
         +"</span>"
         +'<span class="guide-box guide-general"><span class="guide-name">Stanford General Guide</span>'
@@ -4290,9 +4289,9 @@ $("checkBtn").addEventListener("click",function(){
           altTxt="Stanford General Guide \u2014 other indications:\n"+altTxt;
         }
         var altOeso=altTxt.match(/Oesophageal[^\n]*\(or (\d+(?:\.\d+)?) mg\/kg\)/);
-        if(altOeso)altTxt+="\nOesophageal / osteoarticular / pyelonephritis maintenance at "+w+" kg total body weight: "+fmtDose(parseFloat(altOeso[1])*w)+" mg q24h.";
+        if(altOeso)altTxt+="\nCalculation — oesophageal / osteoarticular / pyelonephritis maintenance at "+w+" kg total body weight: "+fmtDose(parseFloat(altOeso[1])*w)+" mg q24h.";
         var altGlab=altTxt.match(/C\. glabrata:[^\n]*\(or (\d+(?:\.\d+)?) mg\/kg\)/);
-        if(altGlab)altTxt+="\nC. glabrata maintenance at "+w+" kg total body weight: "+fmtDose(parseFloat(altGlab[1])*w)+" mg q24h.";
+        if(altGlab)altTxt+="\nCalculation — C. glabrata maintenance at "+w+" kg total body weight: "+fmtDose(parseFloat(altGlab[1])*w)+" mg q24h.";
       }
     }
   }
@@ -4309,18 +4308,14 @@ $("checkBtn").addEventListener("click",function(){
       +"[[STANFORD]] BMI \u226530 — other infections: up to 2 g IV q8h over 3 hours (extended infusion) (Stanford Obesity)."
       +"\n[[IDSA]] uUTI: 1 g IV q8h over 30 minutes (IDSA AMR).";
   }
-  if(renalStatus==="none"&&d.id==="levofloxacin"&&obese){
-    doseNote=(doseNote?doseNote+"\n":"")
-      +"BMI \u226530 — adjusted body weight (AdjBW0.4) "+fmtDose(adjBw)+" kg used for CrCl, by the app's general obesity rule. Stanford Obesity Guide has no Levofloxacin row. CrCl assumes stable creatinine.";
-  }
   if(renalStatus==="none"&&d.id==="tmpsmx"){
     var tmpBand=crcl>30?"band >30 mL/min":(crcl>=15?"band \u226515 to \u226430 mL/min":"band <15 mL/min");
     doseNote="CrCl: "+fmtBoundary(crcl,dispThresholds)+" mL/min — "+tmpBand+". CrCl assumes stable creatinine."
       +(doseNote?"\n"+doseNote:"")
       +"\n[[STANFORD]] Stanford Obesity Guide: some experts suggest a 960 mg TMP daily limit — calculated totals above this need Infectious Diseases / pharmacy review.";
     if(crcl>=15&&crcl<=30){
-      dose+="\nUncomplicated cystitis: 50% of 1 DS tablet PO twice daily — confirm tablet schedule with pharmacy."
-        +"\nSkin and soft-tissue infection (SSTI): 50% of 1–2 DS tablets PO twice daily — confirm tablet schedule with pharmacy.";
+      dose+="\nCalculation — uncomplicated cystitis: 50% of 1 DS tablet PO twice daily — confirm tablet schedule with pharmacy."
+        +"\nCalculation — skin and soft-tissue infection (SSTI): 50% of 1–2 DS tablets PO twice daily — confirm tablet schedule with pharmacy.";
     }
   }
   if(renalStatus==="none"&&(d.special==="amino-gt"||d.special==="amino-ak")){
@@ -4821,9 +4816,9 @@ var SECTION_TITLES={standard:"Standard dose",extended:"Extended-interval dose",
    both statements are written out explicitly instead of one being
    chosen silently. */
 var VANCO_AUC_LOADING="Stanford Vancomycin Guide (2026): First / loading dose: approximately 25 mg/kg actual body weight, stat dose. Modified loading dose 20–25 mg/kg, stat dose, maximum 2 g: obesity, creatinine clearance (CrCl) <30 mL/min, acute kidney injury, continuous renal replacement therapy, or emergent treatment when serum creatinine is unavailable.";
-var VANCO_AUC_MAINTENANCE="CrCl 10–129 mL/min: Bayesian area under the curve (AUC)-guided dosing. Target area under the curve over 24 hours (AUC24): 400–600 mg·h/L. Maximum initial dose: 2 g per dose and 4.5 g per 24 hours, including the loading dose.\nCrCl ≥130 mL/min: use the Standard dose — Continuous infusion page for this AUC Based pathway; do not use this intermittent maintenance line.";
+var VANCO_AUC_MAINTENANCE="CrCl 10–129 mL/min: Bayesian area under the curve (AUC)-guided dosing. Target area under the curve over 24 hours (AUC24): 400–600 mg·h/L. Maximum initial maintenance dose: 2 g per dose and 4.5 g per 24 hours.\nCrCl ≥130 mL/min: use the Standard dose — Continuous infusion page for this AUC Based pathway; do not use this intermittent maintenance line.";
 var VANCO_AUC_CONT_LOADING="First / loading dose: 15–20 mg/kg IV stat dose, maximum 3 g.\nIndication: creatinine clearance (CrCl) ≥130 mL/min.\nIntensive care unit (ICU) only.";
-var VANCO_AUC_CONT_MAINTENANCE="Then — maintenance dose: 20–25 mg/kg/day by continuous infusion.\nInitial maximum 4.5 g/day including the loading dose.\nRandom level 24 hours after starting.\nTarget concentration: 17–25 mg/L, with Infectious Diseases / pharmacy.\nStanford exclusions from continuous infusion: anticipated therapy <48 hours; neuromuscular disease or quadriplegia / paraplegia (low serum creatinine, falsely elevated CrCl); age >50 years; weight <50 kg; meningitis.";
+var VANCO_AUC_CONT_MAINTENANCE="Then — maintenance dose: 20–25 mg/kg/day by continuous infusion.\nMaximum initial maintenance dose 4.5 g per 24 hours.\nRandom level 24 hours after starting.\nTarget concentration: 17–25 mg/L, with Infectious Diseases / pharmacy.\nStanford exclusions from continuous infusion: anticipated therapy <48 hours; neuromuscular disease or quadriplegia / paraplegia (low serum creatinine, falsely elevated CrCl); age >50 years; weight <50 kg; meningitis.";
 /* Source separation on the drug pages, not only in the calculator:
    where the Stanford guides differ in obesity, each guide keeps its
    own coloured box and its own wording — never one merged rule. */
@@ -4889,7 +4884,7 @@ function vancoCrclStandardHTML(route){
     +vancoMaintenanceBody(
       "Creatinine clearance (CrCl) \u226590 mL/min: 15 mg/kg IV q8–12h.")
     +vancoRow("Administration and limits",
-      "Infuse each 1,000 mg over 60 minutes. Round doses to the nearest 250 mg. Maximum 2 g per single maintenance dose. Maximum 4.5 g/day initially, including the loading dose.")
+      "Infuse each 1,000 mg over 60 minutes. Round doses to the nearest 250 mg. Maximum 2 g per single maintenance dose. Maximum maintenance dose 4.5 g per 24 hours initially.")
     +vancoRow("Target",
       "Area under the curve (AUC) 400–600 mg·h/L. AUC / minimum inhibitory concentration (MIC) 400–600, assuming MIC 1 mg/L. Bayesian AUC estimation preferred over trough-only monitoring.")
     +vancoRefNote("crcl");
@@ -5281,7 +5276,7 @@ function hepaticDoseFor(d,cls){
       B:"[[STANFORD]] Stanford: no dosage adjustment required for Child-Pugh B or C (Stanford).\n[[FDAEMA]] Child-Pugh B (score 7–9, moderate; FDA / EMA): First / loading dose: 70 mg IV on day 1 · Then — hepatic (maintenance) dose: 35 mg IV q24h (FDA/EMA). If body weight >80 kg or on a strong enzyme inducer as well: no established combined hepatic-plus-weight/inducer dose exists — do not simply use the 70 mg weight/inducer dose; consult Infectious Diseases / hepatology and pharmacy.\n[[STANFORD]] Stanford: no dosage adjustment required for Child-Pugh B or C (Stanford).",
       C:"[[STANFORD]] Stanford: no dosage adjustment required for Child-Pugh B or C (Stanford).\n[[FDAEMA]] Child-Pugh C (score >9, severe; FDA / EMA): No established dose — no clinical experience. Do not assume the standard 50 mg dose is safe. If body weight >80 kg or on a strong enzyme inducer as well: no established combined dose exists — do not simply use the 70 mg weight/inducer dose; consult Infectious Diseases / hepatology and pharmacy. Consider an alternative antifungal, and monitor liver function closely if caspofungin is used.\n[[STANFORD]] No dosage adjustment required for Child-Pugh B or C (Stanford)."},
     "voriconazole":{
-      AB:"Child-Pugh A or B — First / loading doses: same as standard — IV 6 mg/kg q12h for 2 doses, or PO 400 mg q12h for 2 doses (total body weight ≥40 kg)\nPO 200 mg q12h for 2 doses (total body weight <40 kg) · Then — hepatic (maintenance) dose: half the standard maintenance dose — IV 2 mg/kg q12h, or PO 100 mg q12h (total body weight ≥40 kg)\nPO 50 mg q12h (total body weight <40 kg).",
+      AB:"Child-Pugh A or B — First / loading doses: same as standard — IV 6 mg/kg q12h for 2 doses, or PO 400 mg q12h for 2 doses (total body weight ≥40 kg)\nPO 200 mg q12h for 2 doses (total body weight <40 kg) · Then — hepatic (maintenance) dose: half the standard maintenance dose (FDA label) — calculation: IV 2 mg/kg q12h, or PO 100 mg q12h (total body weight ≥40 kg)\nPO 50 mg q12h (total body weight <40 kg).",
       C:"No established dose in Child-Pugh C — not studied in severe hepatic impairment. Use only if the benefit outweighs the risk: consult Infectious Diseases / hepatology, consider an alternative antifungal, and monitor liver function and toxicity closely."},
     "metronidazole":{
       AB:"Child-Pugh A or B — Maintenance dose: 500 mg IV/PO q8h (intra-abdominal: q8–12h) — no dose adjustment; monitor for adverse effects.",
