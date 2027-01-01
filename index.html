@@ -1753,7 +1753,7 @@
       </div>
     </section>
     <section class="calc" id="hepCalcSection" aria-labelledby="cpH" style="display:none">
-      <h2 id="cpH">Child-Pugh calculator</h2>
+      <h2 id="cpH">Child-Pugh calculator — Child & Turcotte 1964; Pugh et al. 1973 (References 68a–68b)</h2>
       <div class="cp-grid">
         <div class="field">
           <label for="cpAge">Age (years)</label>
@@ -1828,7 +1828,7 @@ var DRUGS = [
 {id:"cefepime",n:"Cefepime",c:"antibiotic",r:"IV — extended infusion (Stanford over 4 hours; IDSA over 3 hours)",
  std:"[[STANFORD]] General: 1 g IV q8h or 2 g IV q12h. Pulmonary / neutropenic fever / CNS / confirmed pseudomonal or severe infection: 2 g IV q8h over 4 hours (Stanford).\n[[IDSA]] Cystitis / uncomplicated urinary tract infection (uUTI): 1 g IV q8h infused over 30 minutes (IDSA AMR).\n[[IDSA]] All other infections: First / loading dose: 2 g IV stat dose over 30 minutes · Then — maintenance dose: 2 g IV q8h over 3 hours (IDSA).",
  bands:[[61,9999,"1 g IV q8h or 2 g IV q12h"],[30,60,"1 g IV q12h or 2 g IV q24h"],[11,29,"1 g IV q24h"],[0,10,"500 mg IV q24h"]],
- bandNote:"Pulmonary / neutropenic / CNS / severe: CrCl >60 → 2 g q8h · 30–60 → 2 g q12h · 11–29 → 1 g q12h · \u226410 → 1 g q24h.\nCrCl exactly 10 and fractional values above 10 are not named in the Stanford February 2026 headings (11–29 and <10); this app assigns exactly 10 to the \u226410 dose — confirm with pharmacy / Infectious Diseases.",
+ bandNote:"Pulmonary / neutropenic / CNS / severe: CrCl >60 → 2 g q8h · 30–60 → 2 g q12h · 11–29 → 1 g q12h · <10 → 1 g q24h.\nCrCl 10 to <11 is not named in the Stanford headings (11–29 and <10); no dose is assigned there.",
  ihd:"[[FDA]] Most regimens: First / loading dose: 1 g IV on day 1 · Then — modified renal (maintenance) dose: 500 mg IV q24h (FDA label).\n[[FDA]] Regimen corresponding to 2 g q8h (febrile neutropenia): 1 g IV q24h (FDA label).\n[[STANFORD]] intermittent haemodialysis dose: 0.5–1 g IV q24h (Stanford).\n[[IDSA]] IDSA gives no haemodialysis dose; the IDSA 3-hour infusion is for the normal-renal regimen — see Standard dose.", crrt:"First / loading dose: 2 g IV stat dose\nThen — modified renal (maintenance) dose: 1 g IV q8h\n[[STANFORD]] Maintenance extended infusion over 4 hours (Stanford).\n[[IDSA]] Infusion duration from the IDSA normal-renal regimen: over 3 hours (IDSA); no IDSA CRRT dose is stated.", timing:"IHD: dose daily, but give after haemodialysis on HD days. [[STANFORD]] Alternative: 2 g IV post-HD only (Stanford).",
  hep:null, other:""},
 {id:"piptazo",n:"Piperacillin / Tazobactam",c:"antibiotic",r:"IV",
@@ -1958,7 +1958,7 @@ var DRUGS = [
  hep:null, other:""},
 {id:"ceftazidime",n:"Ceftazidime",c:"antibiotic",r:"IV",
  std:"[[STANFORD]] Usual dose: 1–2 g IV q8h. Severe: 2 g IV q8h (Stanford).\n[[FDA]] Usual dose: 1 g IV q8–12h. Severe / CNS infection: 2 g IV q8h (FDA label).",
- bands:[[51,9999,"[[STANFORD]] 1–2 g IV q8h (severe: 2 g IV q8h) (Stanford)\n[[FDA]] Usual: 1 g IV q8–12h. Severe / CNS infection: 2 g IV q8h (FDA label)."],[31,50,"[[STANFORD]] 1–2 g IV q12h (Stanford)\n[[FDA]] 1 g IV q12h (FDA label)\n[[FDA]] FDA severe infection normally requiring 6 g/day: increase the unit dose by 50% or shorten the interval (FDA label)."],[16,30,"[[STANFORD]] 1–2 g IV q24h (Stanford)\n[[FDA]] 1 g IV q24h (FDA label)\n[[FDA]] FDA severe infection normally requiring 6 g/day: increase the unit dose by 50% or shorten the interval (FDA label)."],[6,15,"[[STANFORD]] 0.5–1 g IV q24h (Stanford)\n[[FDA]] 500 mg IV q24h (FDA label)\n[[FDA]] FDA severe infection normally requiring 6 g/day: increase the unit dose by 50% or shorten the interval (FDA label)."],[0,5,"CrCl exactly 5 mL/min: not stated in Stanford or FDA — confirm with pharmacy / Infectious Diseases. Do not assign automatically to the CrCl <5 dose.\n[[STANFORD]] CrCl <5: 0.5 g IV q24h (Stanford).\n[[FDA]] CrCl <5: 500 mg IV q48h (FDA label).\n[[FDA]] FDA severe infection normally requiring 6 g/day: increase the unit dose by 50% or shorten the interval (FDA label)."]],
+ bands:[[51,9999,"[[STANFORD]] 1–2 g IV q8h (severe: 2 g IV q8h) (Stanford)\n[[FDA]] Usual: 1 g IV q8–12h. Severe / CNS infection: 2 g IV q8h (FDA label)."],[31,50,"[[STANFORD]] 1–2 g IV q12h (Stanford)\n[[FDA]] 1 g IV q12h (FDA label)\n[[FDA]] FDA severe infection normally requiring 6 g/day: increase the unit dose by 50% or shorten the interval (FDA label)."],[16,30,"[[STANFORD]] 1–2 g IV q24h (Stanford)\n[[FDA]] 1 g IV q24h (FDA label)\n[[FDA]] FDA severe infection normally requiring 6 g/day: increase the unit dose by 50% or shorten the interval (FDA label)."],[6,15,"[[STANFORD]] 0.5–1 g IV q24h (Stanford)\n[[FDA]] 500 mg IV q24h (FDA label)\n[[FDA]] FDA severe infection normally requiring 6 g/day: increase the unit dose by 50% or shorten the interval (FDA label)."],[0,5,"CrCl exactly 5 mL/min: not stated in Stanford or FDA — confirm with pharmacy / Infectious Diseases. Do not assign automatically to the CrCl <5 dose.\n[[STANFORD]] CrCl <5: 0.5 g IV q24h (Stanford).\n[[FDA]] CrCl <5: 500 mg IV q48h (FDA label)."]],
  bandNote:"[[STANFORD]] Stanford heads this band CrCl <5 and the next band 6–15; CrCl exactly 5 is not stated there.\nCrCl exactly 5 mL/min: not stated in Stanford or FDA — confirm with pharmacy / Infectious Diseases. Do not assign automatically to the CrCl <5 dose.",
  ihd:"[[STANFORD]] 0.5–1 g IV q24h — alternative: 1–2 g IV q48–72h, or 1 g IV post-HD only three times weekly (Stanford)\n[[FDA]] First / loading dose: 1 g IV · Then — maintenance dose: 1 g IV after each haemodialysis period (FDA label)", crrt:"2 g IV load stat dose, then 1 g IV q8h — or 2 g IV q12h", timing:"IHD: give after haemodialysis on HD days; the q48–72h and post-HD-only alternatives follow their stated interval, not daily dosing.",
  hep:null, other:""},
@@ -2068,7 +2068,7 @@ var DRUGS = [
  hep:null, other:""},
 {id:"cefepime-enmetazobactam",n:"Cefepime-enmetazobactam",c:"antibiotic",r:"IV",noDataIn:"FDA label",egfrBands:true,
  std:"[[FDA]] Estimated glomerular filtration rate (eGFR) 60–129 mL/min: 2.5 g IV q8h (cefepime 2 g, enmetazobactam 0.5 g), infused over 2 hours.\n[[FDA]] eGFR \u2265130 mL/min: 2.5 g IV q8h, infused over 4 hours (FDA label).\n[[EMA]] Absolute eGFR in mL/min; augmented renal clearance (eGFR >150 mL/min): prolong the infusion to 4 hours.\n[[EMA]] Hospital-acquired pneumonia (HAP), including ventilator-associated pneumonia (VAP): infuse over 4 hours regardless of renal function (EMA summary of product characteristics [SmPC]).\n[[IDSA]] CrCl \u2265130 mL/min: 2.5 g IV q8h, infused over 4 hours (IDSA AMR).",
- bands:[[130,9999,"[[FDA]] eGFR \u2265130 mL/min: 2.5 g IV q8h (2 g / 0.5 g), infused over 4 hours (FDA label).\n[[EMA]] Complicated urinary tract infection (cUTI), absolute eGFR 130–150 mL/min: 2.5 g IV q8h, infused over 2 hours; prolong to 4 hours only if absolute eGFR >150 mL/min, or for hospital-acquired / ventilator-associated pneumonia (HAP/VAP) at any renal function (EMA summary of product characteristics [SmPC]).\n[[IDSA]] CrCl \u2265130 mL/min: 2.5 g IV q8h, infused over 4 hours (IDSA AMR; CrCl, not eGFR)."],
+ bands:[[130,9999,"[[FDA]] eGFR \u2265130 mL/min: 2.5 g IV q8h (2 g / 0.5 g), infused over 4 hours (FDA label).\n[[EMA]] Complicated urinary tract infection (cUTI): 2.5 g IV q8h, infused over 2 hours (EMA summary of product characteristics [SmPC]).\n[[EMA]] Augmented renal clearance, absolute eGFR >150 mL/min: prolong the infusion to 4 hours (EMA summary of product characteristics [SmPC]).\n[[EMA]] Hospital-acquired / ventilator-associated pneumonia (HAP/VAP): infuse over 4 hours regardless of renal function (EMA summary of product characteristics [SmPC]).\n[[IDSA]] CrCl \u2265130 mL/min: 2.5 g IV q8h, infused over 4 hours (IDSA AMR; CrCl, not eGFR)."],
         [60,129,"[[FDA]] 2.5 g IV q8h (2 g / 0.5 g), infused over 2 hours (FDA label).\n[[EMA]] Hospital-acquired / ventilator-associated pneumonia (HAP/VAP): infuse over 4 hours regardless of renal function (EMA summary of product characteristics [SmPC])."],
         [30,59,"[[FDA]] 1.25 g IV q8h (1 g / 0.25 g), infused over 2 hours (FDA label).\n[[EMA]] Hospital-acquired / ventilator-associated pneumonia (HAP/VAP): infuse over 4 hours regardless of renal function (EMA summary of product characteristics [SmPC])."],
         [15,29,"[[FDA]] 1.25 g IV q12h (1 g / 0.25 g), infused over 2 hours (FDA label).\n[[EMA]] Hospital-acquired / ventilator-associated pneumonia (HAP/VAP): infuse over 4 hours regardless of renal function (EMA summary of product characteristics [SmPC])."],
@@ -2927,10 +2927,10 @@ var STD_CONDITION_OVERRIDE={
   "metronidazole":{cond:"No renal dose adjustment — metabolite accumulation caution if CrCl <30:"},
   "polymyxinb":{cond:"No renal dose adjustment — no IHD dose given; CRRT: no change:"},
   "caspofungin":{cond:"No renal dose adjustment — weight >80 kg, enzyme inducer and hepatic exceptions:"},
-  "anidulafungin":{cond:"No renal / haemodialysis / CRRT dose adjustment — monitor liver function:"},
-  "micafungin":{cond:"No renal / haemodialysis / CRRT dose adjustment:"},
+  "anidulafungin":{cond:"[[FDAEMA]] No renal dose adjustment — monitor liver function (FDA/EMA):"},
+  "micafungin":{cond:"[[FDA]] No renal dose adjustment (FDA label):"},
   "itraconazole":{cond:"No established renal dose adjustment — limited renal data; therapeutic drug monitoring:"},
-  "isavuconazole":{cond:"No renal dose adjustment:"},
+  "isavuconazole":{cond:"[[FDAEMA]] No renal dose adjustment (FDA/EMA):"},
   "posaconazole":{cond:"No renal dose adjustment — avoid IV if eGFR <50 mL/min/1.73 m² unless benefit outweighs risk:"},
   "isoniazid":{cond:"No renal dose adjustment — dose by weight, maximum 300 mg/day:"},
   "minocycline":{cond:"Standard dose — renal impairment maximum 200 mg in 24 hours (FDA label):",useStd:true},
@@ -3061,7 +3061,7 @@ var SPECIAL_SITUATIONS={
     note:"Slow IV infusion over approximately 1 hour; do not give IV bolus."},
   "anidulafungin":{dose:"First / loading dose: 200 mg IV stat dose on day 1 · Then — maintenance dose: 100 mg IV q24h (candidaemia and other Candida infections)",
     ifs:[["oesophageal candidiasis","First / loading dose: 100 mg IV stat dose · Then — maintenance dose: 50 mg IV q24h"]],
-    note:"Scope: candidaemia, intra-abdominal abscess and peritonitis; not studied in endocarditis, osteomyelitis or meningitis; limited neutropenia data; CNS / eye dose not established. Contraindicated in hereditary fructose intolerance. Candidaemia: continue at least 14 days after first negative culture/documented clearance and symptom resolution. Oesophageal candidiasis: minimum 14 days and at least 7 days after symptoms resolve; fluconazole is preferred there, and relapse rates after anidulafungin are high. Infusion rate must not exceed 1.1 mg/min (200 mg over 180 minutes · 100 mg over 90 minutes · 50 mg over 45 minutes)."},
+    note:"Scope: candidaemia, intra-abdominal abscess and peritonitis; not studied in endocarditis, osteomyelitis or meningitis; limited neutropenia data; CNS / eye dose not established. Contraindicated in hereditary fructose intolerance. Candidaemia: continue at least at least 14 days after the last positive culture/documented clearance and symptom resolution. Oesophageal candidiasis: minimum 14 days and at least 7 days after symptoms resolve; fluconazole is preferred there, and relapse rates after anidulafungin are high. Infusion rate must not exceed 1.1 mg/min (200 mg over 180 minutes · 100 mg over 90 minutes · 50 mg over 45 minutes)."},
   "micafungin":{dose:"100 mg IV q24h (candidaemia, acute disseminated candidiasis, Candida peritonitis and abscesses)",
     ifs:[["oesophageal candidiasis","150 mg IV q24h"],
          ["Candida prophylaxis in haematopoietic stem-cell transplant recipients","50 mg IV q24h"],
@@ -3098,7 +3098,7 @@ var SPECIAL_SITUATIONS={
   "aztreonam-avibactam":{dose:"First / loading dose: 2.67 g IV stat dose (aztreonam 2 g, avibactam 0.67 g), infused over 3 hours \u00b7 Then — maintenance dose: 2 g IV q6h (aztreonam 1.5 g, avibactam 0.5 g), infused over 3 hours"},
   "cefepime-enmetazobactam":{dose:"[[FDA]] eGFR 60–129 mL/min: 2.5 g IV q8h (cefepime 2 g, enmetazobactam 0.5 g), infused over 2 hours (FDA label).",
     ifs:[["estimated glomerular filtration rate (eGFR) \u2265130 mL/min (FDA label)","[[FDA]] 2.5 g IV q8h, infused over 4 hours (FDA label)"],
-         ["complicated urinary tract infection (cUTI), absolute eGFR 130–150 mL/min (EMA)","[[EMA]] 2.5 g IV q8h, infused over 2 hours; prolong to 4 hours only if absolute eGFR >150 mL/min (EMA summary of product characteristics [SmPC])"],
+         ["complicated urinary tract infection (cUTI) (EMA)","[[EMA]] 2.5 g IV q8h, infused over 2 hours (EMA summary of product characteristics [SmPC])"],
          ["augmented renal clearance, absolute eGFR >150 mL/min (EMA)","[[EMA]] Prolong the infusion to 4 hours (EMA summary of product characteristics [SmPC])"],
          ["hospital-acquired pneumonia (HAP) / ventilator-associated pneumonia (VAP) (EMA)","[[EMA]] Infuse over 4 hours regardless of renal function (EMA summary of product characteristics [SmPC])"],
          ["CrCl \u2265130 mL/min (IDSA)","[[IDSA]] 2.5 g IV q8h, infused over 4 hours (IDSA AMR; CrCl, not eGFR)"]]},
@@ -3531,7 +3531,7 @@ function updateCalcForDrug(){
     :(noRenal?"Modified renal dose":"Modified renal dose calculator");
   var pre=$("calcPreWarn"),preTxt="";
   if(!noRenal&&d){
-    if(d.egfrBands)preTxt="FDA label bands for "+d.n+" are by estimated glomerular filtration rate (eGFR) (mL/min/1.73 m², Modification of Diet in Renal Disease [MDRD] formula), not creatinine clearance (CrCl). This calculator estimates eGFR by MDRD from age, sex and creatinine (weight is not used) and bands on that eGFR.";
+    if(d.egfrBands)preTxt="FDA label bands for "+d.n+" are by estimated glomerular filtration rate (eGFR) in mL/min (Modification of Diet in Renal Disease [MDRD] formula), not creatinine clearance (CrCl). This calculator estimates indexed MDRD eGFR in mL/min/1.73 m². This calculator estimates eGFR by MDRD from age, sex and creatinine (weight is not used) and bands on that eGFR.";
     else if(d.id==="plazomicin")preTxt="Plazomicin needs two weights — enter total body weight in Weight and ideal body weight (from height) in the ideal-body-weight field. If total body weight is ≥25% above ideal body weight, the calculator doses on adjusted body weight (IBW + 0.4 x (total − IBW)) and estimates CrCl with ideal body weight, as the FDA label requires; otherwise it uses total body weight for both.";
     else if(d.id==="pyrazinamide"||d.id==="ethambutol")preTxt=d.n+" is dosed by LEAN body weight with a maximum cap ("+(d.id==="pyrazinamide"?"2,000":"1,600")+" mg per dose). Enter lean body weight, not total body weight. Note: the entered lean weight is also the weight used in the Cockcroft–Gault CrCl estimate shown, so if total or adjusted weight would give a materially different CrCl, confirm the CrCl band with pharmacy before prescribing.";
     else if(bmiStandardCalc&&(d.special==="amino-gt"||d.special==="amino-ak"))preTxt="Conventional dosing without haemodialysis or CRRT. For haemodialysis or CRRT, use the Haemodialysis dose / CRRT dose box instead.";
@@ -3588,7 +3588,7 @@ for(var ui=0;ui<unitBtns.length;ui++){unitBtns[ui].addEventListener("click",func
   if(next===scrUnit)return;
   var inp=$("fScr"),v=parseFloat(inp.value);
   if(v>0){
-    inp.value = next==="umol" ? Math.round(v*88.4) : Math.round((v/88.4)*100)/100;
+    inp.value = next==="umol" ? parseFloat((v*88.4).toFixed(4)) : parseFloat((v/88.4).toFixed(6));
   }
   scrUnit=next;
   for(var j=0;j<unitBtns.length;j++){unitBtns[j].setAttribute("aria-pressed",unitBtns[j]===this?"true":"false");}
@@ -4204,7 +4204,7 @@ $("checkBtn").addEventListener("click",function(){
     if(d.egfrBands){
       bandTxt="Calculator band by MDRD eGFR (mL/min/1.73 m²): "+(b2?bandLabel(b2,"eGFR"):"")+" — not CrCl and not EMA absolute eGFR";
       if(d.id==="cefepime-enmetazobactam"){
-        dose=dose.replace(/\n\[\[IDSA\]\] CrCl [^\n]*/g,"");
+        dose=dose.replace(/\n\[\[IDSA\]\] CrCl [^\n]*/g,"").replace(/\n\[\[EMA\]\] [^\n]*/g,"");
         dose="Calculator result is indexed MDRD eGFR only. It is not EMA absolute eGFR and not IDSA CrCl. Confirm the laboratory value and unit before choosing the FDA, EMA or IDSA line.\n"+dose;
       }
     }
@@ -4239,18 +4239,15 @@ $("checkBtn").addEventListener("click",function(){
         +"[[STANFORD]] CrCl exactly 30 mL/min: Stanford writes 30 in both bands — 30–50 mL/min, 400 mg IV q12h; and 15–30 mL/min, 300 mg IV q12h. This calculator assigns exactly 30 to the 300 mg band."
         +"\n[[STANFORD]] CrCl exactly 30 mL/min, susceptible-dose dependent (SDD): Stanford writes 30 in both bands — 30–50 mL/min, 400 mg IV q8h over 2 hours; and 15–30 mL/min, 300 mg IV q8h over 2 hours. This calculator assigns exactly 30 to the 300 mg q8h band.";
     }
-    if(d.id==="ceftazidime"&&crcl===5){
-      dose="CrCl exactly 5 mL/min: not stated in Stanford or FDA — confirm with pharmacy / Infectious Diseases. Do not assign automatically to the CrCl <5 dose.\n[[STANFORD]] CrCl <5: 0.5 g IV q24h (Stanford).\n[[FDA]] CrCl <5: 500 mg IV q48h (FDA label).\n[[FDA]] FDA severe infection normally requiring 6 g/day: increase the unit dose by 50% or shorten the interval (FDA label).";
-      warn=(warn?warn+"\n":"")
-        +"CrCl exactly 5 mL/min: not stated in Stanford or FDA — confirm with pharmacy / Infectious Diseases. Do not assign automatically to the CrCl <5 dose.";
+    if(d.id==="ceftazidime"&&crcl>=5&&crcl<6){
+      dose="CrCl 5 to <6 mL/min: not stated in Stanford or FDA — confirm with pharmacy / Infectious Diseases. No dose is assigned here.\n[[STANFORD]] Neighbouring Stanford CrCl <5: 0.5 g IV q24h (Stanford).\n[[FDA]] Neighbouring FDA CrCl <5: 500 mg IV q48h (FDA label).\n[[STANFORD]] Neighbouring Stanford CrCl 6–15: 0.5–1 g IV q24h (Stanford).\n[[FDA]] Neighbouring FDA CrCl 6–15: 500 mg IV q24h (FDA label).";
     }
     if(d.id==="ceftazavi"&&crcl===5){
       warn=(warn?warn+"\n":"")
         +"CrCl exactly 5 mL/min: the FDA \u22645 dose applies; Stanford writes <5 and does not state CrCl exactly 5.";
     }
-    if(d.id==="cefepime"&&crcl===10){
-      warn=(warn?warn+"\n":"")
-        +"CrCl exactly 10 and fractional values above 10 are not named in the Stanford February 2026 headings (11–29 and <10); this app assigns exactly 10 to the ≤10 dose — confirm with pharmacy / Infectious Diseases.";
+    if(d.id==="cefepime"&&crcl>=10&&crcl<11){
+      dose="CrCl 10 to <11 mL/min: not named in the Stanford headings (11–29 and <10) — confirm with pharmacy / Infectious Diseases. No dose is assigned here.\n[[STANFORD]] Neighbouring Stanford CrCl 11–29, general: 1 g IV q24h (Stanford).\n[[STANFORD]] Neighbouring Stanford CrCl 11–29, pulmonary / neutropenic / CNS / severe: 1 g IV q12h (Stanford).\n[[STANFORD]] Neighbouring Stanford CrCl <10, general: 500 mg IV q24h (Stanford).\n[[STANFORD]] Neighbouring Stanford CrCl <10, pulmonary / neutropenic / CNS / severe: 1 g IV q24h (Stanford).";
     }
   }
   if(!obesityStd&&renalStatus!=="ihd"&&renalStatus!=="crrt"&&d.special!=="vanco"&&d.special!=="foscarnet"){
@@ -4406,7 +4403,7 @@ $("checkBtn").addEventListener("click",function(){
   if(d.id==="tmpsmx"&&crcl<=30){
     dose=dose.replace(/(\bmg\/kg)\s+ABW\b/g,"$1");
   }
-  $("rTop").style.display=(concise&&!vancoSettled)?"none":"";
+  $("rTop").style.display="";
   $("rBand").textContent=bandTxt;
   $("rBand").style.display=vancoSettled?"none":"";
   $("rDoseLabel").textContent=label;
@@ -4466,7 +4463,7 @@ $("checkBtn").addEventListener("click",function(){
   else{altEl.innerHTML="";altEl.style.display="none";}
   var wEl=$("rWarn");
   if(warn){wEl.innerHTML=linesHTML(warn,"maintenance dose");wEl.style.display="block";}else{wEl.style.display="none";}
-  $("calcAssumption").style.display=concise?"none":"";
+  $("calcAssumption").style.display="";
   res.scrollIntoView({behavior:"smooth",block:"nearest"});
 });
 
@@ -4560,14 +4557,12 @@ function otherText(d){
      caution in Important notes, since they have no renal page. */
   if(d.id==="metronidazole")return NO_RENAL[d.id];
   if(d.id==="eravacycline")return NO_RENAL[d.id];
-  if(d.id==="voriconazole")return "No different intermittent haemodialysis (IHD) or CRRT dose is given.";
+  if(d.id==="voriconazole")return "";
   if(d.id==="polymyxinb")return (d.other?d.other+" ":"")+NO_RENAL[d.id];
   if(d.id==="itraconazole")return (d.other?d.other+" ":"")+NO_RENAL[d.id];
   if(OTHER_SUPPRESS[d.id])return "";
   var t=(d.other||"").trim();
-  t=t.replace(/No adjustment (at any CrCl|for renal impairment)[^.]*\.\s*/g,"")
-     .replace(/No renal adjustment[^.]*\.\s*/g,"")
-     .trim();
+  t=t.trim();
   return t;
 }
 /* TDM box: only drugs with real level monitoring. Target / Timing.
@@ -4576,35 +4571,35 @@ function otherText(d){
    trough targets. No TDM box for any other drug. */
 var TDM={
   "vancomycin-iv":{
-    target:"Area under the curve over 24 hours (AUC24) 400–600 mg·h/L (AUC / minimum inhibitory concentration (MIC) 400–600, assuming MIC 1 mg/L). A trough-only target of 15–20 mg/L is no longer recommended for serious methicillin-resistant Staphylococcus aureus (MRSA) infection.",
+    target:"[[LIT]] (ASHP/IDSA Rybak 2020; Stanford) Area under the curve over 24 hours (AUC24) 400–600 mg·h/L (AUC / minimum inhibitory concentration (MIC) 400–600, assuming MIC 1 mg/L). A trough-only target of 15–20 mg/L is no longer recommended for serious methicillin-resistant Staphylococcus aureus (MRSA) infection.",
     timing:"Assess within the first 24–48 hours. Bayesian AUC estimation preferred — 1–2 levels, at least 1 trough, no need to wait for steady state. Without Bayesian software: 2 levels near steady state, 1–2 hours after the infusion ends and a trough at the end of the interval."},
   "gentamicin":{
-    target:"Peak by indication (Gram-negative conventional dosing) — life-threatening: 8–10 mcg/mL · serious: 6–8 mcg/mL · urinary tract infection: 4–6 mcg/mL. Trough: <1–2 mcg/mL. Exception — endocarditis synergy dosing: target peak 3–4 mcg/mL, trough <1 mcg/mL (not the Gram-negative peaks above).",
+    target:"[[STANFORD]] (Stanford Appendix B/C) Peak by indication (Gram-negative conventional dosing) — life-threatening: 8–10 mcg/mL · serious: 6–8 mcg/mL · urinary tract infection: 4–6 mcg/mL. Trough: <1–2 mcg/mL. Exception — endocarditis synergy dosing: target peak 3–4 mcg/mL, trough <1 mcg/mL (not the Gram-negative peaks above).",
     timing:"Conventional dosing: peak 30 minutes after the end of infusion, trough immediately before the next dose. Which dose to sample around depends on the CrCl band, IHD or CRRT — see the Modified renal dose page."},
   "tobramycin":{
-    target:"Peak by indication (Gram-negative conventional dosing) — life-threatening: 8–10 mcg/mL · serious: 6–8 mcg/mL · urinary tract infection: 4–6 mcg/mL. Trough: <1–2 mcg/mL.",
+    target:"[[STANFORD]] (Stanford Appendix B/C) Peak by indication (Gram-negative conventional dosing) — life-threatening: 8–10 mcg/mL · serious: 6–8 mcg/mL · urinary tract infection: 4–6 mcg/mL. Trough: <1–2 mcg/mL.",
     timing:"Conventional dosing: peak 30 minutes after the end of infusion, trough immediately before the next dose. Which dose to sample around depends on the CrCl band, IHD or CRRT — see the Modified renal dose page."},
   "amikacin":{
-    target:"Peak by indication — life-threatening: 25–30 mcg/mL · serious: 20–25 mcg/mL · urinary tract infection: 15–20 mcg/mL. Trough: <4–8 mcg/mL.",
+    target:"[[STANFORD]] (Stanford Appendix B/C) Peak by indication — life-threatening: 25–30 mcg/mL · serious: 20–25 mcg/mL · urinary tract infection: 15–20 mcg/mL. Trough: <4–8 mcg/mL.",
     timing:"Conventional dosing: peak 30 minutes after the end of infusion, trough immediately before the next dose. Which dose to sample around depends on the CrCl band, IHD or CRRT — see the Modified renal dose page."},
   "voriconazole":{
-    target:"Trough 1–5.5 mg/L (= mcg/mL). Consider ≥2 mg/L for CNS / severe disease or a raised minimum inhibitory concentration (MIC).",
-    timing:"Trough immediately before a dose, day 2–5 after starting — from day 2 with loading doses, day 5 without. Repeat 4–5 days after any dose, route or interacting-drug change, and if toxicity or failure is suspected."},
+    target:"[[IDSA]] Trough 1–5.5 mg/L (= mcg/mL) (IDSA).",
+    timing:"[[IDSA]] Trough immediately before a dose at steady state (IDSA)."},
   "colistin":{
-    target:"Plasma colistin area under the curve at steady state over 24 hours (AUCss,24) approximately 50 mg·h/L, equating to an average steady-state concentration (Css,avg) of approximately 2 mg/L — regarded as a maximum tolerable exposure.",
+    target:"[[LIT]] (International polymyxin consensus) Plasma colistin area under the curve at steady state over 24 hours (AUCss,24) approximately 50 mg·h/L, equating to an average steady-state concentration (Css,avg) of approximately 2 mg/L — regarded as a maximum tolerable exposure.",
     timing:"Therapeutic drug monitoring with adaptive feedback control wherever possible, at steady state. Sample handling must minimise in-vitro conversion of colistimethate to colistin — follow the local laboratory protocol."},
   "plazomicin":{
-    target:"Plasma trough <3 mcg/mL in complicated urinary tract infection (cUTI) patients with CrCl 15 to <90 mL/min.",
+    target:"[[FDA]] (FDA label) Plasma trough <3 mcg/mL in complicated urinary tract infection (cUTI) patients with CrCl 15 to <90 mL/min.",
     timing:"Measure the trough within approximately 30 minutes before administration of the second dose."},
   "posaconazole":{
-    target:"Trough — prophylaxis: ≥0.7 mg/L · treatment: ≥1.0 mg/L.",
-    timing:"Trough immediately before a dose at steady state: day 5 with loading doses, day 7 without. Repeat 5–7 days after any dose or formulation change."},
+    target:"[[IDSA]] (IDSA) Trough — prophylaxis: ≥0.7 mg/L · treatment: ≥1.0 mg/L.",
+    timing:"[[IDSA]] Trough immediately before a dose at steady state (IDSA)."},
   "flucytosine":{
-    target:"Peak serum concentration 30–80 mcg/mL, measured 2 hours after a dose. Avoid concentrations above 100 mcg/mL — prolonged levels above 100 mcg/mL are associated with gastrointestinal, haematologic and hepatic toxicity.",
-    timing:"Measure after 3–5 days of therapy. Repeat with renal-function change, suspected toxicity, or dose/interval change; monitor renal function, leucocyte and platelet counts, and liver function alongside the level."},
+    target:"[[IDSA]] (IDSA) Peak serum concentration 30–80 mcg/mL, measured 2 hours after a dose. Avoid concentrations above 100 mcg/mL — prolonged levels above 100 mcg/mL are associated with gastrointestinal, haematologic and hepatic toxicity.",
+    timing:"[[FDA]] Monitor renal function, leucocyte and platelet counts, and liver function alongside the level (FDA label)."},
   "itraconazole":{
-    target:"Treatment, chromatographic assay: itraconazole component 1–4 mg/L (IDSA histoplasmosis random-level target). If the laboratory reports itraconazole plus hydroxyitraconazole by high-performance liquid chromatography (HPLC), use the sum instead: treatment success is associated with a sum of at least 1 mg/L and toxicity with a sum above 5 mg/L (IDSA candidiasis). Do not apply the parent-only and parent-plus-metabolite targets interchangeably.",
-    timing:"Measure after 1–2 weeks of therapy. Repeat after any dose or formulation change, when an interacting drug starts or stops, and if treatment failure or toxicity is suspected."}
+    target:"[[IDSA]] (IDSA) Treatment, chromatographic assay: itraconazole component 1–4 mg/L (IDSA histoplasmosis random-level target). If the laboratory reports itraconazole plus hydroxyitraconazole by high-performance liquid chromatography (HPLC), use the sum instead: treatment success is associated with a sum of at least 1 mg/L and toxicity with a sum above 5 mg/L (IDSA candidiasis). Do not apply the parent-only and parent-plus-metabolite targets interchangeably.",
+    timing:"[[IDSA]] Measure after 1–2 weeks of therapy (IDSA)."}
 };
 /* Extended-interval aminoglycosides — Stanford Health Care Aminoglycoside
    Dosing Guideline, Appendix A1 (Hartford nomogram), kept completely
@@ -5248,7 +5243,7 @@ cpUnitToggle("data-cp-bili-unit",
   function(){return cpBiliUnit;},function(v){cpBiliUnit=v;},
   function(next){
     var inp=$("cpBili"),v=parseFloat(inp.value);
-    if(v>0){inp.value=next==="umol"?Math.round(v*17.1):Math.round((v/17.1)*100)/100;}
+    if(v>0){inp.value=next==="umol"?parseFloat((v*17.1).toFixed(4)):parseFloat((v/17.1).toFixed(6));}
     $("cpBiliLabel").innerHTML=next==="umol"
       ?'Bilirubin <span style="text-transform:none">(µmol/L)</span>'
       :'Bilirubin <span style="text-transform:none">(mg/dL)</span>';
@@ -5259,7 +5254,7 @@ cpUnitToggle("data-cp-alb-unit",
   function(){return cpAlbUnit;},function(v){cpAlbUnit=v;},
   function(next){
     var inp=$("cpAlb"),v=parseFloat(inp.value);
-    if(v>0){inp.value=next==="gl"?Math.round(v*10):Math.round((v/10)*100)/100;}
+    if(v>0){inp.value=next==="gl"?parseFloat((v*10).toFixed(4)):parseFloat((v/10).toFixed(6));}
     $("cpAlbLabel").innerHTML=next==="gl"
       ?'Albumin <span style="text-transform:none">(g/L)</span>'
       :'Albumin <span style="text-transform:none">(g/dL)</span>';
