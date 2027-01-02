@@ -1425,8 +1425,49 @@
     font-size:.55rem!important;padding:1px 5px!important}
   .guide-box{font-size:.88rem}
   .ref-abbr{font-size:.82rem!important;line-height:1.4!important}
+
+  /* Calculator results, Ashraf 2027-01-02: everything smaller; the dose
+     stays a little larger than the rest. BMI/CrCl and the condition are
+     small, the dose follows immediately, AKI/notes after it are very
+     small in a clear colour, and source pills shrink with their line. */
+  .result{padding:12px;font-size:.78rem;line-height:1.4}
+  .result .weights{font-size:.68rem!important;line-height:1.35!important;font-weight:600}
+  .result .r-top{display:block;margin-top:2px}
+  .result .crcl{font-size:.82rem!important;line-height:1.35;font-weight:700}
+  .result .crcl small{font-size:.68rem!important;font-weight:500}
+  .result .band{font-size:.82rem!important;line-height:1.35;font-weight:700;margin-top:2px}
+  .result .dose-label{font-size:.62rem;margin:8px 0 2px}
+  .result .dose{font-size:.98rem!important;line-height:1.4;font-weight:700}
+  .result .dose-kg{font-size:.94rem;line-height:1.4;font-weight:700;margin-top:3px}
+  .result .alt-dose{font-size:.86rem;line-height:1.4;font-weight:600;margin-top:9px;padding-top:8px}
+  .result .alt-dose.aki-note{font-size:.68rem!important;line-height:1.35;font-weight:600;color:#fff}
+  .result .seq-label{color:inherit}
+  .result .alt-dose .seq-label{font-size:.68rem;text-transform:none;letter-spacing:0;color:#fff}
+  .result .timing,.result .warn,.result .dose-note,.result .calc-assumption{font-size:.62rem!important;line-height:1.35!important}
+  .result .timing{padding:6px 8px;margin-top:8px}
+  .result .warn{margin-top:8px}
+  .result .guide-box{font-size:.82rem;line-height:1.4;padding:7px 9px;margin-top:7px}
+  .result .guide-box .guide-name{font-size:.62rem!important;line-height:1.3!important}
+  .result .vanco-box{font-size:.86rem;line-height:1.4;padding:9px 10px;margin-top:9px}
+  .result .vanco-box-title{font-size:.95rem;margin-bottom:5px}
+  .result .vanco-indication{font-size:.68rem;margin:-1px 0 5px}
+  .result .vanco-line{margin-top:6px}
+  .result .vanco-box .guide-box{font-size:.82rem}
+  .result .vanco-maint-total{font-size:.9rem;line-height:1.4}
+  .result .vanco-warning{font-size:.68rem;line-height:1.35;margin-top:6px}
+  .result .case-label,.result .regimen-head{font-size:.82rem!important;line-height:1.35!important}
+  .result .src-line{padding:5px 7px;margin-left:-7px;margin-right:-7px}
+  .result .src-pill{font-size:.55rem!important;padding:1px 5px!important;line-height:1.25}
+  .result .dline+.dline{margin-top:5px;padding-top:5px}
+  .no-renal .nr-title{font-size:.9rem}
+  .no-renal .nr-dose{font-size:.98rem;line-height:1.4}
+  .no-renal .nr-note{font-size:.62rem!important;line-height:1.35!important}
+  .result .vanco-box-title{font-size:.82rem!important}
+  .bmi-obesity-main{font-size:.88rem!important}
+  .result .alt-dose.aki-note .cond-dose,.result .alt-dose.aki-note .dline{font-size:.68rem!important;line-height:1.35!important}
+  .subtitle-note{font-size:.62rem!important;line-height:1.3!important}
 </style>
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0b1f4d">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0b2a4a">
 </head>
 <body class="home-active">
 <main>
@@ -1993,14 +2034,14 @@ var DRUGS = [
  hep:null, other:"Doses above 8 mg/kg q24h increase creatine phosphokinase (CPK) elevation and myopathy risk — baseline and frequent CPK monitoring, with clinical judgement, if using 10–12 mg/kg q24h."},
 {id:"dalbavancin",n:"Dalbavancin",c:"antibiotic",r:"IV",
  std:"[[B:Complicated S aureus bacteremia / Bone & Joint Infections]]\n[[STANFORD]] Stanford, CrCl >30 mL/min: 1,500 mg IV on day 1, then 1,500 mg IV on day 8 (Stanford).\n[[STANFORD]] CrCl <30 mL/min: 1,125 mg IV on day 1, then 1,125 mg IV on day 8 (Stanford).\n[[A:Skin / soft tissue infection]]\n[[FDA]] FDA: CLcr 30 mL/min and above.\n[[EMA]] CrCl ≥30 mL/min — no dose adjustment at CrCl ≥30 to 79 mL/min.\n[[FDA]] Single-dose regimen: 1,500 mg IV once (FDA label).\n[[EMA]] Single infusion: 1,500 mg IV once.\n[[FDA]] Two-dose regimen: 1,000 mg IV once, then 500 mg IV once one week later (FDA label).\n[[EMA]] 1,000 mg IV once, then 500 mg IV once one week later.\n[[FDA]] Administer over 30 minutes by intravenous infusion (FDA label).\n[[EMA]] Administration by intravenous infusion over a 30-minute period.",
- bands:[[30,9999,"[[B:Complicated S aureus bacteremia / Bone & Joint Infections]]\n[[STANFORD]] Stanford, CrCl >30 mL/min: 1,500 mg IV on day 1, then 1,500 mg IV on day 8 (Stanford).\n[[A:Skin / soft tissue infection]]\n[[FDA]] FDA: CLcr 30 mL/min and above.\n[[EMA]] CrCl ≥30 mL/min — no dose adjustment at CrCl ≥30 to 79 mL/min.\n[[FDA]] Single-dose regimen: 1,500 mg IV once (FDA label).\n[[EMA]] Single infusion: 1,500 mg IV once.\n[[FDA]] Two-dose regimen: 1,000 mg IV once, then 500 mg IV once one week later (FDA label).\n[[EMA]] 1,000 mg IV once, then 500 mg IV once one week later.\n[[FDA]] Administer over 30 minutes by intravenous infusion (FDA label).\n[[EMA]] Administration by intravenous infusion over a 30-minute period."],[0,29,"[[B:Complicated S aureus bacteremia / Bone & Joint Infections]]\n[[STANFORD]] Stanford, CrCl <30 mL/min: 1,125 mg IV on day 1, then 1,125 mg IV on day 8 (Stanford).\n[[A:Skin / soft tissue infection — CrCl <30 mL/min]]\n[[FDA]] FDA, CLcr <30 mL/min: single-dose regimen 1,125 mg IV once; two-dose regimen 750 mg IV once, then 375 mg IV once one week later (day 8) (FDA label).\n[[STANFORD]] Stanford, CrCl <30 mL/min: preferred 1,125 mg IV once; alternative 750 mg IV once followed by 375 mg IV once one week later (Stanford).\n[[EMA]] EMA/eMC, CrCl <30 mL/min, not on regularly scheduled haemodialysis: 1,000 mg IV as a single infusion, or 750 mg IV followed one week later by 375 mg IV."]],
+ bands:[[30,9999,"[[B:Complicated S aureus bacteremia / Bone & Joint Infections]]\n[[STANFORD]] Stanford, CrCl >30 mL/min: 1,500 mg IV on day 1, then 1,500 mg IV on day 8 (Stanford).\n[[A:Skin / soft tissue infection]]\n[[FDA]] FDA: CLcr 30 mL/min and above.\n[[EMA]] CrCl ≥30 mL/min — no dose adjustment at CrCl ≥30 to 79 mL/min.\n[[FDA]] Single-dose regimen: 1,500 mg IV once (FDA label).\n[[EMA]] Single infusion: 1,500 mg IV once.\n[[FDA]] Two-dose regimen: 1,000 mg IV once, then 500 mg IV once one week later (FDA label).\n[[EMA]] 1,000 mg IV once, then 500 mg IV once one week later.\n[[FDA]] Administer over 30 minutes by intravenous infusion (FDA label).\n[[EMA]] Administration by intravenous infusion over a 30-minute period."],[0,29,"[[B:Complicated S aureus bacteremia / Bone & Joint Infections]]\n[[STANFORD]] Stanford, CrCl <30 mL/min: 1,125 mg IV on day 1, then 1,125 mg IV on day 8 (Stanford).\n[[A:Skin / soft tissue infection — CrCl <30 mL/min]]\n[[STANFORD]] Stanford, CrCl <30 mL/min: preferred 1,125 mg IV once; alternative 750 mg IV once followed by 375 mg IV once one week later (Stanford).\n[[FDA]] FDA, CLcr <30 mL/min: single-dose regimen 1,125 mg IV once; two-dose regimen 750 mg IV once, then 375 mg IV once one week later (day 8) (FDA label).\n[[EMA]] EMA/eMC, CrCl <30 mL/min, not on regularly scheduled haemodialysis: 1,000 mg IV as a single infusion, or 750 mg IV followed one week later by 375 mg IV."]],
  bandNote:"",
- ihd:"[[B:Complicated S aureus bacteremia / Bone & Joint Infections]]\n[[STANFORD]] Stanford, intermittent haemodialysis: insufficient data (Stanford).\n[[A:Skin / soft tissue infection]]\n[[FDA]] FDA, intermittent haemodialysis: single-dose regimen 1,500 mg IV once; two-dose regimen 1,000 mg IV once, then 500 mg IV once one week later (day 8) (FDA label).\n[[STANFORD]] Stanford, intermittent haemodialysis: preferred 1,500 mg IV once; alternative 1,000 mg IV once followed by 500 mg IV once one week later (Stanford).\n[[FDA]] Administer over 30 minutes by intravenous infusion (FDA label).\n[[EMA]] Administration by intravenous infusion over a 30-minute period.", crrt:"[[A:Skin / soft tissue infection]]\n[[STANFORD]] Stanford: no CRRT data (Stanford).\n[[B:Complicated S aureus bacteremia / Bone & Joint Infections]]\n[[STANFORD]] Stanford, CRRT: no data (Stanford).",
+ ihd:"[[B:Complicated S aureus bacteremia / Bone & Joint Infections]]\n[[STANFORD]] Stanford, intermittent haemodialysis: insufficient data (Stanford).\n[[A:Skin / soft tissue infection]]\n[[STANFORD]] Stanford, intermittent haemodialysis: preferred 1,500 mg IV once; alternative 1,000 mg IV once followed by 500 mg IV once one week later (Stanford).\n[[FDA]] FDA, intermittent haemodialysis: single-dose regimen 1,500 mg IV once; two-dose regimen 1,000 mg IV once, then 500 mg IV once one week later (day 8) (FDA label).\n[[FDA]] Administer over 30 minutes by intravenous infusion (FDA label).\n[[EMA]] Administration by intravenous infusion over a 30-minute period.", crrt:"[[A:Skin / soft tissue infection]]\n[[STANFORD]] Stanford: no CRRT data (Stanford).\n[[B:Complicated S aureus bacteremia / Bone & Joint Infections]]\n[[STANFORD]] Stanford, CRRT: no data (Stanford).",
  hep:null, other:"[[STANFORD]] Alternative dosing strategies may be used by Infectious Diseases consult for off-label indications."},
 {id:"cefiderocol",n:"Cefiderocol",c:"antibiotic",r:"IV",
  std:"[[STANFORD]] CrCl 60–120 mL/min: 2 g IV q8h. CrCl >120 mL/min: 2 g IV q6h (Stanford).\n[[IDSA]] 2 g IV q8h, infused over 3 hours (IDSA AMR).\n[[IDSA]] CrCl ≥120 mL/min: 2 g IV q6h, infused over 3 hours (IDSA AMR).\n[[FDA]] CrCl 60 to <120 mL/min: 2 g IV q8h, infused over 3 hours. CrCl ≥120 mL/min: 2 g IV q6h, infused over 3 hours (FDA label).",
  bands:[[120,9999,"[[FDA]] 2 g IV q6h, infused over 3 hours (FDA label)"],[60,119,"[[FDA]] 2 g IV q8h, infused over 3 hours (FDA label)"],[30,59,"[[FDA]] 1.5 g IV q8h, infused over 3 hours (FDA label)"],[15,29,"[[FDA]] 1 g IV q8h, infused over 3 hours (FDA label)"],[0,14,"[[FDA]] 750 mg IV q12h, infused over 3 hours (FDA label)"]],
- ihd:"[[STANFORD]] 750 mg IV q12h (Stanford).\n[[FDA]] 750 mg IV q12h, infused over 3 hours (FDA label).", crrt:"[[FDA]] Infusion over 3 hours (FDA label).\n[[STANFORD]] By effluent flow rate (Stanford): ≤2 L/hr → 1.5 g q12h · 2.1–3 L/hr → 2 g q12h · 3.1–4 L/hr → 1.5 g q8h · ≥4.1 L/hr → 2 g q8h.",
+ ihd:"[[STANFORD]] 750 mg IV q12h (Stanford).\n[[FDA]] 750 mg IV q12h, infused over 3 hours (FDA label).", crrt:"[[STANFORD]] By effluent flow rate (Stanford): ≤2 L/hr → 1.5 g q12h · 2.1–3 L/hr → 2 g q12h · 3.1–4 L/hr → 1.5 g q8h · ≥4.1 L/hr → 2 g q8h.\n[[FDA]] Infusion over 3 hours (FDA label).",
  timing:"IHD: administer immediately after completion of haemodialysis on HD days.",
  hep:null, other:"",bandNote:"[[STANFORD]] Stanford bands as written: CrCl >120 mL/min: 2 g IV q6h; CrCl 60–120 mL/min: 2 g IV q8h; CrCl 30–60 mL/min: 1.5 g IV q8h; CrCl 15–30 mL/min: 1 g IV q8h; CrCl <15 mL/min: 750 mg IV q12h (Stanford)."},
 {id:"ceftaroline",n:"Ceftaroline",c:"antibiotic",r:"IV",
@@ -2473,16 +2514,22 @@ function isNoRenal(d){return !!d&&Object.prototype.hasOwnProperty.call(NO_RENAL,
    weight. Loading sequences report the first/loading total and the
    maintenance total separately. Parenthetical alternatives such as
    "(or 12 mg/kg)" are ignored — the fixed dose is the primary one. */
+function regimenSuffix(text,match){
+  var rest=text.slice(match.index+match[0].length);
+  var m=rest.match(/^\s*(?:\(?(?:ABW|IBW)\)?\s*)?(IV\/PO|IV|PO)?\s*(q\d+(?:[–-]\d+)?h|every\s+\d+(?:[–-]\d+)?\s+hours?|twice daily|once daily|three times weekly|five times daily|daily|load stat dose|loading dose stat dose|stat dose|once|post-HD)?\b/i);
+  if(!m||(!m[1]&&!m[2]))return "";
+  return " "+[m[1],m[2]].filter(Boolean).join(" ");
+}
 function perKgSide(text,weight){
   var t=text.replace(/\(or [^)]*mg\/kg[^)]*\)/gi,"");
-  var m=t.match(/(\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)\s*mg\/kg/);
-  if(m)return fmtDose(parseFloat(m[1])*weight)+" – "+fmtDose(parseFloat(m[2])*weight)+" mg";
-  m=t.match(/(\d+(?:\.\d+)?)\s*mg\/kg/);
-  if(m)return fmtDose(parseFloat(m[1])*weight)+" mg";
-  m=t.match(/(\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)\s*(?:million units|units)\/kg/);
-  if(m)return Math.round(parseFloat(m[1])*weight).toLocaleString()+" – "+Math.round(parseFloat(m[2])*weight).toLocaleString()+" units";
-  m=t.match(/(\d+(?:\.\d+)?)\s*(?:million units|units)\/kg/);
-  if(m)return Math.round(parseFloat(m[1])*weight).toLocaleString()+" units";
+  var m=t.match(/(\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)\s*mg\/kg(\/day)?/);
+  if(m)return fmtDose(parseFloat(m[1])*weight)+" – "+fmtDose(parseFloat(m[2])*weight)+(m[3]?" mg/day":" mg")+regimenSuffix(t,m);
+  m=t.match(/(\d+(?:\.\d+)?)\s*mg\/kg(\/day)?/);
+  if(m)return fmtDose(parseFloat(m[1])*weight)+(m[2]?" mg/day":" mg")+regimenSuffix(t,m);
+  m=t.match(/([\d,]+(?:\.\d+)?)\s*[–-]\s*([\d,]+(?:\.\d+)?)\s*(?:million units|units)\/kg(\/day)?/);
+  if(m)return Math.round(parseFloat(m[1].replace(/,/g,""))*weight).toLocaleString()+" – "+Math.round(parseFloat(m[2].replace(/,/g,""))*weight).toLocaleString()+(m[3]?" units/day":" units")+regimenSuffix(t,m);
+  m=t.match(/([\d,]+(?:\.\d+)?)\s*(?:million units|units)\/kg(\/day)?/);
+  if(m)return Math.round(parseFloat(m[1].replace(/,/g,""))*weight).toLocaleString()+(m[2]?" units/day":" units")+regimenSuffix(t,m);
   return "";
 }
 function perKgTotal(text,weight){
@@ -2490,13 +2537,13 @@ function perKgTotal(text,weight){
   if(idx>-1&&/(load|initial|x\s*\d|single dose|First \/ loading|First dose)/i.test(text.slice(0,idx))){
     var first=perKgSide(text.slice(0,idx),weight);
     var rest=perKgSide(text.slice(idx),weight);
-    if(first&&rest)return "At "+weight+" kg — first / loading dose: "+first+"; maintenance dose: "+rest+" per dose";
-    if(first)return "At "+weight+" kg — first / loading dose: "+first;
-    if(rest)return "At "+weight+" kg: "+rest+" per dose";
+    if(first&&rest)return "First / loading dose: "+first+"; maintenance dose: "+rest;
+    if(first)return "First / loading dose: "+first;
+    if(rest)return rest;
     return "";
   }
   var one=perKgSide(text,weight);
-  return one?("At "+weight+" kg: "+one+" per dose"):"";
+  return one||"";
 }
 function fmtDose(x){return (Math.round(x*10)/10).toLocaleString();}
 /* Display a calculated value with enough decimals that the number shown is
@@ -3628,8 +3675,8 @@ function updateCalcForDrug(){
      field exactly as before. For the 15, ideal and adjusted weight are
      calculated automatically and the manual field stays hidden. */
   $("ibwField").style.display=(!noRenal&&d&&d.id==="plazomicin")?"":"none";
-  $("weightLabel").textContent=obesity?"Total body weight (kg)":"Weight (kg)";
-  $("heightLabel").textContent=d&&d.id==="telavancin"?"Height (cm) — for BMI and ideal body weight; CrCl uses the lower of total and ideal body weight":"Height (cm) — for BMI; if BMI ≥30, CrCl uses adjusted body weight (AdjBW0.4)";
+  $("weightLabel").textContent=(d&&(d.id==="ethambutol"||d.id==="pyrazinamide"))?"Lean body weight (kg)":(obesity?"Total body weight (kg)":"Weight (kg)");
+  $("heightLabel").textContent=d&&d.id==="foscarnet"?"Height (cm) — for BMI; if BMI ≥30, adjusted body weight is for the mg/kg dose amount":(d&&d.id==="telavancin"?"Height (cm) — for BMI and ideal body weight; CrCl uses the lower of total and ideal body weight":"Height (cm) — for BMI; if BMI ≥30, CrCl uses adjusted body weight (AdjBW0.4)");
   /* Check Dose sits directly under the input fields for the 15;
      every other drug keeps the usual order. */
   if(obesity){$("renalCalcSection").insertBefore($("checkBtn"),$("noRenalNotice"));}
@@ -3976,7 +4023,7 @@ $("checkBtn").addEventListener("click",function(){
     var src=isIHD?d.ihd:d.crrt;
     if(d.special==="vanco"){
       if(isIHD){dose="Loading dose 20–25 mg/kg IV stat dose, maximum 2 g — give "+vancoRange(20*w,25*w,2000)+" at "+w+" kg, then dose by level, given post-HD";
-        kg="Loading dose at "+w+" kg: 20–25 mg/kg, capped at 2 g, rounded to the nearest 250 mg.";}
+        kg="Loading dose at "+w+" kg: 20–25 mg/kg IV stat dose, capped at 2 g, rounded to the nearest 250 mg.";}
       else{loadingDose="20–25 mg/kg IV stat dose, maximum 2 g — give "+vancoRange(20*w,25*w,2000)+" at "+w+" kg";
         dose="10–15 mg/kg IV q24h (maximum 2 g/dose) — AUC target 400–600 mg·h/L";
         kg="Maintenance at "+w+" kg: "+vancoRange(10*w,15*w,2000)+" IV q24h (rounded to nearest 250 mg, max 2 g/dose).";}
@@ -3988,8 +4035,8 @@ $("checkBtn").addEventListener("click",function(){
       dose=src; kg=perKgTotal(src,doseWeight);
       if(d.id==="daptomycin"){
         kg=isIHD
-          ? "At "+doseWeight+" kg dosing weight — skin/soft tissue: "+fmtDose(6*doseWeight)+" mg post-HD (or 6/6/9 mg/kg scheme: "+fmtDose(6*doseWeight)+"/"+fmtDose(6*doseWeight)+"/"+fmtDose(9*doseWeight)+" mg); bacteraemia/endovascular: "+fmtDose(8*doseWeight)+" mg post-HD; E. faecium: "+fmtDose(8*doseWeight)+" – "+fmtDose(10*doseWeight)+" mg post-HD (q48h alternatives at the same mg/kg)"
-          : "At "+doseWeight+" kg dosing weight — skin/soft tissue: "+fmtDose(6*doseWeight)+" mg q24h; bacteraemia: "+fmtDose(6*doseWeight)+" – "+fmtDose(8*doseWeight)+" mg q24h; E. faecium: up to "+fmtDose(8*doseWeight)+" mg q24h (CRRT cap)";
+          ? "At "+doseWeight+" kg dosing weight — skin/soft tissue: "+fmtDose(6*doseWeight)+" mg IV post-HD (or 6/6/9 mg/kg scheme: "+fmtDose(6*doseWeight)+"/"+fmtDose(6*doseWeight)+"/"+fmtDose(9*doseWeight)+" mg); bacteraemia/endovascular: "+fmtDose(8*doseWeight)+" mg IV post-HD; E. faecium: "+fmtDose(8*doseWeight)+" – "+fmtDose(10*doseWeight)+" mg IV post-HD (q48h alternatives at the same mg/kg)"
+          : "At "+doseWeight+" kg dosing weight — skin/soft tissue: "+fmtDose(6*doseWeight)+" mg IV q24h; bacteraemia: "+fmtDose(6*doseWeight)+" – "+fmtDose(8*doseWeight)+" mg q24h; E. faecium: up to "+fmtDose(8*doseWeight)+" mg IV q24h (CRRT cap)";
       }
       timing=isIHD?(d.timing||""):"";
     }
@@ -3998,7 +4045,7 @@ $("checkBtn").addEventListener("click",function(){
     bandTxt="No renal dose adjustment";
     if(d.id==="amphotericin"){
       dose="Empirical therapy in febrile neutropenia: 3 mg/kg/day IV\nSystemic fungal infection: 3\u20135 mg/kg/day IV\nCryptococcal meningitis in HIV infection: 6 mg/kg/day IV";
-      kg="At "+doseWeight+" kg dosing weight \u2014 empirical: "+fmtDose(3*doseWeight)+" mg/day; systemic: "+fmtDose(3*doseWeight)+" \u2013 "+fmtDose(5*doseWeight)+" mg/day; HIV cryptococcal meningitis: "+fmtDose(6*doseWeight)+" mg/day";
+      kg="At "+doseWeight+" kg dosing weight \u2014 empirical: "+fmtDose(3*doseWeight)+" mg IV/day; systemic: "+fmtDose(3*doseWeight)+" \u2013 "+fmtDose(5*doseWeight)+" mg IV/day; HIV cryptococcal meningitis: "+fmtDose(6*doseWeight)+" mg IV/day";
       if(obese)warn="Note: life-threatening infection and/or critical illness \u2014 total body weight "+w+" kg: empirical "+fmtDose(3*w)+" mg/day; systemic "+fmtDose(3*w)+" \u2013 "+fmtDose(5*w)+" mg/day; HIV cryptococcal meningitis "+fmtDose(6*w)+" mg/day. Caution with doses >5 mg/kg/day.";
     }else if(d.id==="polymyxinb"){
       dose="First / loading dose: 20,000\u201325,000 units/kg IV stat dose \u00b7 Then \u2014 maintenance dose: 12,500\u201315,000 units/kg IV q12h";
@@ -4073,7 +4120,7 @@ $("checkBtn").addEventListener("click",function(){
       if(vHi.shown*(24/parseFloat(vm[3]))>4500){
         vParts.push(vRegimen);
       }else{
-        vParts.push(vRegimen+": "+(vLo.text===vHi.text?vLo.text:vLo.text+"–"+vHi.text)+" per dose");
+        vParts.push(vRegimen+": "+(vLo.text===vHi.text?vLo.text:vLo.text+"–"+vHi.text)+" IV q"+vInt+"h");
       }
     }
     vancoDailyMax=vDailyMax;
@@ -4143,9 +4190,9 @@ $("checkBtn").addEventListener("click",function(){
     var totals=[];
     for(var m2=0;m2<regs.length;m2++){
       var rm=regs[m2].match(/(\d+(?:\.\d+)?)\s*mg\/kg IV (q\d+h)/);
-      if(rm)totals.push(rm[1]+" mg/kg "+rm[2]+": "+fmtDose(parseFloat(rm[1])*doseWeight)+" mg per dose");
+      if(rm)totals.push(rm[1]+" mg/kg "+rm[2]+": "+fmtDose(parseFloat(rm[1])*doseWeight)+" mg IV "+rm[2]);
     }
-    kg=totals.length?("Calculation at "+doseWeight+" kg dosing weight — "+totals.join("; ")):"";
+    kg=totals.length?("Calculation — "+totals.join("; ")):"";
     warn=adj<0.4-1e-9?"":"Infuse at \u22641 mg/kg/min by pump; monitor calcium, magnesium, potassium, phosphorus and creatinine.\n[[FDA]] Hydration may reduce the risk of nephrotoxicity. Clinically dehydrated patients should have their condition corrected before initiating FOSCAVIR therapy (FDA label).\n[[FDA]] Prior to the first infusion: 750–1000 mL of normal saline or 5% dextrose solution to establish diuresis (FDA label).\n[[FDA]] With subsequent infusions: 750–1000 mL of hydration fluid with 90–120 mg/kg; 500 mL with 40–60 mg/kg (FDA label).\n[[FDA]] After the first dose, administer the hydration fluid concurrently with each infusion. Hydration fluid may need to be decreased if clinically warranted. Oral rehydration with similar regimens may be considered in certain patients (FDA label).";
   }else{
     var b2=bandFor(d,crcl);
@@ -4214,40 +4261,41 @@ $("checkBtn").addEventListener("click",function(){
     if(d.id==="meropenem"&&crcl>=130){dose+="\n[[STANFORD]] Stanford: 2 g IV q8h extended infusion may be considered at CrCl ≥130 mL/min/1.73 m² (Stanford unit as written in the guide), in life-threatening infections with resistant organisms (minimum inhibitory concentration [MIC] = 2 mg/L) and in some obese patients.\n[[IDSA]] Uncomplicated urinary tract infection (uUTI): 1 g IV q8h over 30 minutes (IDSA AMR).\n[[IDSA]] CrCl ≥130 mL/min (IDSA AMR): 2 g IV q8h over 3 hours if feasible is the preferred dose at this CrCl.";}
     if(d.id==="acyclovir-iv"){
       var am=dose.match(/Severe: ([\d.]+) mg\/kg[^—]*— general: ([\d.]+) mg\/kg/);
-      if(am)kg="At "+doseWeight+" kg dosing weight — severe regimen: "+fmtDose(parseFloat(am[1])*doseWeight)+" mg per dose; general regimen: "+fmtDose(parseFloat(am[2])*doseWeight)+" mg per dose";
+      if(am){var amInt=dose.match(/Severe: [\d.]+ mg\/kg[^—]*?\b(q\d+h)\b[^—]*— general: [\d.]+ mg\/kg[^\n]*?\b(q\d+h)\b/i);kg="Severe regimen: "+fmtDose(parseFloat(am[1])*doseWeight)+" mg IV"+(amInt?" "+amInt[1]:"")+"; general regimen: "+fmtDose(parseFloat(am[2])*doseWeight)+" mg IV"+(amInt?" "+amInt[2]:"");}
     }
     if(d.id==="ganciclovir"){
       var gm=dose.match(/Induction: ([\d.]+) mg\/kg[^—]*— maintenance: ([\d.]+) mg\/kg/i);
-      if(gm)kg="At "+doseWeight+" kg dosing weight — induction: "+fmtDose(parseFloat(gm[1])*doseWeight)+" mg per dose; maintenance: "+fmtDose(parseFloat(gm[2])*doseWeight)+" mg per dose";
+      if(gm){var gmInt=dose.match(/Induction: [\d.]+ mg\/kg[^—]*?\b(q\d+h|three times weekly)\b[^—]*— maintenance: [\d.]+ mg\/kg[^\n]*?\b(q\d+h|three times weekly)\b/i);kg="Induction: "+fmtDose(parseFloat(gm[1])*doseWeight)+" mg IV"+(gmInt?" "+gmInt[1]:"")+"; maintenance: "+fmtDose(parseFloat(gm[2])*doseWeight)+" mg IV"+(gmInt?" "+gmInt[2]:"");}
     }
     if(d.id==="pyrazinamide"){
       /* Headline total is the lean-weight BAND dose, not 25 mg/kg x weight. */
       var pzBand=w<=55?1000:(w<=75?1500:2000);
-      var pzNote=w<40?" (below the 40 kg band range — 25 mg/kg at "+w+" kg lean is "+fmtDose(25*w)+" mg)"
-        :(w>90?" (above the 90 kg band range — capped at the 2,000 mg maximum)":"");
-      kg="At "+w+" kg lean body weight: "+pzBand.toLocaleString()+" mg per dose (lean-weight band dose"
-        +(crcl>=30?", daily":", three times per week")+")"+pzNote
+      var pzGap=w<40||(w>55&&w<56)||(w>75&&w<76);
+      var pzNote=w>90?" (above the 90 kg band range — capped at the 2,000 mg maximum)":"";
+      kg=pzGap?"40–55 kg: 1,000 mg PO"+(crcl>=30?" daily":" three times per week")+"; 56–75 kg: 1,500 mg PO"+(crcl>=30?" daily":" three times per week")+"; 76–90 kg: 2,000 mg PO"+(crcl>=30?" daily":" three times per week")+"."
+        :"Lean-weight band dose: "+pzBand.toLocaleString()+" mg PO"
+        +(crcl>=30?" daily":" three times per week")+pzNote
         +". Dose by LEAN body weight, not total weight — recalculate with lean weight if the entered weight is total weight.";
-      warn="Dosed by lean body weight — the band dose above is the dose to give, not 25 mg/kg x entered weight. Contraindicated in severe hepatic impairment.";
+      warn="Dosed by lean body weight — the band dose above is the dose to give, not 25 mg/kg x entered weight. Contraindicated in severe hepatic impairment. CrCl here is calculated with the entered lean body weight. The dose band is by lean body weight.";
     }
     if(d.id==="plazomicin"){
       var pzMg=dose.match(/(\d+(?:\.\d+)?)\s*mg\/kg/);
-      if(pzMg)kg="At "+doseWeight+" kg dosing weight: "+fmtDose(parseFloat(pzMg[1])*doseWeight)+" mg per dose ("+pzMg[1]+" mg/kg x "+doseWeight+" kg).";
+      if(pzMg){var pzInt=dose.match(/mg\/kg\s+(every\s+\d+\s+hours)/i);kg="Calculation: "+fmtDose(parseFloat(pzMg[1])*doseWeight)+" mg IV"+(pzInt?" "+pzInt[1]:"")+".";}
       warn=(plazNote?plazNote+" ":"Total body weight "+w+" kg is not ≥25% above ideal body weight "+ibw+" kg: total body weight used for both CrCl and dose. ")
         +"FDA label initial regimen for cUTI including pyelonephritis; adjust subsequently for change in renal function and/or therapeutic drug monitoring (TDM).";
     }
     if(d.id==="daptomycin"){
       var dpInt=crcl>=30?"q24h":"q48h";
-      kg="At "+doseWeight+" kg dosing weight — bacteraemia/endovascular: "+fmtDose(8*doseWeight)+" mg "+dpInt
-        +" (8 mg/kg); skin/soft tissue: "+fmtDose(4*doseWeight)+" – "+fmtDose(6*doseWeight)+" mg "+dpInt
+      kg="At "+doseWeight+" kg dosing weight — bacteraemia/endovascular: "+fmtDose(8*doseWeight)+" mg IV "+dpInt
+        +" (8 mg/kg); skin/soft tissue: "+fmtDose(4*doseWeight)+" – "+fmtDose(6*doseWeight)+" mg IV "+dpInt
         +" (4–6 mg/kg).";
     }
 
     if(d.id==="amikacin"&&crcl>60){
       /* Both conventional alternatives calculated and labelled, not
          only the first mg/kg in the band text. */
-      kg="At "+doseWeight+" kg dosing weight \u2014 7.5 mg/kg IV q12h: "+fmtDose(7.5*doseWeight)+" mg per dose"
-        +"\nAlternative 5 mg/kg IV q8h: "+fmtDose(5*doseWeight)+" mg per dose";
+      kg="7.5 mg/kg IV q12h: "+fmtDose(7.5*doseWeight)+" mg IV q12h"
+        +"\nAlternative 5 mg/kg IV q8h: "+fmtDose(5*doseWeight)+" mg IV q8h";
       if(15*doseWeight>1500)warn="Calculation: "+fmtDose(15*doseWeight)+" mg/day.\n[[FDA]] Treatment of patients in the heavier weight classes should not exceed 1.5 gram/day.\n[[EMA]] The total daily dose should not exceed 1.5 g.";
     }
     if(d.id==="amikacin"&&crcl>=40&&crcl<=60&&15*doseWeight>1500){
@@ -4333,9 +4381,11 @@ $("checkBtn").addEventListener("click",function(){
        FDA label" warning is shown. */
     if(d.id==="ethambutol"){
       var etBand=w<=55?800:(w<=75?1200:1600);
-      var etNote=w<40?"":(w>90?" (above the 90 kg band range — capped at 1,600 mg maximum)":"");
-      kg=w<40?"40–55 kg: 800 mg per dose; 56–75 kg: 1,200 mg per dose; 76–90 kg: 1,600 mg per dose.":"At "+w+" kg lean body weight: "+etBand.toLocaleString()+" mg per dose (lean-weight band dose"+(crcl>=30?", daily":", three times per week")+")"+etNote+". Dose by LEAN body weight, not total weight.";
-      warn="Dosed by lean body weight, maximum 1,600 mg per dose.";
+      var etGap=w<40||(w>55&&w<56)||(w>75&&w<76);
+      var etNote=w>90?" (above the 90 kg band range — capped at 1,600 mg maximum)":"";
+      kg=etGap?"40–55 kg: 800 mg PO"+(crcl>=30?" daily":" three times per week")+"; 56–75 kg: 1,200 mg PO"+(crcl>=30?" daily":" three times per week")+"; 76–90 kg: 1,600 mg PO"+(crcl>=30?" daily":" three times per week")+"."
+        :"Lean-weight band dose: "+etBand.toLocaleString()+" mg PO"+(crcl>=30?" daily":" three times per week")+etNote+". Dose by LEAN body weight, not total weight.";
+      warn="Dosed by lean body weight, maximum 1,600 mg per dose. CrCl here is calculated with the entered lean body weight. The dose band is by lean body weight.";
     }
     if(d.egfrBands){
       bandTxt="Calculator band by MDRD eGFR (mL/min/1.73 m²): "+(b2?bandLabel(b2,"eGFR"):"")+" — not CrCl and not EMA absolute eGFR";
@@ -4413,13 +4463,13 @@ $("checkBtn").addEventListener("click",function(){
        line is removed there; the other indications stay. */
     if(altTxt&&obesity){
       if(d.id==="daptomycin"){
-        altTxt+="\nAt "+doseWeight+" kg dosing weight: "+fmtDose(10*doseWeight)+" – "+fmtDose(12*doseWeight)+" mg per dose.";
+        altTxt+="\nCalculation: "+fmtDose(10*doseWeight)+" – "+fmtDose(12*doseWeight)+" mg IV "+(crcl>=30?"q24h":"q48h")+".";
       }else if(d.special==="amino-gt"||d.special==="amino-ak"){
         var altLoad=altTxt.match(/(\d+(?:\.\d+)?)\s*mg\/kg/);
-        if(altLoad)altTxt+="\nAt "+doseWeight+" kg dosing weight: "+fmtDose(parseFloat(altLoad[1])*doseWeight)+" mg load stat dose.";
+        if(altLoad)altTxt+="\nCalculation: "+fmtDose(parseFloat(altLoad[1])*doseWeight)+" mg IV load stat dose.";
       }else if(d.id==="acyclovir-iv"){
         var altProph=altTxt.match(/haematology\/oncology: (\d+(?:\.\d+)?) mg\/kg/i);
-        if(altProph)altTxt+="\nHaematology/oncology prophylaxis at "+doseWeight+" kg dosing weight: "+fmtDose(parseFloat(altProph[1])*doseWeight)+" mg per dose.";
+        if(altProph){var altProphInt=altTxt.match(/haematology\/oncology: [^\n]*?\b(q\d+h)\b/i);altTxt+="\nHaematology/oncology prophylaxis calculation: "+fmtDose(parseFloat(altProph[1])*doseWeight)+" mg IV"+(altProphInt?" "+altProphInt[1]:"")+".";}
       }else if(d.id==="fluconazole"){
         if(obese){
           altTxt=altTxt.replace(/\nC\. glabrata:[^\n]*/,"");
@@ -4613,18 +4663,21 @@ $("checkBtn").addEventListener("click",function(){
   if(warnBeforeDose){
     doseHTML='<span class="warn" style="display:block;margin:0 0 10px">'+linesHTML(warn,"maintenance dose")+"</span>"+doseHTML;
   }
+  kg=kg.replace(/^At [\d.]+ kg dosing weight\s*(?:—|:)\s*/,"")
+       .replace(/^At [\d.]+ kg:\s*/,"");
   $("rDose").innerHTML=doseHTML;
   $("rDoseKg").innerHTML=linesHTML(kg,"maintenance dose");
   $("rDoseKg").style.display=(kg&&!vancoSettled)?"":"none";
   var tEl=$("rTiming");
   if(timing&&!concise){tEl.innerHTML=linesHTML("Timing: "+timing,"maintenance dose");tEl.style.display="block";}else{tEl.style.display="none";}
   var altEl=$("rAlt");
-  if(altTxt){altEl.innerHTML=linesHTML(altTxt,"modified renal (maintenance) dose");altEl.style.display="block";}
-  else{altEl.innerHTML="";altEl.style.display="none";}
+  if(altTxt){altEl.innerHTML=linesHTML(altTxt,"modified renal (maintenance) dose");altEl.classList.toggle("aki-note",/acute kidney injury \(AKI\)/i.test(altTxt));altEl.style.display="block";}
+  else{altEl.innerHTML="";altEl.classList.remove("aki-note");altEl.style.display="none";}
   var wEl=$("rWarn");
   var warnHTML=(warn&&!warnBeforeDose)?linesHTML(warn,"maintenance dose"):"";
   if(doseNoteHTML||warnHTML){wEl.innerHTML=doseNoteHTML+warnHTML;wEl.style.display="block";}else{wEl.innerHTML="";wEl.style.display="none";}
-  $("calcAssumption").style.display="";
+  if(obesity&&d.id!=="vancomycin-iv"&&d.id!=="foscarnet")$("calcAssumption").textContent="";
+  $("calcAssumption").style.display=$("calcAssumption").textContent?"":"none";
   res.scrollIntoView({behavior:"smooth",block:"nearest"});
 });
 
@@ -5003,10 +5056,10 @@ function vancoObesitySourceBoxesHTML(){
 }
 function fluconazoleSourceBoxesHTML(){
   return '<h3 style="margin-top:16px">Obesity (body mass index (BMI) ≥30) — sources differ</h3>'
-    +guideBoxHTML("Stanford General Guide","guide-general",
-      "Severe candidiasis: First / loading dose: 800 mg (or 12 mg/kg) IV/PO stat dose.\nThen — maintenance dose: 400–800 mg IV/PO q24h; higher end (800 mg IV/PO q24h) for minimum inhibitory concentration (MIC) 4 susceptible-dose dependent (SDD) species, CrCl >130 mL/min, endophthalmitis, endocarditis/endovascular — consult Infectious Diseases.\nAt CrCl ≤50 mL/min: severe candidiasis 200–400 mg IV/PO q24h; C. glabrata 400 mg (or 6 mg/kg) IV/PO q24h.\nOesophageal / osteoarticular candidiasis, Candida pyelonephritis at CrCl ≤50 mL/min: First / loading dose: 400 mg IV/PO stat dose · Then — maintenance dose: 200 mg (or 3 mg/kg) IV/PO q24h (Stanford General Guide, as written).")
     +guideBoxHTML("Stanford Obesity Guide","guide-obesity",
-      "Candidiasis: First / loading dose: 12 mg/kg total body weight IV/PO stat dose.\nThen — maintenance dose: 6 mg/kg total body weight IV/PO q24h.\nIf C. glabrata: minimum maintenance 800 mg IV/PO q24h.");
+      "Candidiasis: First / loading dose: 12 mg/kg total body weight IV/PO stat dose.\nThen — maintenance dose: 6 mg/kg total body weight IV/PO q24h.\nIf C. glabrata: minimum maintenance 800 mg IV/PO q24h.")
+    +guideBoxHTML("Stanford General Guide","guide-general",
+      "Severe candidiasis: First / loading dose: 800 mg (or 12 mg/kg) IV/PO stat dose.\nThen — maintenance dose: 400–800 mg IV/PO q24h; higher end (800 mg IV/PO q24h) for minimum inhibitory concentration (MIC) 4 susceptible-dose dependent (SDD) species, CrCl >130 mL/min, endophthalmitis, endocarditis/endovascular — consult Infectious Diseases.\nAt CrCl ≤50 mL/min: severe candidiasis 200–400 mg IV/PO q24h; C. glabrata 400 mg (or 6 mg/kg) IV/PO q24h.\nOesophageal / osteoarticular candidiasis, Candida pyelonephritis at CrCl ≤50 mL/min: First / loading dose: 400 mg IV/PO stat dose · Then — maintenance dose: 200 mg (or 3 mg/kg) IV/PO q24h (Stanford General Guide, as written).");
 }
 function vancoRefNote(method){
   return '<p class="std-note">Reference: Stanford Health Care. SHC Vancomycin Dosing Guide. '
