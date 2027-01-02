@@ -1,10 +1,10 @@
-/* CritiABX service worker — cache critiabx-v90-calc-notes12345.
+/* CritiABX service worker — cache critiabx-v90-points1-7.
    A new version installs into its own cache and then waits: it does
    not take over until the reader taps Update now on the big flashing
    New update card over the Disclaimer (SKIP_WAITING message below). Later keeps
    the current version, which is why the app shell is served from this
    version's cache first instead of straight from the network. */
-const C = 'critiabx-v90-calc-notes12345';
+const C = 'critiabx-v90-points1-7';
 const A = ['./', 'index.html', 'manifest.json', 'icon-192.png',
   'icon-512.png', 'apple-touch-icon.png'];
 
